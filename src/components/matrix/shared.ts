@@ -361,20 +361,33 @@ const CONTOUR_NOUN: Record<string, string> = {
 export function contourSummary(rice: RiceProfileV2): string {
   const ranked = [...contourAxes(rice)].sort((a, b) => b.value - a.value);
   const top = ranked[0];
-  const second = ranked[1];
   if (!top) return "味わいの輪郭は、編集の目安です。";
-  const a = CONTOUR_NOUN[top.label] ?? top.label;
-  const b = CONTOUR_NOUN[second?.label ?? "粒感"] ?? "粒感";
+  // Only axes at 4 or above may be called out as standing out. A flat
+  // profile (every axis at 3 or below) must not claim a highlight, and a
+  // single standout is named alone instead of dragging an average axis
+  // in as runner-up.
+  const standouts = ranked.filter((axis) => axis.value >= 4);
   // Rotate the opening pattern by brand so neighbouring pages do not
   // read identically; the axis name 冷めても is never used as a noun.
   const variant =
     [...rice.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 3;
-  const opening =
-    variant === 0
-      ? `${a}と${b}が前に出ます。`
-      : variant === 1
-        ? `${a}が中心で、${b}が続きます。`
-        : `${a}と${b}の組み合わせが持ち味です。`;
+  let opening: string;
+  if (standouts.length === 0) {
+    opening = "どの軸も穏やかで、均整の取れた輪郭です。";
+  } else if (standouts.length === 1) {
+    const a = CONTOUR_NOUN[standouts[0].label] ?? standouts[0].label;
+    opening =
+      variant === 1 ? `${a}が中心です。` : `${a}が前に出ます。`;
+  } else {
+    const a = CONTOUR_NOUN[standouts[0].label] ?? standouts[0].label;
+    const b = CONTOUR_NOUN[standouts[1].label] ?? standouts[1].label;
+    opening =
+      variant === 0
+        ? `${a}と${b}が前に出ます。`
+        : variant === 1
+          ? `${a}が中心で、${b}が続きます。`
+          : `${a}と${b}の組み合わせが持ち味です。`;
+  }
   const use =
     rice.cold_rice_quality >= 5
       ? "弁当やおにぎりにも向きます。"
