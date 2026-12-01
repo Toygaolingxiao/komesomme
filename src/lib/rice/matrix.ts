@@ -62,7 +62,7 @@ const SPREAD_ITERS = 220;
 
 /**
  * Chart Y: bottom = firm (hardness 5), top = soft (hardness 1).
- * X is sweetness as stored: left = すっきり澄む, right = 甘みふくらむ.
+ * X is sweetness as stored: left = 甘みひかえめ, right = 甘みふくらむ.
  */
 export function hardnessToDisplayY(hardness: number) {
   return AXIS_MAX + AXIS_MIN - normalizeTasteValue(hardness);

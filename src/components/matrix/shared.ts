@@ -19,11 +19,11 @@ export const BAND = 100 - INSET * 2;
  * Wording is KomeSomme's own, not a copy of other tasting maps.
  */
 export const AXIS_POLES = {
-  sweetLow: "すっきり澄む",
+  sweetLow: "甘みひかえめ",
   sweetHigh: "甘みふくらむ",
   firm: "粒立ちしっかり",
   soft: "やわらか、ほどける",
-  sweetLowShort: "すっきり",
+  sweetLowShort: "甘みひかえめ",
   sweetHighShort: "甘み",
   firmShort: "粒立ち",
   softShort: "ほどける",

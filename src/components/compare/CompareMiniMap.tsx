@@ -150,7 +150,7 @@ export function CompareMiniMap({
           fill="var(--km-muted)"
           textAnchor="end"
         >
-          ← すっきり澄む
+          ← 甘みひかえめ
         </text>
         <text
           x={W - PAD + 6}
