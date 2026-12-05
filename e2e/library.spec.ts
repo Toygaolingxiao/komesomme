@@ -88,7 +88,8 @@ test.describe("TS-LIBRARY", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "コシヒカリ（魚沼産）" })
     ).toBeVisible();
-    // next/image may encode the path as ?url=%2Fbrand-art%2F...
+    // Source is /brand-art/… (images.unoptimized). Older HTML may still
+    // point at /_next/image?url=%2Fbrand-art%2F…
     await expect(
       page.locator('img[src*="brand-art"], img[src*="%2Fbrand-art%2F"]').first()
     ).toBeVisible();
