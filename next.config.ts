@@ -37,25 +37,20 @@ const immutableAssetCache = [
   },
 ];
 
-/** Next image optimizer output — keep warm across visits. */
-const optimizedImageCache = [
-  {
-    key: "Cache-Control",
-    value: "public, max-age=2592000, stale-while-revalidate=86400",
-  },
-];
-
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     optimizePackageImports: ["@phosphor-icons/react"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    /** Cache optimized variants for 30 days (source files change with deploys). */
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1440],
-    imageSizes: [64, 96, 128, 160, 200, 256, 320, 384],
+    /**
+     * Do not call Vercel Image Optimization (`/_next/image`).
+     * The free quota (5,000 transformations / month) was exhausted on
+     * 2026-12-05; uncached sizes then fail. Editorial art is already WebP
+     * under `public/brand-art`. `next/image` still owns layout (`fill`),
+     * lazy loading, and the blur placeholder.
+     */
+    unoptimized: true,
   },
   trailingSlash: false,
   async redirects() {
@@ -74,10 +69,6 @@ const nextConfig: NextConfig = {
       {
         source: "/_next/static/:path*",
         headers: immutableAssetCache,
-      },
-      {
-        source: "/_next/image",
-        headers: optimizedImageCache,
       },
     ];
   },

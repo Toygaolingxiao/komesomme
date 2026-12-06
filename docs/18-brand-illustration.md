@@ -30,7 +30,7 @@
 
 本番ディレクトリは `public/brand-art/`（帰属は同梱 `ATTRIBUTION.md`）。解決順は銘柄画 → **県画** → 産地画 → なし（色棒のみ）。画面配線は [19-editorial-discovery.md](./19-editorial-discovery.md)。
 
-配信: 原図は WebP。`next/image` が AVIF/WebP を再エンコード（英雄 quality 既定≈84）。`/_next/image` と `/brand-art/*` は長めの Cache-Control（immutable）。**差し替えはデプロイ必須**（同名上書きは CDN に残りやすい）。**ホーム地図は編集画を先読みしない**；推薦ホバー／詳細オープン時に **1 枚だけ** prefetch。ピックアップは首屏分だけ preload。
+配信: 原図は WebP（長辺は原則 1600px 以下、quality≈82）。`next/image` は枠・遅延読み込み・ぼかしだけを担い、Vercel の画像最適化（`/_next/image`）は使わない（`images.unoptimized`）。`/brand-art/*` は長めの Cache-Control（immutable）。**差し替えはデプロイ必須**（同名上書きは CDN に残りやすい）。**ホーム地図は編集画を先読みしない**；推薦ホバー／詳細オープン時に **1 枚だけ** prefetch。ピックアップは首屏分だけ preload。
 
 一覧は小さく、事典ヒーローは横長。未用意の銘柄は産地画、それも無ければ従来の色棒。
 
