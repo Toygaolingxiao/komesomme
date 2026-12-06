@@ -14,6 +14,7 @@ import {
   faqPageLd,
   type SeoLink,
 } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -48,6 +49,7 @@ export async function generateMetadata({
       description: page.dek,
       type: "article",
       locale: "ja_JP",
+      images: [ogShareImage(`/compare/${page.slug}`, "KomeSomme 銘柄くらべ")],
     },
     twitter: {
       card: "summary_large_image",
@@ -74,7 +76,7 @@ export default async function ComparePage({ params }: PageProps) {
             headline: page.title,
             description: page.dek,
             path: `/compare/${page.slug}`,
-            imagePath: `/compare/${page.slug}/opengraph-image`,
+            imagePath: `/compare/${page.slug}/opengraph-image.png`,
             datePublished: published,
           }),
           breadcrumbListLd(trail),

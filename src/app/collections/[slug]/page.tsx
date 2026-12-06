@@ -10,6 +10,7 @@ import { EDITORIAL_COLLECTIONS } from "@/data/editorial/collections";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
 import { collectionBySlug, collectionPublishedIso } from "@/lib/editorial/collections";
 import { articleLd, breadcrumbListLd, type SeoLink } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${collection.title}｜特集`,
       description: collection.dek,
       type: "article",
+      images: [ogShareImage(`/collections/${collection.slug}`, "KomeSomme 特集")],
     },
     twitter: {
       card: "summary_large_image",
@@ -67,7 +69,7 @@ export default async function CollectionPage({ params }: PageProps) {
             headline: `${collection.title}｜特集`,
             description: collection.dek,
             path: `/collections/${collection.slug}`,
-            imagePath: `/collections/${collection.slug}/opengraph-image`,
+            imagePath: `/collections/${collection.slug}/opengraph-image.png`,
             datePublished: collectionPublishedIso(collection.dateLabel),
             dateModified: collection.updatedLabel
               ? collectionPublishedIso(collection.updatedLabel)

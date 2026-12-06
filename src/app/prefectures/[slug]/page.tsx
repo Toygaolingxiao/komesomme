@@ -12,6 +12,7 @@ import {
   prefectureLede,
 } from "@/lib/editorial/prefectures";
 import { breadcrumbListLd, itemListLd, type SeoLink } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -41,7 +42,12 @@ export async function generateMetadata({
     title,
     description: prefectureLede(page),
     alternates: { canonical: `/prefectures/${page.slug}` },
-    openGraph: { title, description: prefectureLede(page), type: "article" },
+    openGraph: {
+      title,
+      description: prefectureLede(page),
+      type: "article",
+      images: [ogShareImage(`/prefectures/${page.slug}`, "KomeSomme 産地ページ")],
+    },
     twitter: {
       card: "summary_large_image",
       title,

@@ -18,6 +18,7 @@ import {
   prefecturesWithFewBrands,
 } from "@/lib/editorial/prefectures";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 const DESCRIPTION = `銘柄が3つ以上ある${PREFECTURE_PAGES.length}の産地について、銘柄の一覧と味わいの平均像をまとめました。銘柄の少ない産地も含め、記録のある産地はすべて並べています。産地は、ふるさと納税の寄附先でもあります。`;
 
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
     title: "産地から選ぶ｜都道府県別の米と銘柄",
     description: DESCRIPTION,
     type: "website",
+    images: [ogShareImage("/prefectures", "KomeSomme 産地から選ぶ")],
   },
   twitter: {
     card: "summary_large_image",

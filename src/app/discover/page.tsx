@@ -15,6 +15,7 @@ import { collectionArtSrc, resolveBrandArt } from "@/lib/editorial/art";
 import { collectionsForIndex } from "@/lib/editorial/collections";
 import { pickTodaysBowl } from "@/lib/editorial/todaysBowl";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 const TRAIL = [
   { name: "トップ", path: "/" },
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     title: "ピックアップ",
     description: DISCOVER_DESCRIPTION,
     type: "website",
+    images: [ogShareImage("/discover", "KomeSomme | ピックアップ")],
   },
   twitter: {
     card: "summary_large_image",

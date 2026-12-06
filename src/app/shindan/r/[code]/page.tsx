@@ -8,6 +8,7 @@ import { riceProfiles } from "@/data/rice/catalog";
 import { decodeDiagnosisCode } from "@/lib/diagnosis/code";
 import { runDiagnosis } from "@/lib/diagnosis/engine";
 import { isDiagnosisEnabled } from "@/lib/diagnosis/enabled";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 /**
  * Result pages are a pure function of the code plus the static catalogue,
@@ -33,6 +34,11 @@ export async function generateMetadata({
     title: `今日の相棒米は${honmei.name}｜侍米師の米診断`,
     description: `${outcome.base.name}をものさしに、108銘柄から選んだ三席。本命は${honmei.name}（${honmei.prefecture}）でした。`,
     alternates: { canonical: `/shindan/r/${code}` },
+    openGraph: {
+      images: [
+        ogShareImage(`/shindan/r/${code}`, "KomeSomme 侍米師の米診断 今日の相棒米"),
+      ],
+    },
   };
 }
 
