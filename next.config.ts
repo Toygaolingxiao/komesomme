@@ -53,6 +53,22 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   trailingSlash: false,
+  async rewrites() {
+    // Share crawlers request this .png URL. Bot Fight challenges the
+    // extension-less opengraph-image route, so the preview image never arrives.
+    return {
+      beforeFiles: [
+        {
+          source: "/opengraph-image.png",
+          destination: "/opengraph-image",
+        },
+        {
+          source: "/:path+/opengraph-image.png",
+          destination: "/:path+/opengraph-image",
+        },
+      ],
+    };
+  },
   async redirects() {
     return seoRedirects(encyclopediaBrandIds());
   },

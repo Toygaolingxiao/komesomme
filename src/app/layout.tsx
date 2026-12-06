@@ -7,6 +7,7 @@ import { SkipOnOps } from "@/components/analytics/SkipOnOps";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GUIDE_ROLE } from "@/lib/brand/guideRole";
 import { websiteLd } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 import { siteMetadataBase } from "@/lib/site";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
     siteName: "KomeSomme",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],
   },
   twitter: {
     card: "summary_large_image",

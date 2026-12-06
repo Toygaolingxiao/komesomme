@@ -63,12 +63,16 @@ test("TS-SEO-04 large image previews are allowed and OG image is per brand", asy
   const html = await (await request.get(`/library/${STABLE_BRAND_ID}`)).text();
   expect(html).toMatch(/name="robots"[^>]*max-image-preview:large/);
   expect(html).toMatch(
-    new RegExp(`og:image"\\s+content="[^"]*/library/${STABLE_BRAND_ID}/opengraph-image`)
+    new RegExp(
+      `og:image"\\s+content="[^"]*/library/${STABLE_BRAND_ID}/opengraph-image\\.png"`
+    )
   );
 });
 
 test("TS-SEO-05 brand OG image renders at 1200x630", async ({ request }) => {
-  const response = await request.get(`/library/${STABLE_BRAND_ID}/opengraph-image`);
+  const response = await request.get(
+    `/library/${STABLE_BRAND_ID}/opengraph-image.png`
+  );
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("image/png");
   // PNG IHDR: width and height are big-endian uint32 at byte 16 and 20.

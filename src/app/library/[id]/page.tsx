@@ -13,6 +13,7 @@ import {
 } from "@/data/rice/encyclopedia/load";
 import { calculateTasteNeighbours } from "@/lib/rice/matrix";
 import { articleLd, breadcrumbListLd, type SeoLink } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -55,6 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       locale: "ja_JP",
       type: "article",
+      images: [ogShareImage(`/library/${rice.id}`, "KomeSomme 銘柄ライブラリ")],
     },
     twitter: {
       card: "summary_large_image",
@@ -81,7 +83,7 @@ export default async function LibraryArticlePage({ params }: PageProps) {
             headline: pageTitle(rice.name),
             description: article.headline || rice.short_ || rice.description,
             path: `/library/${rice.id}`,
-            imagePath: `/library/${rice.id}/opengraph-image`,
+            imagePath: `/library/${rice.id}/opengraph-image.png`,
             datePublished: article.generatedAt,
             dateModified: article.revisedAt,
           }),
