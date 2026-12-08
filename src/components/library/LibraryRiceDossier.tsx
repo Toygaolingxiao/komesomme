@@ -32,6 +32,7 @@ import {
   todayServeLine,
 } from "@/components/matrix/shared";
 import { distinctReading, dossierExtraTags, resolveBrandArt } from "@/lib/editorial/art";
+import { BRAND_ARTICLES } from "@/data/editorial/brandArticles";
 import { prefecturePageByLabel } from "@/lib/editorial/prefectures";
 import { jstDateKey } from "@/lib/editorial/jst";
 import { artViewTransitionName } from "@/lib/editorial/artTransition";
@@ -185,6 +186,16 @@ export function LibraryRiceDossier({
         {updatedLabel ? (
           <p className="mt-2 text-[12px] text-[var(--km-muted)]">
             最終更新: {updatedLabel}
+          </p>
+        ) : null}
+        {BRAND_ARTICLES[rice.id] ? (
+          <p className="mt-2 text-[13px] leading-relaxed">
+            <Link
+              href={BRAND_ARTICLES[rice.id].href}
+              className={`text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`}
+            >
+              {BRAND_ARTICLES[rice.id].label}
+            </Link>
           </p>
         ) : null}
 
