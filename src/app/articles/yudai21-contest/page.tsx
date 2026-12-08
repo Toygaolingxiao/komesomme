@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalShell } from "@/components/LegalPage";
+import { EditorialArt } from "@/components/editorial/EditorialArt";
+import { FOCUS } from "@/components/matrix/shared";
+
+const TITLE =
+  "品評会の王者は、大学の試験田から来た――ゆうだい21が今年も圧勝した話";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description:
+    "国内最大規模のコメ品評会で、宇都宮大学発のゆうだい21が今年も圧勝と報じられました。昨年の金賞18点中12点という数字と、侍米師の見方をまとめます。",
+  alternates: { canonical: "/articles/yudai21-contest" },
+  openGraph: {
+    title: TITLE,
+    description:
+      "国内最大規模のコメ品評会で、宇都宮大学発のゆうだい21が今年も圧勝と報じられました。昨年の金賞18点中12点という数字と、侍米師の見方をまとめます。",
+    images: ["/brand-art/brands/yudai21.webp"],
+  },
+};
+
+const H2 =
+  "font-serif text-[1.25rem] font-semibold tracking-tight text-[var(--km-ink)]";
+
+const LINK = `text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`;
+
+const SOURCES = [
+  {
+    label: "日本農業新聞「『ゆうだい21』圧勝 米・食味分析鑑定コン 国際総合金賞18点」",
+    href: "https://www.agrinews.co.jp/news/index/423725",
+  },
+  {
+    label: "福島民友新聞「須賀川で米・食味分析鑑定コンクール 国際総合部門で福島県3人が金賞に輝く」",
+    href: "https://www.minyu-net.com/news/detail/2026120609160758094",
+  },
+  {
+    label: "朝日新聞「品評会で他品種を圧倒する『奇跡のコメ』 味のカギは南アジアにあり」",
+    href: "https://www.asahi.com/articles/ASTDC218STDCUUHB008M.html",
+  },
+  {
+    label: "NEWSjp「宇都宮大開発の『ゆうだい21』が最多金賞 国内最大級のコメ品評会で3年連続」",
+    href: "https://news.jp/i/1374577733648483237",
+  },
+  {
+    label: "JAcom 農業協同組合新聞「第27回『米・食味鑑定コンクール』国際大会 金賞は18生産者」",
+    href: "https://www.jacom.or.jp/articles/251209-86208",
+  },
+];
+
+export default function Yudai21ContestArticlePage() {
+  return (
+    <LegalShell title={TITLE}>
+      <p className="text-[12px] text-[var(--km-muted)]">2026年12月8日</p>
+
+      <figure>
+        <EditorialArt
+          src="/brand-art/brands/yudai21.webp"
+          alt="ゆうだい21"
+          className="aspect-[16/9] w-full"
+          sizes="(min-width: 640px) 40rem, 100vw"
+          priority
+        />
+        <figcaption className="mt-2 text-[12px] text-[var(--km-muted)]">
+          ゆうだい21（栃木県）の挿絵
+        </figcaption>
+      </figure>
+
+      <p>
+        国内最大規模のコメ品評会「米・食味分析鑑定コンクール国際大会」。今年の第28回は12月5日と6日、福島県須賀川市で開かれ、海外からの出品も含めて5,288点が集まりました。最高賞にあたる国際総合部門の金賞は18点。その顔ぶれについて、日本農業新聞は「ゆうだい21が圧勝」と報じています。
+      </p>
+
+      <section className="space-y-2">
+        <h2 className={H2}>昨年は、金賞18点のうち12点</h2>
+        <p>
+          驚くのは、これが今年だけの話ではないことです。昨年の第27回大会（2025年12月、茨城県つくばみらい市）では、出品5,070点の中から選ばれた金賞18点のうち、ゆうだい21が12点を占めました。長らく品評会の主役だったコシヒカリは2点にとどまり、ゆうだい21の受賞数トップは3年連続でした。
+        </p>
+        <p>
+          品評会の王座は、静かに交代しつつあります。今年の「圧勝」という見出しは、その流れが続いたことを伝えるものでした。
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className={H2}>ゆうだい21とは何者か</h2>
+        <p>
+          ゆうだい21は、宇都宮大学農学部で育成された品種です。国立大学が育てた初めての本格的な主食用米で、きっかけは1990年、附属農場の試験水田で姿の違う株が見つかったことでした。選抜を重ねて2010年に品種登録されています。名前は、大学の愛称「うだい」に、大きく育つ願いと21世紀を重ねたものです。
+        </p>
+        <p>
+          長くコシヒカリの突然変異と考えられてきましたが、2025年に公表されたゲノム解析で、もとは南アジアのアウス型イネにコシヒカリの花粉が交わった系統だったことが分かっています。大学の試験田の片隅にあった一株が、遠い土地の血を引いていたわけです。
+        </p>
+        <figure>
+          <EditorialArt
+            src="/brand-art/prefectures/tochigi.webp"
+            alt="栃木県の風景"
+            className="aspect-[16/9] w-full"
+            sizes="(min-width: 640px) 40rem, 100vw"
+          />
+          <figcaption className="mt-2 text-[12px] text-[var(--km-muted)]">
+            栃木県の風景
+          </figcaption>
+        </figure>
+        <p>
+          KomeSommeの味わい指標では、旨み5・余韻5・コク5、甘み4・粘り4・粒の大きさ4・冷めてからの持ち4。大粒で、噛むほどに旨みが広がる、厚みのある味わいです。種子は2025年12月時点で47都道府県の約1,300の農家などに販売されており、高温にも強いとされる品種です。
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className={H2}>侍米師の見方</h2>
+        <p>
+          ここで一つだけ、正直に言わせてください。品評会の金賞は、その審査の土俵で一番だった、という意味です。この大会の審査は、粘り・甘み・旨みの厚さが評価されやすい方向にあります。ゆうだい21は、その方向に真正面から強い米です。それは事実です。
+        </p>
+        <p>
+          でも、おいしさの方向は一つではありません。すっきりした後味が好きな人、粒の立った食感が好きな人にとっては、王者の米が自分の米とは限りません。カレーには粒立ちのいい米、刺身には主張しすぎない米。料理と好みで選ぶのが、侍米師の考え方です。
+        </p>
+        <p>
+          ゆうだい21の味わいと炊き方は、
+          <Link href="/library/yudai21" className={LINK}>
+            銘柄ページ
+          </Link>
+          にまとめています。自分の好みに合う米を探したい方は、
+          <Link href="/shindan" className={LINK}>
+            侍米師の診断
+          </Link>
+          をどうぞ。
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className={H2}>出典</h2>
+        <ul className="space-y-1.5 text-[12px] leading-relaxed text-[var(--km-muted)]">
+          {SOURCES.map((source) => (
+            <li key={source.href}>
+              <a
+                href={source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`underline-offset-4 hover:underline ${FOCUS}`}
+              >
+                {source.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </LegalShell>
+  );
+}

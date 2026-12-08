@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/prefectures",
     "/about",
     "/ratings",
+    "/articles/yudai21-contest",
     "/privacy",
     "/terms",
     "/tokushoho",
