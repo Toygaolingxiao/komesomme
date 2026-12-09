@@ -123,6 +123,13 @@ export function CollectionView({
           );
         })}
       </ol>
+      <p className="mx-auto mt-10 max-w-[52rem] text-[13px] leading-relaxed text-[var(--km-ink-soft)]">
+        どれが自分の食卓に合うか迷ったら、
+        <TransitionLink href="/shindan" className={MEMO_LINK_CLASS}>
+          侍米師の米診断
+        </TransitionLink>
+        で三つの質問に答えるだけです。
+      </p>
       </div>
     </article>
   );
