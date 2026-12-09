@@ -58,6 +58,22 @@ export function pathAliasRedirects(): SeoRedirect[] {
       destination: "/collections/:slug",
       permanent: true,
     },
+    // Guessed URLs seen in access_events (404 landings): send them to the
+    // closest real page instead of a dead end.
+    { source: "/articles", destination: "/discover", permanent: true },
+    { source: "/articles/", destination: "/discover", permanent: true },
+    { source: "/map", destination: "/", permanent: true },
+    { source: "/map/", destination: "/", permanent: true },
+    {
+      source: "/articles/furusato-ranking",
+      destination: "/collections/furusato-nozei",
+      permanent: true,
+    },
+    {
+      source: "/articles/yudai21-best-rice",
+      destination: "/articles/yudai21-contest",
+      permanent: true,
+    },
   ];
 }
 
