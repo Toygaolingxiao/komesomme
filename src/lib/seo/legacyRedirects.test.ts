@@ -34,6 +34,18 @@ describe("pathAliasRedirects", () => {
     expect(bySource["/library/collections/:slug"]?.destination).toBe("/collections/:slug");
     expect(bySource["/library/collections/:slug/"]?.destination).toBe("/collections/:slug");
   });
+
+  it("sends guessed 404 paths to the closest real page", () => {
+    const bySource = Object.fromEntries(pathAliasRedirects().map((row) => [row.source, row]));
+    expect(bySource["/articles"]?.destination).toBe("/discover");
+    expect(bySource["/map"]?.destination).toBe("/");
+    expect(bySource["/articles/furusato-ranking"]?.destination).toBe(
+      "/collections/furusato-nozei"
+    );
+    expect(bySource["/articles/yudai21-best-rice"]?.destination).toBe(
+      "/articles/yudai21-contest"
+    );
+  });
 });
 
 describe("legacyBrandRedirects", () => {
