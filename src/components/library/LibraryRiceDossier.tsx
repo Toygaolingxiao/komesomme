@@ -373,6 +373,17 @@ export function LibraryRiceDossier({
         <p>{DISCLAIMER}</p>
       </aside>
 
+      <p className="mt-8 text-[13px] leading-relaxed text-[var(--km-ink-soft)]">
+        ほかの銘柄も含めて自分の食卓に合う米を探すなら、
+        <Link
+          href="/shindan"
+          className={`text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`}
+        >
+          侍米師の米診断
+        </Link>
+        へどうぞ。
+      </p>
+
       <p className="mt-6">
         <Link
           href="/"
