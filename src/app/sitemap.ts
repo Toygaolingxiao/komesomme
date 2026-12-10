@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/ratings",
     "/articles/yudai21-contest",
+    "/dogu",
     "/privacy",
     "/terms",
     "/tokushoho",
