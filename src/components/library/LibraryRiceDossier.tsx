@@ -381,7 +381,14 @@ export function LibraryRiceDossier({
         >
           侍米師の米診断
         </Link>
-        へどうぞ。
+        へどうぞ。炊く道具と保存の道具は
+        <Link
+          href="/dogu"
+          className={`text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`}
+        >
+          米まわりの道具
+        </Link>
+        にまとめています。
       </p>
 
       <p className="mt-6">
