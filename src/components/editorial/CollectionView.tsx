@@ -128,7 +128,11 @@ export function CollectionView({
         <TransitionLink href="/shindan" className={MEMO_LINK_CLASS}>
           侍米師の米診断
         </TransitionLink>
-        で三つの質問に答えるだけです。
+        で三つの質問に答えるだけです。炊く道具と保存の道具は
+        <TransitionLink href="/dogu" className={MEMO_LINK_CLASS}>
+          米まわりの道具
+        </TransitionLink>
+        にまとめています。
       </p>
       </div>
     </article>
