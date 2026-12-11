@@ -146,6 +146,8 @@ export const PAIRING_ART_FILES = new Set<string>([
   "pair-karaage.webp",
   "pair-chahan.webp",
   "pair-tamagokake.webp",
+  "pair-sukiyaki.webp",
+  "pair-yakizakana.webp",
 ]);
 
 export function brandArtPath(id: string): string {
