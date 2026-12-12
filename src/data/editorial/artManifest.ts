@@ -146,6 +146,7 @@ export const PAIRING_ART_FILES = new Set<string>([
   "pair-karaage.webp",
   "pair-chahan.webp",
   "pair-tamagokake.webp",
+  "pair-tamagokake-sappari.webp",
   "pair-sukiyaki.webp",
   "pair-yakizakana.webp",
 ]);

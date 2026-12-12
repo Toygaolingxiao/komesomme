@@ -53,7 +53,7 @@ export const EDITORIAL_COLLECTIONS: EditorialCollection[] = [
   {
     slug: "jugatsu-wase",
     title: "十月の袋、早生から",
-    dek: "令和8年産が店頭に並び始めるころ。先に届く早生を五銘柄並べます。",
+    dek: "店頭に並び始める令和8年産から、早生の五銘柄を並べます。",
     lede: "食味ランキングの前に、刈り入れの早い銘柄から手に取る読み方です。",
     dateLabel: "2026年10月12日 22時08分",
     months: [10, 11],
@@ -111,7 +111,7 @@ export const EDITORIAL_COLLECTIONS: EditorialCollection[] = [
   {
     slug: "shinmai",
     title: "新米のころ",
-    dek: "令和8年産の新米を、産地を変えて食べ比べる。",
+    dek: "令和8年産の新米を、産地を変えて食べ比べます。",
     lede: "早く出回る銘柄から特Aの常連まで、12銘柄を並べました。",
     dateLabel: "2026年9月3日 16時48分",
     updatedLabel: "2026年10月31日 14時05分",
@@ -175,7 +175,7 @@ export const EDITORIAL_COLLECTIONS: EditorialCollection[] = [
   {
     slug: "nabe",
     title: "鍋の季節",
-    dek: "汁気の多い料理に、しっかりした粒。",
+    dek: "汁気の多い鍋料理に負けない、しっかりした粒の米を集めました。",
     lede: "汁がかかっても粒が残りやすい米を中心に置いてあります。",
     dateLabel: "2026年9月3日 18時53分",
     updatedLabel: "2026年10月25日 18時53分",
@@ -204,7 +204,7 @@ export const EDITORIAL_COLLECTIONS: EditorialCollection[] = [
   {
     slug: "toku-a",
     title: "令和7年産 特Aの銘柄",
-    dek: "日本穀物検定協会の食味ランキングで、令和7年産に特Aとされた品種の銘柄を、事典に載っているものから24銘柄並べます。",
+    dek: "令和7年産に特Aとされた品種から、事典の24銘柄を並べます。",
     lede: "特Aは産地と品種の組み合わせへの評価です。同じ特Aでも、甘みと粒の感触は銘柄で違います。",
     dateLabel: "2026年9月5日 1時45分",
     updatedLabel: "2026年11月8日 1時40分",
@@ -295,7 +295,7 @@ export const EDITORIAL_COLLECTIONS: EditorialCollection[] = [
   {
     slug: "furusato-nozei",
     title: "ふるさと納税で、産地の米を選ぶ",
-    dek: "寄附の返礼品として米を受け取るなら。産地、すなわち寄附先の自治体で絞り、銘柄の味わいで選ぶための特集です。",
+    dek: "返礼品の米を、寄附先の産地と銘柄の味わいで選びます。",
     lede: "米は返礼品で最も選ばれる品目の一つです。産地の顔の銘柄を、味わいの違いと一緒に並べました。",
     dateLabel: "2026年11月6日 7時44分",
     months: [11, 12],

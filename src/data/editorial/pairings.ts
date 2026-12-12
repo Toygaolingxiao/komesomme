@@ -478,7 +478,7 @@ export const PAIRING_PAGES: PairingPage[] = [
       },
     ],
     relatedSlugs: ["tamagokake", "onigiri", "sushi", "bento"],
-    artFile: "pair-tamagokake.webp",
+    artFile: "pair-tamagokake-sappari.webp",
   },
   {
     slug: "sukiyaki",

@@ -17,9 +17,16 @@ export function DoguAmazonLink({
       target="_blank"
       rel={AFFILIATE_LINK_REL}
       onClick={() => track("amazon_click", { dogu_item: item })}
-      className={`text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`}
+      className={`block w-full no-underline ${FOCUS}`}
     >
-      Amazonで見る
+      <span className="relative inline-flex min-h-10 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--km-border)] bg-[var(--km-surface)] px-2 py-2 text-center text-[12px] font-medium text-[var(--km-ink)] transition hover:bg-[var(--km-surface-warm)]">
+        <span
+          aria-hidden
+          className="absolute inset-y-0 left-0 w-1"
+          style={{ backgroundColor: "#e8c84a" }}
+        />
+        Amazonで見る
+      </span>
     </a>
   );
 }
