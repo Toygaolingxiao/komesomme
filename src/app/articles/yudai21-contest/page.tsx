@@ -84,9 +84,6 @@ export default function Yudai21ContestArticlePage() {
           sizes="(min-width: 640px) 40rem, 100vw"
           priority
         />
-        <figcaption className="mt-2 text-[12px] text-[var(--km-muted)]">
-          ゆうだい21（栃木県）の挿絵
-        </figcaption>
       </figure>
 
       <p>
@@ -118,9 +115,6 @@ export default function Yudai21ContestArticlePage() {
             className="aspect-[16/9] w-full"
             sizes="(min-width: 640px) 40rem, 100vw"
           />
-          <figcaption className="mt-2 text-[12px] text-[var(--km-muted)]">
-            栃木県の風景（挿絵）
-          </figcaption>
         </figure>
         <p>
           KomeSommeの味わい指標では、旨み・余韻・コクがいずれも最高の5。噛むほどに旨みが広がる、厚みのある大粒の米です（甘み・粘り・粒の大きさ・冷めてからの持ちは4）。種子は2025年12月時点までに、47都道府県の約1,300の農家などへ販売されていました。高温にも強いとされる品種です。
