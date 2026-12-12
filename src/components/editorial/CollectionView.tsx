@@ -133,6 +133,15 @@ export function CollectionView({
           米まわりの道具
         </TransitionLink>
         にまとめています。
+        {collection.slug === "furusato-nozei" ? (
+          <>
+            12月の返礼品の選び方は
+            <TransitionLink href="/articles/furusato-december" className={MEMO_LINK_CLASS}>
+              ふるさと納税の米ランキング
+            </TransitionLink>
+            にもまとめています。
+          </>
+        ) : null}
       </p>
       </div>
     </article>

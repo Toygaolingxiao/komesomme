@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DiscoverChrome } from "@/components/editorial/DiscoverChrome";
 import { CollectionsIndex } from "@/components/editorial/CollectionsIndex";
+import { ReadingIndex } from "@/components/editorial/ReadingIndex";
 import { EditorialArtPreloads } from "@/components/editorial/EditorialArtPreloads";
 import { PageMasthead } from "@/components/editorial/PageMasthead";
 import { CalendarMark } from "@/components/brand/EditorialMarks";
@@ -106,6 +107,10 @@ export default function DiscoverPage() {
 
         <div className="mt-14 border-t border-[var(--km-border)] pt-12">
           <CollectionsIndex collections={collections} embedded />
+        </div>
+
+        <div className="mt-14 border-t border-[var(--km-border)] pt-12">
+          <ReadingIndex />
         </div>
       </div>
 
