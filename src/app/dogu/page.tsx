@@ -111,6 +111,10 @@ export default function DoguPage() {
         />
       </figure>
 
+      <p className="text-[12px] text-[var(--km-muted)]">
+        2026年12月11日公開・2026年12月12日更新
+      </p>
+
       <p>
         おいしい米を選んでも、炊き方と保存で味は半分変わります。ここでは侍米師が理由を持って選ぶ、米まわりの道具を8点だけ置きます。順位はありません。選び方の物差しは三つ——炊き上がりの方向性（粘りか、粒立ちか）、毎日の手入れのしやすさ、そして保存で味を落とさないことです。暮らし方に合うものをどうぞ。
       </p>
@@ -123,9 +127,7 @@ export default function DoguPage() {
             {item.reason}
           </p>
           <p className="text-[13px] text-[var(--km-muted)]">{item.notFor}</p>
-          <p className="text-[13px]">
-            <DoguAmazonLink query={item.query} item={item.id} />
-          </p>
+          <DoguAmazonLink query={item.query} item={item.id} />
         </section>
       ))}
 
