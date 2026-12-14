@@ -97,7 +97,7 @@ export default function KonohoshiArticlePage() {
 
       <ChartCard
         title="作付面積の広がり"
-        note="2026年は約10倍。将来的には約4,500haまで広げる計画と報じられています。"
+        note="2026年は約10倍。将来的には約4,500haまで広げる計画と報じられています。1haは100メートル四方の広さです。"
       >
         <Bar label="2025年 出道" value={3} display="約146ha" />
         <Bar label="2026年" value={33} display="約1,500ha" accent />
