@@ -6,6 +6,13 @@ import { PAGE_TITLE, SITE_COLUMN } from "@/components/siteChrome";
 
 const READINGS = [
   {
+    href: "/articles/konohoshi",
+    art: "/brand-art/articles/konohoshi.webp",
+    date: "2026年12月14日",
+    title: "兵庫の新しい星――コ・ノ・ホ・シ",
+    dek: "キヌヒカリと入れ替わる、高温に強い兵庫の新品種を見ます。",
+  },
+  {
     href: "/articles/furusato-december",
     art: "/brand-art/articles/furusato-december.webp",
     date: "2026年12月11日",
