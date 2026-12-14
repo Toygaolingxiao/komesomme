@@ -14,7 +14,7 @@
 - [味わい評価の考え方](https://komesomme.jp/ratings): 甘み・粘り・粒立ちなど12の指標が何を測り、どう付けているかの説明です。日本穀物検定協会の食味ランキング（特Aなど）とは別の物差しです。
 - [特集](https://komesomme.jp/discover#collections): 「新米のころ」など、旬や使い方で銘柄を組んだ特集です。各特集は `https://komesomme.jp/collections/{特集ID}` です（例: [新米のころ](https://komesomme.jp/collections/shinmai)）。更新日を表示し、見つけるページの一覧は更新の新しい順に並びます。
 - 読み物: 米にまつわる記事です。見つけるページの読み物欄に並びます。
-  - [兵庫の新しい星――コ・ノ・ホ・シ](https://komesomme.jp/articles/konohoshi): 兵庫県の高温耐性新品種コ・ノ・ホ・シがキヌヒカリと入れ替わる話です。
+  - [兵庫の新しい星――コ・ノ・ホ・シ](https://komesomme.jp/articles/konohoshi): 兵庫県の高温耐性新品種コ・ノ・ホ・シの出道と広がりの話です。
   - [12月、ふるさと納税の米ランキング](https://komesomme.jp/articles/furusato-december): 返礼品の米八銘柄を、ポータルでの登場頻度と味の見立てで並べた記事です。
   - [品評会の王者は、大学の試験田から来た](https://komesomme.jp/articles/yudai21-contest): ゆうだい21が米・食味分析鑑定コンクールの金賞の大半を取った話と、その来歴です。
   - [米まわりの道具](https://komesomme.jp/dogu): 炊飯器、土鍋、米びつなど、米まわりの道具八点の選び方です。

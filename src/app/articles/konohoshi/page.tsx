@@ -5,17 +5,17 @@ import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { DoguAmazonLink } from "@/components/editorial/DoguAmazonLink";
 import { FOCUS } from "@/components/matrix/shared";
 
-const TITLE = "兵庫の新しい星――コ・ノ・ホ・シがキヌヒカリと入れ替わる話";
+const TITLE = "兵庫の新しい星――コ・ノ・ホ・シ、出道から広がる期待";
 
 export const metadata: Metadata = {
   title: TITLE,
   description:
-    "兵庫県とJAグループ兵庫が9年で育てた高温に強い新品種コ・ノ・ホ・シ。2025年に約146haで出道し、2026年は約1,500haへ。キヌヒカリ全面置き換えを目指す米の来歴と味の見立てです。",
+    "兵庫県とJAグループ兵庫が9年で育てた高温に強い新品種コ・ノ・ホ・シ。2025年に約146haで出道し、2026年は約1,500haへ。主力の座を継いで広がる米の来歴と味の見立てです。",
   alternates: { canonical: "/articles/konohoshi" },
   openGraph: {
     title: TITLE,
     description:
-      "兵庫県とJAグループ兵庫が9年で育てた高温に強い新品種コ・ノ・ホ・シ。キヌヒカリ全面置き換えを目指す米の来歴と味の見立てです。",
+      "兵庫県とJAグループ兵庫が9年で育てた高温に強い新品種コ・ノ・ホ・シ。主力の座を継いで広がる米の来歴と味の見立てです。",
     images: ["/brand-art/articles/konohoshi.webp"],
   },
 };
@@ -91,27 +91,27 @@ export default function KonohoshiArticlePage() {
       </figure>
 
       <p>
-        兵庫の主力米キヌヒカリが、退場の準備をしています。
-        代わるのは2025年出道のコ・ノ・ホ・シ。県とJAグループ兵庫が育てた、暑さに強い新品種です。
+        兵庫の新しい星、コ・ノ・ホ・シが2025年にデビューしました。
+        県とJAグループ兵庫が9年かけて育てた、暑さに強い新品種。主力キヌヒカリの座を継いで、作付は一気に広がっています。
       </p>
 
       <ChartCard
         title="作付面積の広がり"
-        note="2026年は約10倍。最終的にはキヌヒカリの約4,500haを全面置き換える計画と報じられています。"
+        note="2026年は約10倍。将来的には約4,500haまで広げる計画と報じられています。"
       >
         <Bar label="2025年 出道" value={3} display="約146ha" />
         <Bar label="2026年" value={33} display="約1,500ha" accent />
         <Bar label="目標" value={100} display="約4,500ha" />
       </ChartCard>
 
-      <h2 className={H2}>なぜ換えるのか。答えは暑さ</h2>
+      <h2 className={H2}>暑さに強い米を、兵庫が作った</h2>
       <p>
-        登熟期に暑い日が続くと、粒が白く濁ります。一等米の比率が落ちる。主力品種の品質が年ごとにぶれるのは、農家にも流通にも重い問題でした。
+        登熟期の暑さは、粒を白く濁らせます。兵庫はこの課題に、新しい品種で答えました。暑い年でも品質が安定すれば、農家も流通も安心して作れます。
       </p>
 
       <ChartCard
         title="一等米比率（2014–2023年）"
-        note="県の資料を引いた報道による。キヌヒカリ単体では全国平均の半分以下でした。"
+        note="県の資料を引いた報道による。これが新品種開発の出発点でした。"
       >
         <Bar label="全国平均" value={78.4} display="78.4%" />
         <Bar label="兵庫県" value={57.2} display="57.2%" />
@@ -144,7 +144,7 @@ export default function KonohoshiArticlePage() {
       </ChartCard>
 
       <p>
-        2026年は正式普及の年。県内の量販店やJA直売所に加え、学校給食への供給も始まっていると県は発表しています。
+        2026年は正式普及の年。県内の量販店やJA直売所に並び、学校給食への供給も始まっていると県は発表しています。地元の子どもたちが地元の新しい米を食べる。いい広がり方です。
       </p>
 
       <h2 className={H2}>味の見立て</h2>
@@ -188,7 +188,7 @@ export default function KonohoshiArticlePage() {
 
       <h2 className={H2}>どこで買えるか</h2>
       <p>
-        まず兵庫県内が中心です。県内量販店、JA直売所、ふるさと納税の返礼品。県外ではまだ見つけにくい段階ですが、作付が広がれば流通も増える見込みです。
+        まず兵庫県内が中心です。県内量販店、JA直売所、ふるさと納税の返礼品。作付が広がるにつれて、県外でも手に取りやすくなる見込みです。
       </p>
       <p>
         <DoguAmazonLink item="konohoshi" query="コ・ノ・ホ・シ 米 兵庫県産 白米" />
