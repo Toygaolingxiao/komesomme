@@ -38,15 +38,15 @@ function Bar({
   accent?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-[7.5rem_1fr_3.5rem] items-center gap-2 text-[13px]">
-      <span className="text-[var(--km-muted)]">{label}</span>
+    <div className="grid grid-cols-[6.25rem_1fr_4.75rem] items-center gap-2 text-[13px]">
+      <span className="whitespace-nowrap text-[var(--km-muted)]">{label}</span>
       <span className="h-2.5 overflow-hidden rounded-full bg-[var(--km-surface-warm)]">
         <span
           className={`block h-full rounded-full ${accent ? "bg-[var(--km-accent)]" : "bg-[var(--km-gold)]"}`}
           style={{ width: `${value}%` }}
         />
       </span>
-      <span className="text-right font-semibold text-[var(--km-ink)]">
+      <span className="whitespace-nowrap text-right font-semibold text-[var(--km-ink)]">
         {display}
       </span>
     </div>
