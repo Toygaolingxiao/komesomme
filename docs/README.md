@@ -44,7 +44,7 @@
 | [06-requirements.md](./06-requirements.md) | 現行受け入れ契約。1.x 路線は 20 |
 | [08-ui-design.md](./08-ui-design.md) | UI 正本 |
 | [18-brand-illustration.md](./18-brand-illustration.md) | 銘柄イラスト方針 |
-| [19-editorial-discovery.md](./19-editorial-discovery.md) | 編集発見（三銘柄・特集） |
+| [19-editorial-discovery.md](./19-editorial-discovery.md) | 編集発見（三銘柄・特集・読み物・記事の書き方） |
 
 ## 正本（法務・アフィ）
 

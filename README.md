@@ -35,12 +35,14 @@ KomeSomme 侍米師（じべいし）は、日本のブランド米を味わい�
 | ライブラリ | [https://komesomme.jp/library](https://komesomme.jp/library) | 銘柄の一覧 |
 | 魚沼コシヒカリの例 | [https://komesomme.jp/library/koshihikari-uonuma](https://komesomme.jp/library/koshihikari-uonuma) | 由来、炊き方、お店で探す |
 | 米診断 | [https://komesomme.jp/shindan](https://komesomme.jp/shindan) | 三つの質問（食卓、いつもの米、ご飯の好み）に答えると、今日の相棒米を本命・対抗・穴で出す。結果は専用リンクで共有できる |
-| ピックアップ | [https://komesomme.jp/discover](https://komesomme.jp/discover) | きょうの三銘柄と、旬の特集 |
+| ピックアップ | [https://komesomme.jp/discover](https://komesomme.jp/discover) | きょうの三銘柄、旬の特集、読み物（記事） |
+| 読み物の例 | [https://komesomme.jp/articles/konohoshi](https://komesomme.jp/articles/konohoshi) | 兵庫の新しい星――コ・ノ・ホ・シ（新品種の記事） |
+| 米まわりの道具 | [https://komesomme.jp/dogu](https://komesomme.jp/dogu) | 炊飯器・土鍋・保存容器など8点 |
 | 特集の例 | [https://komesomme.jp/collections/bento-cold](https://komesomme.jp/collections/bento-cold) | 「冷めても、弁当に」 |
 | 産地から選ぶ | [https://komesomme.jp/prefectures](https://komesomme.jp/prefectures) | 日本地図から都道府県を選び、その土地の銘柄へ。県ごとの産地ページもある |
 | 銘柄くらべ | [https://komesomme.jp/compare](https://komesomme.jp/compare) | 二つの銘柄を並べて、味わいの指標で比べる |
 
-銘柄ページの「お店で探す」は二段です。見出しの直下に四つのお店への一行（Amazon / 楽天市場 / Yahoo! / メルカリ、※PR）があり、ページ下部の「購入の目安」では通販とふるさと納税（楽天ふるさと納税 / さとふる / ふるさと本舗 / ふるラボ）の切替になっています。当サイトでは米そのものは売りません。
+銘柄ページの「お店で探す」は二段です。見出しの直下に四つのお店への一行（Amazon / 楽天市場 / Yahoo! / メルカリ）があり、ページ下部の「購入の目安」では通販とふるさと納税（Amazonふるさと納税 / 楽天ふるさと納税 / ふるさと本舗 / ふるラボ）の切替になっています。開示はフッターと利用規約に置き、ページ本文にPR表記は出しません。当サイトでは米そのものは売りません。
 
 法務のページは [利用規約](https://komesomme.jp/terms)、[プライバシーポリシー](https://komesomme.jp/privacy)、[特定商取引法に基づく表記](https://komesomme.jp/tokushoho) です。
 
@@ -86,7 +88,7 @@ npm run dev
 
 `npm run validate:rice` は 80 件以上、ID / 名称の重複なし、魚沼・佐渡・仁多・龍の瞳の独立行を見ます。禁止語は warning です。
 
-`npm run seed:rice` は 109 銘柄に embedding を付け、`rice_regions` / `rice_brands` / `rice_profile_details` へ upsert します。読み取りは VIEW `rice_catalog`。embedding モデルを変えたら再シードが必要です。地域色の正本は `src/lib/rice/regions.ts`。既存プロジェクトは `0011_rice_region_appetite_colors.sql` か `npm run seed:rice` で `rice_regions.color` を揃えます。
+`npm run seed:rice` は 108 銘柄に embedding を付け、`rice_regions` / `rice_brands` / `rice_profile_details` へ upsert します。読み取りは VIEW `rice_catalog`。embedding モデルを変えたら再シードが必要です。地域色の正本は `src/lib/rice/regions.ts`。既存プロジェクトは `0011_rice_region_appetite_colors.sql` か `npm run seed:rice` で `rice_regions.color` を揃えます。
 
 相談の短い返事は Gemini のモデルチェーン（`src/lib/gemini/modelChain.ts`。失敗時は OpenAI、それも失敗なら Flavor Bridge の reason）です。照合そのものは返事生成が落ちても Top 4 を返します。
 
