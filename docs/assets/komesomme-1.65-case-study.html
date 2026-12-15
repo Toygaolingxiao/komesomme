@@ -3911,6 +3911,24 @@
   }
 }
 
+
+.lead-concl{font-size:.95rem;color:#302820;border-left:3px solid #E56B3F;padding-left:.8rem;margin:.4rem 0 1.1rem;max-width:44rem;line-height:1.7}
+.fig-grid{display:grid;gap:.7rem;margin:1rem 0}
+.bar-row{display:grid;grid-template-columns:9.5rem 1fr 6.5rem;gap:.7rem;align-items:center;font-size:.82rem}
+.bar-track{height:.85rem;background:rgba(112,69,34,.12);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:#D49A2A}
+.bar-fill.hot{background:#E56B3F}.bar-fill.done{background:#7BB894}
+.funnel{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.funnel div{flex:1;min-width:8rem;background:#FFFDF7;border:1px solid rgba(112,69,34,.16);border-radius:.8rem;padding:.8rem;text-align:center}
+.funnel b{display:block;font-family:'Shippori Mincho',serif;font-size:1.05rem;color:#302820}
+.funnel span{font-size:.75rem;color:#6B5B4B}
+.mx2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0}
+.mx2 div{background:#FFFDF7;border:1px solid rgba(112,69,34,.16);border-radius:.8rem;padding:.9rem}
+.mx2 h4{margin:0 0 .4rem;font-size:.85rem;color:#704522}
+.mx2 p{margin:0;font-size:.82rem;color:#6B5B4B;line-height:1.65}
+.stair{display:flex;align-items:flex-end;gap:.6rem;margin:1rem 0}
+.stair div{flex:1;background:#FFF5E5;border:1px solid rgba(212,154,42,.4);border-radius:.7rem .7rem 0 0;padding:.7rem;font-size:.8rem;color:#302820;text-align:center}
+@media(max-width:640px){.bar-row{grid-template-columns:7rem 1fr 5rem}.mx2{grid-template-columns:1fr}}
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4585,7 +4603,12 @@
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">読む順番</p>
       <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">実験を、交付できる形にする</h2>
-      <p class="text-sm text-muted mb-4 max-w-2xl leading-relaxed">問題設定、設計判断、実装、公開条件、次の観測を一つの流れで追えます。初収益は出ました。いまは「見つかる → 比べる → 買う」の経路を太くする段階です。</p>
+      <p class="lead-concl">初収益は出ました。いまの仕事は「見つかる → 比べる → 買う」の経路を太くすることです。</p>
+      <div class="funnel" role="img" aria-label="見つかる、比べる、買うの三段階">
+        <div><b>見つかる</b><span>検索 約150件/月<br>目標 1,000件</span></div>
+        <div><b>比べる</b><span>味わい地図・料理13面<br>特集8件・読み物</span></div>
+        <div><b>買う</b><span>購入クリック 16件/30日<br>初収益 ¥297</span></div>
+      </div>
       <nav class="read-spine" aria-label="章の順">
         <a href="#lifecycle">流れ</a>
         <a href="#concept">体験</a>
@@ -4665,7 +4688,11 @@
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">1 · 課題定義とスコープ</p>
       <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">今夜の料理や好みに合う米を選ぶ</h2>
-      <p class="text-sm text-muted mb-4 max-w-2xl leading-relaxed">店頭や通販では産地・価格・還元率が並びますが、甘みや粒立ち、おかずとの相性は比較可能な形になっていません。同心円は「どこに集中し、何を捨てたか」を示します。</p>
+      <p class="lead-concl">並んでいるのは産地と価格。比べたいのは甘み・粒立ち・相性。その空白が課題です。</p>
+      <div class="mx2">
+        <div><h4>店頭・通販で並ぶもの</h4><p>産地 ／ 価格 ／ 還元率<br>銘柄同士を同じ物差しで比べにくい</p></div>
+        <div><h4>食卓で決めたいもの</h4><p>甘み ／ 粒立ち ／ おかずとの相性<br>今夜の料理に合うかどうか</p></div>
+      </div>
       <div class="viz-sheet">
         <svg id="scope-svg" viewBox="0 0 920 460" class="w-full" role="img" aria-label="スコープの同心円。中心は今夜のご飯に合う米、第1環はデータ資産、外周は非目標">
           <defs>
@@ -4746,7 +4773,10 @@
         <p class="sec-label mb-2">2 · プロダクト体験</p>
         <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">味わい地図と相談</h2>
         <p class="text-muted text-sm max-w-2xl mb-3 leading-relaxed">画面は和紙の味わい地図として見せ、ベクトル検索は裏側に置きます（docs/08）。横軸は甘み、縦軸は粒感です。</p>
-        <p class="paper-note max-w-2xl">ChatGPT に「カレー向きの米は？」と聞く差は、言語の上手さではありません。こちらは構造化した味覚・相性・向かない組み合わせを正本に持ち、比較できる UI と買う出口までつなぎます。LLM は案内文だけを担当し、候補の順位は決めません。</p>
+        <div class="mx2" style="max-width:52rem">
+            <div><h4>汎用チャット</h4><p>言語は上手い。ただし味覚・相性の正本を持たず、比較 UI と買う出口がない</p></div>
+            <div><h4>KomeSomme</h4><p>構造化カタログが正本。候補は規則と距離、LLM は案内文だけ</p></div>
+          </div>
         <div class="grid lg:grid-cols-12 gap-5 items-stretch">
           <div class="lg:col-span-4">
             <div class="concept-chips">
@@ -4956,7 +4986,12 @@
       <p class="viz-caption">モデル混在や別 API サーバを見送ったのは、類似度の一貫性と一人運用の境界を守るためです。</p>
 
       <h3 class="font-display text-lg text-ink mt-6 mb-2 font-medium">埋め込み切替の原則</h3>
-      <p class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">Gemini 既定 / OpenAI 切替はどちらも 1536 次元です。次元が同じでもベクトル空間は別物です。docs/04 の <span class="font-mono text-xs">embedding_model</span> で版を持ち、RPC はモデル名必須です。</p>
+      <p class="lead-concl">次元が同じでも、ベクトル空間は別物。モデル版で切り分けて持ちます。</p>
+      <div class="fig-grid" role="img" aria-label="GeminiとOpenAIはどちらも1536次元だが空間は別">
+        <div class="bar-row"><span>Gemini（既定）</span><div class="bar-track"><div class="bar-fill hot" style="width:100%"></div></div><span>1536次元</span></div>
+        <div class="bar-row"><span>OpenAI（切替）</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>1536次元</span></div>
+      </div>
+      <p class="viz-caption">docs/04 の embedding_model で版を持ち、RPC はモデル名必須。混ぜて検索しません。</p>
       <ul class="text-sm text-muted space-y-1.5 mb-5 list-none m-0 p-0 max-w-2xl">
         <li>· 問い合わせとカタログは、必ず同じモデル版で埋める</li>
         <li>· provider を変えるときは seed で全量を入れ直す</li>
@@ -5145,7 +5180,14 @@
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">6 · 推薦処理の設計</p>
       <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">候補は距離と検索、文は LLM</h2>
-      <p class="text-sm text-muted mb-4 max-w-2xl leading-relaxed">地図経路と相談経路は分けて扱います。二つの経路を無理に混ぜず、入力に応じて候補を決めます。現時点では diversity rerank は未実装で、近い候補が似る可能性は残ります。</p>
+      <p class="lead-concl">順位を決めるのは距離と検索。LLM は文だけ、二つの経路は混ぜません。</p>
+      <div class="funnel" role="img" aria-label="候補、順位、理由文、案内文の流れ">
+        <div><b>候補</b><span>座標距離 ／ 意味検索</span></div>
+        <div><b>順位</b><span>近い順・類似度順<br>Top 4 固定</span></div>
+        <div><b>理由文</b><span>決定的な規則<br>LLM 不関与</span></div>
+        <div><b>案内文</b><span>LLM は説明のみ<br>失敗しても候補は返す</span></div>
+      </div>
+      <p class="viz-caption">diversity rerank は未実装で、近い候補が似る可能性は残ります。</p>
 
       <div class="sheet overflow-x-auto mb-5">
         <table class="grid-doc">
@@ -5319,7 +5361,12 @@
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">9 · 検証状況</p>
       <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">実験で確かめたこと、次に測ること</h2>
-      <p class="text-sm text-muted mb-5 max-w-2xl leading-relaxed">公開判定は工程の結果です。利用データは次の実験で取得します。二つを混ぜずに扱います。</p>
+      <p class="lead-concl">工程の判定と事業の数字は分けて扱います。Gate 3 は収益が済み、流量が残っています。</p>
+      <div class="fig-grid" role="img" aria-label="Gate 3進捗。検索150対1000、購入クリック16対50、初収益297円達成">
+        <div class="bar-row"><span>検索クリック/月</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span>約150 / 1,000</span></div>
+        <div class="bar-row"><span>購入クリック/30日</span><div class="bar-track"><div class="bar-fill hot" style="width:32%"></div></div><span>16 / 50</span></div>
+        <div class="bar-row"><span>初収益</span><div class="bar-track"><div class="bar-fill done" style="width:100%"></div></div><span>¥297 達成</span></div>
+      </div>
 
       <div class="split-ev">
         <div class="sheet p-4 sm:p-5">
@@ -5604,13 +5651,11 @@
         </svg>
       </div>
 
-      <p class="text-sm text-muted leading-relaxed max-w-2xl mb-3">
-        現時点の KomeSomme は、技術実験を公開し、初収益まで届いたプロダクトです。
-        課題定義、スコープ設計、データ構造、推薦処理、公開運用の境界を一人で組み立てました。
-      </p>
-      <p class="text-sm text-muted leading-relaxed max-w-2xl mb-6">
-        次の段階では、検索と外部転介で見つかる経路を太くし、購入クリックと再訪を検証します。Gate 3（検索約1,000件/月＋実収益）の流量側が残っています。
-      </p>
+      <div class="stair" role="img" aria-label="公開、初収益、流量の三段">
+        <div style="height:4.2rem"><b>公開</b><br>技術実験を一人で構築</div>
+        <div style="height:5.6rem"><b>初収益 ¥297</b><br>買う出口が機能</div>
+        <div style="height:7rem"><b>次：流量</b><br>検索と外部転介を太くし<br>購入クリックと再訪を検証</div>
+      </div>
 
       <div class="sheet p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
         <div>
