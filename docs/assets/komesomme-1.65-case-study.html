@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KomeSomme 1.65 — 味わいを、選べる形にする</title>
-  <meta name="description" content="KomeSomme の技術実験の記録。味わい地図と相談、推薦の境界、公開判定までを一人で組み立てた過程を示します。" />
+  <title>KomeSomme 1.65 — 味わいで選べるようにする</title>
+  <meta name="description" content="KomeSomme の技術実験の記録。味わいの地図と相談、推薦の境界、公開判定までを一人で組み立てた過程を示します。" />
   <style>/* tailwind utilities compiled locally (no CDN) */
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -4569,27 +4569,27 @@
             KomeSomme
           </h1>
           <p class="mt-3 font-display text-[clamp(1.15rem,2.4vw,1.65rem)] leading-snug text-brown max-w-xl">
-            味わいを、選べる形にする
+            味わいで選べるようにする
           </p>
           <p class="mt-4 text-sm sm:text-base text-ink/85 leading-relaxed max-w-xl">
-            スーパーの棚では産地と値段しか比べられません。今夜はすき焼きだから甘い米、焼き魚だからすっきりした米。そういう選び方を108銘柄でできるようにしたサイトです。
+            スーパーの棚では産地と値段しか比べられません。今夜はすき焼きだから甘い米、焼き魚だからすっきりした米。その選び方を108銘柄でできるサイトです。
           </p>
           <p class="mt-3 text-sm text-muted leading-relaxed max-w-xl">
-            味の地図、料理ページ13面、特集8件、読み物。作って、公開して、毎日直しています。一人です。
+            味わいの地図、料理ページ13面、特集8件、読み物。一人で作り、公開し、日々直しています。
           </p>
           <ul class="hero-spine" aria-label="実験の現在地">
-            <li><span>問い</span>甘み・粒立ちを同じ物差しで</li>
+            <li><span>問い</span>甘みと粒立ちを共通の尺度で比べる</li>
             <li><span>判断</span>候補は規則で決める。LLMは文だけ</li>
-            <li><span>次</span>いまは見つけてもらう段階</li>
+            <li><span>次</span>次の課題は、見つけてもらうこと</li>
           </ul>
         </div>
         <div class="lg:col-span-4">
           <p class="sec-label mb-3">この事例で示すこと</p>
           <ul class="space-y-2.5 text-sm text-ink/85 leading-relaxed list-none m-0 p-0 border-t border-ink/10 pt-3">
-            <li class="border-b border-ink/10 pb-2.5">構想から公開まで一人でやった</li>
-            <li class="border-b border-ink/10 pb-2.5">やらなかったことも理由付きで残した</li>
+            <li class="border-b border-ink/10 pb-2.5">構想から公開まで一人で担当</li>
+            <li class="border-b border-ink/10 pb-2.5">見送った案も理由とともに記録</li>
             <li class="border-b border-ink/10 pb-2.5">LLMに順位を決めさせない</li>
-            <li>測れた数字と、まだの数字を分けて書く</li>
+            <li>実測値と未計測の項目を分けて記載</li>
           </ul>
         </div>
       </div>
@@ -4606,7 +4606,7 @@
       <p class="lead-concl">12月10日、Amazonの管理画面に¥297と出ました。買われたのは米ではなく、ついでに買った別の商品でした。それでも初めての売上です。次は人を増やすこと。検索は月150件ほど、目標は1,000件です。</p>
       <div class="funnel" role="img" aria-label="見つかる、比べる、買うの三段階">
         <div><b>見つかる</b><span>検索 約150件/月<br>目標 1,000件</span></div>
-        <div><b>比べる</b><span>味わい地図・料理13面<br>特集8件・読み物</span></div>
+        <div><b>比べる</b><span>味わいの地図・料理13面<br>特集8件・読み物</span></div>
         <div><b>買う</b><span>購入クリック 16件/30日<br>初収益 ¥297</span></div>
       </div>
       <nav class="read-spine" aria-label="章の順">
@@ -4628,8 +4628,8 @@
     <div class="max-w-6xl mx-auto relative">
       <span class="ghost-num" data-speed="0.06">0</span>
       <p class="sec-label mb-2">0 · プロジェクトの進め方</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">背景から公開判定まで</h2>
-      <p class="text-muted text-sm max-w-2xl mb-5 leading-relaxed">公開して終わりにしません。数字を見て、次に直す場所を決めます。料理ページは閲覧58件で購入クリック4件、診断はほとんど押されませんでした。だから料理ページを増やし、診断は推すのをやめました。</p>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">背景から公開の判断まで</h2>
+      <p class="text-muted text-sm max-w-2xl mb-5 leading-relaxed">公開後も数字を見て、次に直す箇所を決めています。料理ページは閲覧58件で購入クリック4件、診断はほとんど使われませんでした。そのため料理ページを増やし、診断への誘導はやめました。</p>
       <div class="sheet p-3 sm:p-4" id="lifecycle-stage">
         <svg viewBox="0 0 1080 170" class="w-full h-auto" aria-label="ライフサイクル関係図">
           <defs>
@@ -4643,7 +4643,7 @@
             </g>
             <g class="life-step" data-step="1">
               <rect x="150" y="48" width="110" height="52" rx="8" fill="#FFFDF7" stroke="rgba(48,40,32,.12)"/>
-              <text x="205" y="70">概念</text><text x="205" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">Matrix / 侍米師</text>
+              <text x="205" y="70">概念</text><text x="205" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">味わいの地図と相談</text>
             </g>
             <g class="life-step" data-step="2">
               <rect x="290" y="48" width="110" height="52" rx="8" fill="#FFFDF7" stroke="rgba(48,40,32,.12)"/>
@@ -4651,11 +4651,11 @@
             </g>
             <g class="life-step" data-step="3">
               <rect x="430" y="48" width="110" height="52" rx="8" fill="#FFFDF7" stroke="rgba(48,40,32,.12)"/>
-              <text x="485" y="70">設計</text><text x="485" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">二本立て</text>
+              <text x="485" y="70">設計</text><text x="485" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">地図と相談の二系統</text>
             </g>
             <g class="life-step" data-step="4">
               <rect x="570" y="48" width="110" height="52" rx="8" fill="#FFFDF7" stroke="rgba(48,40,32,.12)"/>
-              <text x="625" y="70">実装</text><text x="625" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">段階ごと</text>
+              <text x="625" y="70">実装</text><text x="625" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">段階公開</text>
             </g>
             <g class="life-step" data-step="5">
               <rect x="710" y="48" width="110" height="52" rx="8" fill="#FFFDF7" stroke="rgba(48,40,32,.12)"/>
@@ -4663,7 +4663,7 @@
             </g>
             <g class="life-step" data-step="6">
               <rect x="850" y="48" width="100" height="52" rx="8" fill="#FFF5E5" stroke="rgba(48,40,32,.12)"/>
-              <text x="900" y="70">判定</text><text x="900" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">公開判定</text>
+              <text x="900" y="70">検証結果</text><text x="900" y="86" font-size="9" fill="#6B5B4B" font-family="Zen Kaku Gothic New">公開の判断</text>
             </g>
             <g class="life-step" data-step="7">
               <rect x="980" y="48" width="90" height="52" rx="8" fill="#FFFDF7" stroke="rgba(48,40,32,.12)"/>
@@ -4675,7 +4675,7 @@
             <path d="M540 74 H568"/><path d="M680 74 H708"/><path d="M820 74 H848"/><path d="M950 74 H978"/>
           </g>
           <path id="life-feedback" d="M900 100 C900 145 65 145 65 100" fill="none" stroke="#E56B3F" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#arrHarvest)"/>
-          <text x="480" y="162" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">破線：公開後の観測を、次の課題定義へ戻す（docs/20）</text>
+          <text x="480" y="162" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">破線：公開後の観測を次の課題設定へ戻す</text>
         </svg>
       </div>
     </div>
@@ -4688,7 +4688,7 @@
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">1 · 課題定義とスコープ</p>
       <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">今夜の料理や好みに合う米を選ぶ</h2>
-      <p class="lead-concl">棚に並ぶのは産地と値段。知りたいのは、今夜のおかずに合うかどうかです。</p>
+      <p class="lead-concl">棚に並ぶのは産地と値段です。知りたいのは、今夜のおかずに合うかどうかです。</p>
       <div class="mx2">
         <div><h4>店頭・通販で並ぶもの</h4><p>産地 ／ 価格 ／ 還元率<br>銘柄同士を同じ物差しで比べにくい</p></div>
         <div><h4>食卓で決めたいもの</h4><p>甘み ／ 粒立ち ／ おかずとの相性<br>今夜の料理に合うかどうか</p></div>
@@ -4757,10 +4757,10 @@
             <text x="64" y="268" font-family="Zen Kaku Gothic New" font-size="12" fill="#302820">整った時点で着手</text>
           </g>
 
-          <text x="390" y="422" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">中心ほど今やっていること。破線の外は、やらないと決めたものです。</text>
+          <text x="390" y="422" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">中心に近いほど現在の対象です。破線の外は、対象外と決めたものです。</text>
         </svg>
       </div>
-      <p class="viz-caption">108銘柄の味と相性は手で書いてGitに置いています。更新を止めればただの負債です。参入障壁などと呼べるものではありません。</p>
+      <p class="viz-caption">108銘柄の味と相性は手で書いてGitに置いています。更新を止めれば維持コストだけが残ります。参入障壁と呼べるものではありません。</p>
     </div>
   </section>
 
@@ -4771,21 +4771,21 @@
     <div class="pin-stage" id="matrix-stage">
       <div class="max-w-6xl mx-auto w-full">
         <p class="sec-label mb-2">2 · プロダクト体験</p>
-        <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">味わい地図と相談</h2>
-        <p class="text-muted text-sm max-w-2xl mb-3 leading-relaxed">横軸が甘み、縦軸が粒感。探針を動かすと近い四銘柄が出ます。ベクトル検索は裏側です。</p>
+        <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">味わいの地図と相談</h2>
+        <p class="text-muted text-sm max-w-2xl mb-3 leading-relaxed">横軸は甘み、縦軸は粒感です。ポインタを動かすと近い4銘柄が表示されます。</p>
         <div class="mx2" style="max-width:52rem">
-            <div><h4>汎用チャット</h4><p>文章はうまい。でも銘柄の味を知らないし、買う場所への出口もない</p></div>
-            <div><h4>KomeSomme</h4><p>味のデータが正本。候補は距離と規則、LLMは案内文だけ</p></div>
+            <div><h4>汎用チャット</h4><p>文章は自然でも、銘柄ごとの味のデータを持たず、購入先への導線もありません</p></div>
+            <div><h4>KomeSomme</h4><p>味のデータが正本です。候補は距離と規則で決め、LLMは案内文だけを書きます</p></div>
           </div>
         <div class="grid lg:grid-cols-12 gap-5 items-stretch">
           <div class="lg:col-span-4">
             <div class="concept-chips">
-              <div class="concept-chip"><strong>味わいの盤面</strong><span>甘みと粒感の二次元盤。探針が好みの位置を示す</span></div>
-              <div class="concept-chip"><strong>侍米師</strong><span>上位四銘柄。案内文は LLM、候補は規則と距離</span></div>
-              <div class="concept-chip"><strong>二本立て</strong><span>地図の順位は端末内。一覧は catalog。相談だけサーバ。結果は混ぜない</span></div>
-              <div class="concept-chip"><strong>購入</strong><span>銘柄から通販・ふるさとへ。SKU 突合は未完</span></div>
+              <div class="concept-chip"><strong>味わいの地図</strong><span>甘みと粒感の二次元マップ。ポインタが好みの位置を示す</span></div>
+              <div class="concept-chip"><strong>侍米師</strong><span>上位4銘柄。案内文はLLM、候補は規則と距離で決定</span></div>
+              <div class="concept-chip"><strong>地図と相談の二系統</strong><span>地図の順位は端末内で計算。一覧はカタログ、相談のみサーバを使い、結果は混ぜません</span></div>
+              <div class="concept-chip"><strong>購入</strong><span>銘柄ページから通販・ふるさと納税へ。販売単位（SKU）との突合は未了</span></div>
             </div>
-            <p id="matrix-phase" class="mt-3 text-xs font-mono text-brown min-h-[1.25rem]">スクロールで探針が銘柄付近をなぞります</p>
+            <p id="matrix-phase" class="mt-3 text-xs font-mono text-brown min-h-[1.25rem]">スクロールでポインタが銘柄付近をなぞります</p>
           </div>
           <div class="lg:col-span-8">
             <div class="sheet p-2.5 sm:p-4">
@@ -4798,7 +4798,7 @@
                 <div id="rice-points"></div>
                 <div id="smart-probe" class="smart-probe" style="left:52%;top:48%" role="slider" aria-label="味わいの点" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
-              <p class="mt-2 text-xs text-muted">各銘柄の座標はカタログ上の固定値です。動くのは探針だけで、近い四銘柄を公開サイトと同じ粒度で強調します。</p>
+              <p class="mt-2 text-xs text-muted">各銘柄の座標はカタログ上の固定値です。動くのはポインタだけで、近い四銘柄を公開サイトと同じ粒度で強調します。</p>
               <p id="knn-readout" class="mt-1 text-xs font-mono text-brown"></p>
             </div>
           </div>
@@ -4814,14 +4814,14 @@
   <section id="wedge" class="px-5 sm:px-10 sec-y flow-block" data-chapter="wedge">
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">3 · 独自性と商業上の位置づけ</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">構造化カタログが現時点の特徴</h2>
-      <p class="text-sm text-muted mb-5 max-w-2xl leading-relaxed">順位はデータで決めます。LLMに任せるのは説明文だけです。</p>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">特徴は、構造化したカタログにある</h2>
+      <p class="text-sm text-muted mb-5 max-w-2xl leading-relaxed">順位はデータで決め、LLMに任せるのは説明文だけです。</p>
 
       <div class="wedge-story" aria-label="独自性の流れ">
         <article class="wedge-beat">
-          <p class="eyebrow">01 · 痛み</p>
-          <h3>相性が、表に出ない</h3>
-          <p>産地も値段も分かる。今夜のおかずに合うかだけが分からない。「向かない組み合わせ」はどこにも書いてありません。</p>
+          <p class="eyebrow">01 · 課題</p>
+          <h3>相性が表示されていない</h3>
+          <p>産地と値段は分かります。分からないのは、今夜のおかずに合うかどうかです。「向かない組み合わせ」も表示されていません。</p>
           <div class="wedge-alts" aria-label="いまの代替">
             <span>人気順</span>
             <span>価格・産地</span>
@@ -4833,11 +4833,11 @@
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <article class="wedge-beat is-focus">
-          <p class="eyebrow">02 · くさび</p>
-          <h3>四つに絞って、買える</h3>
-          <p>「カレーに合う米」と打てば四銘柄に絞って、買うボタンまで置きます。</p>
-          <div class="wedge-chain" aria-label="くさびの構成">
-            <span>味わい地図</span>
+          <p class="eyebrow">02 · 入口</p>
+          <h3>4銘柄に絞り、購入先まで示す</h3>
+          <p>「カレーに合う米」と入力すると4銘柄に絞り、購入ボタンまで表示します。</p>
+          <div class="wedge-chain" aria-label="入口の構成">
+            <span>味わいの地図</span>
             <span>相談</span>
             <span>比較表</span>
             <span>買う出口</span>
@@ -4847,9 +4847,9 @@
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <article class="wedge-beat">
-          <p class="eyebrow">03 · 正本</p>
-          <h3>カタログが順位を決める</h3>
-          <p>正本はGitのカタログです。LLMは事実も順位も持ちません。</p>
+          <p class="eyebrow">03 · データの正本</p>
+          <h3>順位はカタログのデータで決まる</h3>
+          <p>正本はGit上のカタログです。LLMは事実も順位も決めません。</p>
         </article>
       </div>
 
@@ -4890,7 +4890,7 @@
         </div>
       </div>
       <p class="bound-update"><strong>更新</strong> — 正本は Git。validate:rice で必須フィールドと範囲を検査し、公開銘柄は108件。埋め込みは同一モデル版で全量再計算する。</p>
-      <p class="viz-caption">手書きカタログは強みにも負債にもなります。米以外に広げる前に、100銘柄追加するのに何時間かかるか測ります。</p>
+      <p class="viz-caption">手書きのカタログは強みにも維持コストにもなります。他カテゴリへ広げる前に、100銘柄の追加にかかる時間を測ります。</p>
     </div>
   </section>
 
@@ -4900,8 +4900,8 @@
   <section id="decision" class="px-5 sm:px-10 sec-y flow-block" data-chapter="decision">
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">4 · 技術選定</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">レイヤー別のトレードオフ</h2>
-      <p class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">各層で、採用したものと見送ったものを並べました。</p>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">層ごとの採用と見送り</h2>
+      <p class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">層ごとに、採用したものと見送ったものを並べています。</p>
       <ul class="judge-legend" aria-label="凡例">
         <li><span class="mark-o" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="7"/></svg></span>採用</li>
         <li><span class="mark-x" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 16l32 32M48 16L16 48" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span>見送り</li>
@@ -4953,7 +4953,7 @@
             <tr class="judge-row">
               <th class="layer" scope="row">Recommend</th>
               <td class="judge-cell">
-                <div class="judge-mark is-keep" aria-label="採用"><span class="sym" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="7"/></svg></span><span class="copy"><span class="name">二本立て（座標 + 意味）</span></span></div>
+                <div class="judge-mark is-keep" aria-label="採用"><span class="sym" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="7"/></svg></span><span class="copy"><span class="name">二系統（座標 + 意味）</span></span></div>
               </td>
               <td class="judge-cell">
                 <div class="judge-mark is-drop" aria-label="見送り"><span class="sym" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 16l32 32M48 16L16 48" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span><span class="copy"><span class="name">操作のたびに LLM</span></span></div>
@@ -4983,7 +4983,7 @@
           </tbody>
         </table>
       </div>
-      <p class="viz-caption">一人で運用できる範囲に収めるためです。部品が増えるほど、夜中に直す場所が増えます。</p>
+      <p class="viz-caption">一人で運用できる範囲に収めるためです。構成要素が増えるほど、障害時に見る箇所が増えます。</p>
 
       <h3 class="font-display text-lg text-ink mt-6 mb-2 font-medium">埋め込み切替の原則</h3>
       <p class="lead-concl">次元が同じでも、ベクトル空間は別物。モデル版で切り分けて持ちます。</p>
@@ -4998,7 +4998,7 @@
         <li>· 異モデルのベクトルを同じ match_rice_profiles に入れない</li>
       </ul>
 
-      <h3 class="font-display text-lg text-ink mb-3 font-medium">選定メモ（短い ADR）</h3>
+      <h3 class="font-display text-lg text-ink mb-3 font-medium">選定メモ（判断記録）</h3>
       <div class="adr-grid mb-2">
         <article class="adr-card">
           <h3>Next.js 同一リポジトリ</h3>
@@ -5017,7 +5017,7 @@
           </dl>
         </article>
         <article class="adr-card">
-          <h3>二本立て（座標 / 意味）</h3>
+          <h3>二系統（座標 / 意味）</h3>
           <dl>
             <dt>制約</dt><dd>地図操作は低遅延。相談だけ外部モデル費用が発生する</dd>
             <dt>捨てたもの</dt><dd>操作のたびに LLM / 埋め込み</dd>
@@ -5025,7 +5025,7 @@
           </dl>
         </article>
         <article class="adr-card">
-          <h3>Top 4 固定</h3>
+          <h3>上位4件に固定</h3>
           <dl>
             <dt>制約</dt><dd>画面と API の粒度を揃える。選び直しの負荷を抑える</dd>
             <dt>捨てたもの</dt><dd>可変件数や無限スクロール推薦</dd>
@@ -5043,8 +5043,8 @@
     <div class="pin-stage" id="swim-stage">
       <div class="max-w-[1100px] mx-auto w-full">
         <p class="sec-label mb-2">5 · 処理の流れ</p>
-        <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">レイヤ別のデータフロー</h2>
-        <p id="swim-phase" class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">地図の順位は端末の中で計算します。相談だけサーバを使います。混ぜません。</p>
+        <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">層ごとのデータの流れ</h2>
+        <p id="swim-phase" class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">地図の順位は端末内で計算し、相談のみサーバを使います。両者は混ぜません。</p>
         <div class="sheet p-3 sm:p-5">
           <svg id="swimlane-svg" viewBox="0 0 1060 460" class="w-full" aria-label="処理の流れ">
             <defs>
@@ -5179,15 +5179,15 @@
   <section id="ranking" class="px-5 sm:px-10 pb-[var(--sec-y)] flow-block" data-chapter="ranking">
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">6 · 推薦処理の設計</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">候補は距離と検索、文は LLM</h2>
-      <p class="lead-concl">順位は距離と検索。LLMは文だけです。</p>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">候補は距離と検索で決め、LLMは文だけを書く</h2>
+      <p class="lead-concl">順位は距離と検索で決めます。LLMは文だけを書きます。</p>
       <div class="funnel" role="img" aria-label="候補、順位、理由文、案内文の流れ">
         <div><b>候補</b><span>座標距離 ／ 意味検索</span></div>
-        <div><b>順位</b><span>近い順・類似度順<br>Top 4 固定</span></div>
+        <div><b>順位</b><span>近い順・類似度順<br>上位4件に固定</span></div>
         <div><b>理由文</b><span>決定的な規則<br>LLM 不関与</span></div>
         <div><b>案内文</b><span>LLM は説明のみ<br>失敗しても候補は返す</span></div>
       </div>
-      <p class="viz-caption">diversity rerank は未実装で、近い候補が似る可能性は残ります。</p>
+      <p class="viz-caption">多様性を確保する再順位付けは未実装のため、近い候補同士が似る可能性は残ります。</p>
 
       <div class="sheet overflow-x-auto mb-5">
         <table class="grid-doc">
@@ -5197,14 +5197,14 @@
           <tbody>
             <tr><td>地図</td><td>甘み・粒感の二次元距離（端末内）</td><td>近い順。多様性なし</td><td>上位四件 + 短い理由文（規則）。LLM 案内なし</td></tr>
             <tr><td>相談</td><td>銘柄名ヒット、または埋め込み → pgvector</td><td>類似度（モデル版でフィルタ）</td><td>上位四件 + 理由 + 案内</td></tr>
-            <tr><td>相性整理レイヤー</td><td>なし</td><td>順位は変えない</td><td>カード理由文（決定的）</td></tr>
+            <tr><td>相性の整理</td><td>なし</td><td>順位は変えない</td><td>カード理由文（決定的）</td></tr>
             <tr><td>案内文</td><td>なし</td><td>LLM は説明のみ</td><td>失敗しても上位四件は返す</td></tr>
           </tbody>
         </table>
       </div>
 
       <article class="issue-card mb-5">
-        <p class="eyebrow">相性整理レイヤー（料理相性ルール）</p>
+        <p class="eyebrow">相性の整理（料理相性ルール）</p>
         <p class="body">理由文は規則で組み立てます。LLMが落ちても候補と理由は出ます。案内文だけが消えます。</p>
       </article>
 
@@ -5214,13 +5214,13 @@
             <tr><th>場面</th><th>地図</th><th>相談</th><th>どちらが正か</th></tr>
           </thead>
           <tbody>
-            <tr><td>探針だけ動かす</td><td>座標の上位四件</td><td>使わない</td><td>座標</td></tr>
+            <tr><td>ポインタだけ動かす</td><td>座標の上位四件</td><td>使わない</td><td>座標</td></tr>
             <tr><td>一文だけ送る</td><td>使わない</td><td>意味検索の上位四件</td><td>相談</td></tr>
             <tr><td>相談のあと地図が寄る</td><td>1 位付近へ移動（表示）</td><td>相談結果が先</td><td>相談。地図は追従</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="viz-caption">地図推薦と相談推薦の一致率は、まだ公開していません。必要になった段階で、ログと人手評価によって確認します。</p>
+      <p class="viz-caption">地図と相談の推薦の一致率は未計測です。必要になった段階で、ログと人手評価で確認します。</p>
     </div>
   </section>
 
@@ -5231,7 +5231,7 @@
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">7 · 実装と公開判定</p>
       <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">段階ごとの公開条件</h2>
-      <p class="text-sm text-muted mb-4 max-w-2xl leading-relaxed">Gateを通らないと次へ進めません。</p>
+      <p class="text-sm text-muted mb-4 max-w-2xl leading-relaxed">各段階の条件を満たすまで次へ進みません。</p>
       <div class="viz-sheet mb-5">
         <svg id="pipe-svg" viewBox="0 0 1040 210" class="w-full" role="img" aria-label="実装から公開までの品質パイプライン">
           <g class="pipe-belt">
@@ -5271,7 +5271,7 @@
             <rect x="428" y="72" width="148" height="92" rx="12" fill="#FFFDF7" stroke="rgba(48,40,32,.12)" stroke-width="1.25"/>
             <text x="442" y="94" font-family="IBM Plex Mono" font-size="11" fill="#E56B3F">03</text>
             <text x="442" y="116" font-family="Shippori Mincho" font-size="15" fill="#302820">地図 UX</text>
-            <text x="442" y="136" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">Matrix · Top4 · 和紙</text>
+            <text x="442" y="136" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">味わいの地図 · 上位4件</text>
             <rect x="438" y="146" width="128" height="12" rx="3" fill="rgba(229,107,63,.08)"/>
             <text x="502" y="156" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#704522">地図操作≠API</text>
           </g>
@@ -5334,7 +5334,7 @@
   <section id="threat" class="px-5 sm:px-10 sec-y flow-block" data-chapter="threat">
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">8 · 脅威と運用上のリスク</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">公開サイトと、この HTML は別物</h2>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">公開サイトとこの紹介ページの区別</h2>
       <p class="text-sm text-muted mb-4 max-w-2xl leading-relaxed">このページは紹介用のHTMLです。公開サイトはNext.jsで別に動いています。以下は公開サイト側の話です。</p>
       <div class="sheet overflow-x-auto mb-5">
         <table class="grid-doc">
@@ -5350,7 +5350,7 @@
           </tbody>
         </table>
       </div>
-      <p class="paper-note max-w-2xl">公開を優先したので、計測はまだ週次で回せていません。見えている数字と、見えていない数字を混ぜないようにしています。</p>
+      <p class="paper-note max-w-2xl">公開を優先したため、計測はまだ週次で回せていません。実測値と未計測の項目は混ぜずに書いています。</p>
     </div>
   </section>
 
@@ -5360,8 +5360,8 @@
   <section id="validate" class="px-5 sm:px-10 sec-y flow-block" data-chapter="validate">
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">9 · 検証状況</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">実験で確かめたこと、次に測ること</h2>
-      <p class="lead-concl">収益は出ました。流量が足りません。12月14日に兵庫の新品種コ・ノ・ホ・シの記事を書いてXに投稿したら、一晩で699回見られました。普段の投稿は数十回です。公式アカウントに届く記事を書く。それが今の集客です。</p>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">確かめたことと、次に測ること</h2>
+      <p class="lead-concl">収益は出ました。流入が足りません。12月14日に兵庫の新品種コ・ノ・ホ・シの記事を書いてXに投稿したら、一晩で699回見られました。普段の投稿は数十回です。公式アカウントに届く記事を書くことが、現在の流入獲得の中心です。</p>
       <div class="fig-grid" role="img" aria-label="Gate 3進捗。検索150対1000、購入クリック16対50、初収益297円達成">
         <div class="bar-row"><span>検索クリック/月</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span>約150 / 1,000</span></div>
         <div class="bar-row"><span>購入クリック/30日</span><div class="bar-track"><div class="bar-fill hot" style="width:32%"></div></div><span>16 / 50</span></div>
@@ -5373,7 +5373,7 @@
           <h3>今回の実験で確かめたこと</h3>
           <ul class="ev-list">
             <li class="ev-row">
-              <p class="ev-title">公開判定</p>
+              <p class="ev-title">公開の判断</p>
               <p class="ev-proof">初期公開条件チェックリスト · smoke 2026-09-07（地図・相談上位四件・購入リンク）</p>
             </li>
             <li class="ev-row">
@@ -5414,7 +5414,7 @@
       </div>
 
       <h3 class="font-display text-lg text-ink mb-3 font-medium">今後の検証計画</h3>
-      <p class="paper-note max-w-3xl mb-4">測っていない数字を成果とは書きません。次に確かめるのは、<strong style="color:#E56B3F;font-weight:600">推薦のあと、購入導線（shop_click）が起きるか</strong>です。地図操作や相談送信は診断用の副指標とします。</p>
+      <p class="paper-note max-w-3xl mb-4">未計測の数字は成果として書きません。次に確かめるのは、<strong style="color:#E56B3F;font-weight:600">推薦のあと、購入導線（shop_click）が起きるか</strong>です。地図操作や相談送信は診断用の副指標とします。</p>
       <div class="sheet overflow-x-auto mb-2">
         <table class="grid-doc">
           <thead>
@@ -5448,7 +5448,7 @@
           </tbody>
         </table>
       </div>
-      <p class="viz-caption">母数が小さいのでMAUやCVRの目標は置きません。測る項目と、結果次第でやることだけ先に決めます。</p>
+      <p class="viz-caption">件数がまだ少ないのでMAUやCVRの目標は置きません。測る項目と、結果次第でやることだけ先に決めます。</p>
     </div>
   </section>
 
@@ -5459,8 +5459,8 @@
     <div class="pin-stage" id="road-stage">
       <div class="max-w-6xl mx-auto w-full">
         <p class="sec-label mb-2">10 · ロードマップ</p>
-        <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">米カテゴリ内で運用手順を固める</h2>
-        <p id="road-phase" class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">順番は、見つけてもらう、買ってもらう、また来てもらう。その先の横展開はまだ約束しません。</p>
+        <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">まず米の範囲で運用を固める</h2>
+        <p id="road-phase" class="text-sm text-muted mb-3 max-w-2xl leading-relaxed">順番は、見つけてもらう、買ってもらう、また来てもらう。その先の他カテゴリへの展開は、まだ決めていません。</p>
         <div class="sheet p-3 sm:p-6">
           <svg id="road-svg" viewBox="0 0 1000 560" class="w-full" aria-label="これからの道">
             <defs>
@@ -5488,7 +5488,7 @@
               <line x1="160" y1="370" x2="160" y2="400" stroke="#E56B3F" stroke-width="1.25" stroke-dasharray="3 3"/>
               <rect x="50" y="402" width="180" height="72" rx="10" fill="#FFFDF7" stroke="rgba(229,107,63,.35)"/>
               <text x="140" y="426" text-anchor="middle" font-size="12" fill="#302820" font-family="Zen Kaku Gothic New">地図・相談・事典</text>
-              <text x="140" y="446" text-anchor="middle" font-size="11" fill="#6B5B4B" font-family="Zen Kaku Gothic New">買う出口まで。公開判定を満たした</text>
+              <text x="140" y="446" text-anchor="middle" font-size="11" fill="#6B5B4B" font-family="Zen Kaku Gothic New">購入導線まで実装し、公開条件を満たした</text>
             </g>
 
             <g class="road-pin" id="road-pin-now">
@@ -5537,16 +5537,16 @@
               <circle cx="880" cy="115" r="8" fill="#FFFDF7"/>
               <line x1="880" y1="87" x2="880" y2="40" stroke="#766658" stroke-width="1.15" stroke-dasharray="3 3"/>
               <rect x="775" y="8" width="210" height="28" rx="8" fill="none" stroke="rgba(48,40,32,.22)" stroke-dasharray="3 2"/>
-              <text x="880" y="26" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">未確約：画像認識・機器連携</text>
+              <text x="880" y="26" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">未確定：画像認識・機器連携</text>
               <line x1="880" y1="135" x2="880" y2="200" stroke="#766658" stroke-width="1.15" stroke-dasharray="3 3"/>
               <rect x="775" y="204" width="210" height="72" rx="10" fill="none" stroke="rgba(48,40,32,.2)" stroke-dasharray="4 3"/>
               <text x="880" y="228" text-anchor="middle" font-size="12" font-family="Shippori Mincho" fill="#302820">桃 / 和牛 / 酒 Somme</text>
               <text x="880" y="248" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">米の型が回ってから</text>
-              <text x="880" y="264" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">確約ではない見通し</text>
+              <text x="880" y="264" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">未確定の見通し</text>
             </g>
 
             <circle id="road-traveler" r="6" fill="#E56B3F" stroke="#FFFDF7" stroke-width="2" opacity="0"/>
-            <text x="500" y="545" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">Phase 2 で見つかる・買う。Phase 3 で再訪。構想は仮説。破線は未確約</text>
+            <text x="500" y="545" text-anchor="middle" font-size="10" fill="#6B5B4B" font-family="Zen Kaku Gothic New">Phase 2 で見つかる・買う。Phase 3 で再訪。構想は仮説。破線は未確定</text>
           </svg>
         </div>
       </div>
@@ -5558,7 +5558,7 @@
             <div class="grid md:grid-cols-3 gap-4 mb-4">
         <article class="issue-card">
           <p class="eyebrow">Phase 2 · 運用手順を閉じる</p>
-          <p class="body" style="margin-bottom:.55rem">料理ページと銘柄くらべから、買うボタンまで。途中で人が消える場所を潰します。</p>
+          <p class="body" style="margin-bottom:.55rem">料理ページと銘柄くらべから、買うボタンまで。途中で離脱する箇所を減らします。</p>
           <ul class="space-y-1.5 text-sm text-muted leading-relaxed list-none m-0 p-0">
             <li>· 料理・シーン別の入口</li>
             <li>· 銘柄比較と「向かない」</li>
@@ -5582,7 +5582,7 @@
           <ul class="space-y-1.5 text-sm text-muted leading-relaxed list-none m-0 p-0">
             <li>· 進入: 4 週の観測で信号が続く</li>
             <li>· 進入: 銘柄追加の工数が見積もれる</li>
-            <li>· 未確約: 画像認識・機器連携</li>
+            <li>· 未確定: 画像認識・機器連携</li>
           </ul>
         </article>
       </div>
@@ -5599,7 +5599,7 @@
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-muted mb-6 leading-relaxed">順番を間違えると、回っていない運用を複製するだけです。</p>
+      <p class="text-xs text-muted mb-6 leading-relaxed">順番を間違えると、回っていない運用を他カテゴリへ広げるだけです。</p>
     </div>
   </section>
 
@@ -5609,13 +5609,13 @@
   <section id="closing" class="px-5 sm:px-10 sec-y flow-block" data-chapter="closing">
     <div class="max-w-6xl mx-auto">
       <p class="sec-label mb-2">結論</p>
-      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">判断を残す</h2>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">判断の記録</h2>
       <p class="text-sm text-muted mb-5 max-w-2xl leading-relaxed">
-        ¥297の次は、検索1,000件と購入クリック50件。届かなければ、やり方を変えます。
+        次の目標は検索1,000件/月と購入クリック50件/30日です。届かなければ方法を変えます。
       </p>
 
       <div class="viz-sheet mb-5">
-        <svg id="close-svg" viewBox="0 0 960 280" class="w-full" role="img" aria-label="まとめの三点。カタログ正本、文書化された判断、工程と事業の切り分け">
+        <svg id="close-svg" viewBox="0 0 960 280" class="w-full" role="img" aria-label="まとめの三点。カタログが正本、文書化された判断、工程と事業の切り分け">
           <defs>
             <filter id="closeSoft" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#302820" flood-opacity="0.08"/>
@@ -5629,38 +5629,38 @@
           <g class="close-node" id="close-catalog">
             <circle cx="180" cy="140" r="54" fill="#FFFDF7" stroke="#E56B3F" stroke-width="1.75" filter="url(#closeSoft)"/>
             <text x="180" y="128" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#E56B3F">01</text>
-            <text x="180" y="148" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#302820">カタログ正本</text>
-            <text x="180" y="168" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">LLM は順位を持たない</text>
+            <text x="180" y="148" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#302820">カタログが正本</text>
+            <text x="180" y="168" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">LLMは順位を決めない</text>
           </g>
 
           <g class="close-node" id="close-docs">
             <circle cx="480" cy="140" r="54" fill="#FFFDF7" stroke="#D49A2A" stroke-width="1.75" filter="url(#closeSoft)"/>
             <text x="480" y="128" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#D49A2A">02</text>
-            <text x="480" y="148" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#302820">判断の文書化</text>
-            <text x="480" y="168" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">採用と見送りを残す</text>
+            <text x="480" y="148" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#302820">判断を文書化</text>
+            <text x="480" y="168" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">採用と見送りの理由を記録</text>
           </g>
 
           <g class="close-node" id="close-split">
             <circle cx="780" cy="140" r="54" fill="#FFFDF7" stroke="#7BB894" stroke-width="1.75" filter="url(#closeSoft)"/>
             <text x="780" y="128" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#4A7A5D">03</text>
-            <text x="780" y="148" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#302820">証拠の切り分け</text>
-            <text x="780" y="168" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">工程 ≠ 事業価値</text>
+            <text x="780" y="148" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#302820">実測と未計測の区別</text>
+            <text x="780" y="168" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#6B5B4B">作れたことと、使われることは別</text>
           </g>
 
-          <text x="480" y="236" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#6B5B4B">記録はここまで。続きは数字で</text>
+          <text x="480" y="236" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#6B5B4B">次の判断材料は、検索と購入クリックの推移です</text>
         </svg>
       </div>
 
-      <div class="stair" role="img" aria-label="公開、初収益、流量の三段">
-        <div style="height:4.2rem"><b>公開</b><br>技術実験を一人で構築</div>
-        <div style="height:5.6rem"><b>初収益 ¥297</b><br>買う出口が機能</div>
-        <div style="height:7rem"><b>次：流量</b><br>検索と外部転介を太くし<br>購入クリックと再訪を検証</div>
+      <div class="stair" role="img" aria-label="公開、初収益、流入の三段">
+        <div style="height:4.2rem"><b>公開</b><br>一人で構築・運用</div>
+        <div style="height:5.6rem"><b>初収益 ¥297</b><br>購入導線が機能している</div>
+        <div style="height:7rem"><b>次：流入を増やす</b><br>検索流入と外部からの紹介を増やし<br>購入クリックと再訪を検証</div>
       </div>
 
       <div class="sheet p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
         <div>
           <p class="sec-label mb-2">公開サイト</p>
-          <p class="font-display text-lg sm:text-xl text-ink max-w-lg leading-snug">味の地図は公開サイトで触れます。</p>
+          <p class="font-display text-lg sm:text-xl text-ink max-w-lg leading-snug">味わいの地図は公開サイトで触れます。</p>
         </div>
         <a href="https://komesomme.jp" class="cta shrink-0" target="_blank" rel="noopener">komesomme.jp ↗</a>
       </div>
@@ -6195,7 +6195,7 @@
           else if (p < 0.5) phaseEl.textContent = 'NOW · 1.65 読み物と外部転介';
           else if (p < 0.62) phaseEl.textContent = 'Phase 2 · 見つかる・比べる・買う';
           else if (p < 0.82) phaseEl.textContent = 'Phase 3 · また来てもらう（再訪）';
-          else phaseEl.textContent = '構想 · 将来的なカテゴリ展開の仮説（未確約）';
+          else phaseEl.textContent = '構想 · 将来的なカテゴリ展開の仮説（未確定）';
         },
       },
     });
