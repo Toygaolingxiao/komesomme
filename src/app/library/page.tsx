@@ -29,6 +29,9 @@ export function generateMetadata(): Metadata {
     description,
     alternates: { canonical: "/library" },
     openGraph: {
+      url: "/library?card=v2",
+      type: "website",
+      locale: "ja_JP",
       title: "銘柄ライブラリ",
       description,
       images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],

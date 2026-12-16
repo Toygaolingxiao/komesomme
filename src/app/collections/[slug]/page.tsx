@@ -10,7 +10,6 @@ import { EDITORIAL_COLLECTIONS } from "@/data/editorial/collections";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
 import { collectionBySlug, collectionPublishedIso } from "@/lib/editorial/collections";
 import { articleLd, breadcrumbListLd, type SeoLink } from "@/lib/seo/jsonLd";
-import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -39,15 +38,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: collection.dek,
     alternates: { canonical: `/collections/${collection.slug}` },
     openGraph: {
+      url: `/collections/${collection.slug}?card=v2`,
       title: `${collection.title}｜特集`,
       description: collection.dek,
       type: "article",
-      images: [ogShareImage(`/collections/${collection.slug}`, "KomeSomme 特集")],
+      locale: "ja_JP",
+      images: [{ url: `/brand-art/collections/og-cards-v2/${collection.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 特集", type: "image/jpeg" as const }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${collection.title}｜特集`,
       description: collection.dek,
+      images: [{ url: `/brand-art/collections/og-cards-v2/${collection.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 特集", type: "image/jpeg" as const }],
     },
   };
 }
@@ -69,7 +71,7 @@ export default async function CollectionPage({ params }: PageProps) {
             headline: `${collection.title}｜特集`,
             description: collection.dek,
             path: `/collections/${collection.slug}`,
-            imagePath: `/collections/${collection.slug}/opengraph-image.png`,
+            imagePath: `/brand-art/collections/og-cards-v2/${collection.slug}.jpg`,
             datePublished: collectionPublishedIso(collection.dateLabel),
             dateModified: collection.updatedLabel
               ? collectionPublishedIso(collection.updatedLabel)

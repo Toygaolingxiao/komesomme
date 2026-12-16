@@ -45,6 +45,7 @@ export async function generateMetadata({
     description: page.dek,
     alternates: { canonical: `/compare/${page.slug}` },
     openGraph: {
+      url: `/compare/${page.slug}?card=v2`,
       title: `${a.name}と${b.name}、どう違う？`,
       description: page.dek,
       type: "article",
