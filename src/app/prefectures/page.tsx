@@ -18,7 +18,6 @@ import {
   prefecturesWithFewBrands,
 } from "@/lib/editorial/prefectures";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
-import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 const DESCRIPTION = `銘柄が3つ以上ある${PREFECTURE_PAGES.length}の産地について、銘柄の一覧と味わいの平均像をまとめました。銘柄の少ない産地も含め、記録のある産地はすべて並べています。産地は、ふるさと納税の寄附先でもあります。`;
 
@@ -27,15 +26,18 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/prefectures" },
   openGraph: {
+    url: "/prefectures?card=v2",
+    locale: "ja_JP",
     title: "産地から選ぶ｜都道府県別の米と銘柄",
     description: DESCRIPTION,
     type: "website",
-    images: [ogShareImage("/prefectures", "KomeSomme 産地から選ぶ")],
+    images: [{ url: "/brand-art/pages/og-cards-v2/prefectures.jpg", width: 1200, height: 630, alt: "KomeSomme 産地から選ぶ", type: "image/jpeg" as const }],
   },
   twitter: {
     card: "summary_large_image",
     title: "産地から選ぶ｜都道府県別の米と銘柄",
     description: DESCRIPTION,
+    images: [{ url: "/brand-art/pages/og-cards-v2/prefectures.jpg", width: 1200, height: 630, alt: "KomeSomme 産地から選ぶ", type: "image/jpeg" as const }],
   },
 };
 

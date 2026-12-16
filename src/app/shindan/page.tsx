@@ -13,6 +13,20 @@ export const metadata: Metadata = {
   description:
     "ふだんの食卓と、いつもの米を聞くだけで、108銘柄から『今日の相棒米』を三つ、理由つきで出します。値段の話はしません。味の相性だけ見ます。",
   alternates: { canonical: "/shindan" },
+  openGraph: {
+    url: "/shindan?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "侍米師の米診断｜三つの質問で『今日の相棒米』",
+    description: "ふだんの食卓と、いつもの米を聞くだけで、108銘柄から『今日の相棒米』を三つ、理由つきで出します。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/shindan.jpg", width: 1200, height: 630, alt: "KomeSomme 米診断", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "侍米師の米診断｜三つの質問で『今日の相棒米』",
+    description: "ふだんの食卓と、いつもの米を聞くだけで、108銘柄から『今日の相棒米』を三つ、理由つきで出します。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/shindan.jpg", width: 1200, height: 630, alt: "KomeSomme 米診断", type: "image/jpeg" as const }],
+  },
 };
 
 export default async function ShindanPage({

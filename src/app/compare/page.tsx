@@ -23,6 +23,20 @@ export const metadata: Metadata = {
   description:
     "全銘柄から2つを自由に選んで比べられる道具と、迷いやすい組み合わせを手書きで比べたページの一覧です。12指標の並排表と味わいの地図で、値段ではなく味の違いで選びます。",
   alternates: { canonical: "/compare" },
+  openGraph: {
+    url: "/compare?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "銘柄くらべ｜2つの米を、味で並べて比べる",
+    description: "全銘柄から2つを自由に選んで比べられる道具と、迷いやすい組み合わせを手書きで比べたページの一覧です。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/compare.jpg", width: 1200, height: 630, alt: "KomeSomme 銘柄くらべ", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "銘柄くらべ｜2つの米を、味で並べて比べる",
+    description: "全銘柄から2つを自由に選んで比べられる道具と、迷いやすい組み合わせを手書きで比べたページの一覧です。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/compare.jpg", width: 1200, height: 630, alt: "KomeSomme 銘柄くらべ", type: "image/jpeg" as const }],
+  },
 };
 
 const TRAIL = [
