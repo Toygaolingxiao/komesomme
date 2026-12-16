@@ -16,6 +16,30 @@ export const metadata: Metadata = {
     title: TITLE,
     description:
       "おいしい米は、炊く道具と保存の道具で半分決まります。侍米師が理由を持って選ぶ米まわりの道具8点。",
+    images: [
+      {
+        url: "/brand-art/articles/og/dogu.jpg",
+        width: 1200,
+        height: 630,
+        alt: TITLE,
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description:
+      "おいしい米は、炊く道具と保存の道具で半分決まります。侍米師が理由を持って選ぶ米まわりの道具8点。",
+    images: [
+      {
+        url: "/brand-art/articles/og/dogu.jpg",
+        width: 1200,
+        height: 630,
+        alt: TITLE,
+        type: "image/jpeg",
+      },
+    ],
   },
 };
 
