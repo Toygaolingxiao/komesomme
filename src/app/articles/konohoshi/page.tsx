@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalShell } from "@/components/LegalPage";
+import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { DoguAmazonLink } from "@/components/editorial/DoguAmazonLink";
 import { FOCUS } from "@/components/matrix/shared";
@@ -13,10 +14,18 @@ export const metadata: Metadata = {
     "兵庫県とJAグループ兵庫が9年で育てた高温に強い新品種コ・ノ・ホ・シ。2025年に約146haで出道し、2026年は約1,500haへ。主力の座を継いで広がる米の来歴と味の見立てです。",
   alternates: { canonical: "/articles/konohoshi" },
   openGraph: {
+    url: "/articles/konohoshi?card=v2",
+    type: "article",
+    locale: "ja_JP",
     title: TITLE,
     description:
       "兵庫県とJAグループ兵庫が9年で育てた高温に強い新品種コ・ノ・ホ・シ。主力の座を継いで広がる米の来歴と味の見立てです。",
-    images: ["/brand-art/articles/konohoshi.webp"],
+    images: [{ url: "/brand-art/articles/og-cards-v2/konohoshi.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    images: [{ url: "/brand-art/articles/og-cards-v2/konohoshi.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
   },
 };
 
@@ -78,6 +87,7 @@ function ChartCard({
 export default function KonohoshiArticlePage() {
   return (
     <LegalShell title={TITLE}>
+      <ReadingCategoryTag category="shin-hinshu" />
       <p className="text-[12px] text-[var(--km-muted)]">2026年12月14日</p>
 
       <figure>
