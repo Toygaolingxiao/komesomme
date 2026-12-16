@@ -10,6 +10,7 @@ import { PAGE_TITLE, SITE_COLUMN } from "@/components/siteChrome";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
 import { mastheadArtSrc } from "@/lib/editorial/art";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
+import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 const TRAIL = [
   { name: "トップ", path: "/" },
@@ -27,8 +28,17 @@ export function generateMetadata(): Metadata {
     title: "銘柄ライブラリ",
     description,
     alternates: { canonical: "/library" },
-    openGraph: { description },
-    twitter: { description },
+    openGraph: {
+      title: "銘柄ライブラリ",
+      description,
+      images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "銘柄ライブラリ",
+      description,
+      images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],
+    },
   };
 }
 

@@ -48,13 +48,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: page.dek,
       type: "article",
       locale: "ja_JP",
-      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ")],
+      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ", 2)],
     },
     twitter: {
       card: "summary_large_image",
       title: `${page.dishLabel}に合う米`,
       description: page.dek,
-      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ")],
+      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ", 2)],
     },
   };
 }
@@ -76,7 +76,7 @@ export default async function PairDishPage({ params }: PageProps) {
             headline: page.title,
             description: page.dek,
             path: `/pair/${page.slug}`,
-            imagePath: `/pair/${page.slug}/opengraph-image.png`,
+            imagePath: `/pair/${page.slug}/opengraph-image-v2.png`,
             datePublished: published,
           }),
           breadcrumbListLd(trail),

@@ -66,6 +66,10 @@ const nextConfig: NextConfig = {
           source: "/:path+/opengraph-image.png",
           destination: "/:path+/opengraph-image",
         },
+        {
+          source: "/:path+/opengraph-image-v2.png",
+          destination: "/:path+/opengraph-image",
+        },
       ],
     };
   },
