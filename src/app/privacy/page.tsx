@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   title: "プライバシーポリシー",
   description: "KomeSomme における個人情報・通信データの取扱いについて。",
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    url: "/privacy?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "プライバシーポリシー",
+    description: "KomeSomme における個人情報・通信データの取扱いについて。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/privacy.jpg", width: 1200, height: 630, alt: "KomeSomme プライバシーポリシー", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "プライバシーポリシー",
+    description: "KomeSomme における個人情報・通信データの取扱いについて。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/privacy.jpg", width: 1200, height: 630, alt: "KomeSomme プライバシーポリシー", type: "image/jpeg" as const }],
+  },
 };
 
 export default function PrivacyPage() {

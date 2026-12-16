@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   title: "特定商取引法に基づく表記",
   description: "KomeSomme の特定商取引法に基づく表記。",
   alternates: { canonical: "/tokushoho" },
+  openGraph: {
+    url: "/tokushoho?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "特定商取引法に基づく表記",
+    description: "KomeSomme の特定商取引法に基づく表記。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/tokushoho.jpg", width: 1200, height: 630, alt: "KomeSomme 特定商取引法に基づく表記", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "特定商取引法に基づく表記",
+    description: "KomeSomme の特定商取引法に基づく表記。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/tokushoho.jpg", width: 1200, height: 630, alt: "KomeSomme 特定商取引法に基づく表記", type: "image/jpeg" as const }],
+  },
 };
 
 const ROWS: [string, string][] = [

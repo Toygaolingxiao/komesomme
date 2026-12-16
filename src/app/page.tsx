@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { FlavorMatrix } from "@/components/FlavorMatrix";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
@@ -14,6 +15,25 @@ import { isDiagnosisEnabled } from "@/lib/diagnosis/enabled";
 import { DIAGNOSIS_COPY } from "@/lib/diagnosis/questions";
 import { toMapProfiles } from "@/lib/rice/mapProfile";
 import { RICE_REGIONS } from "@/lib/rice/regions";
+
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    url: "/?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "KomeSomme | 侍米師",
+    description: "味わいの地図から、今日のごはんに合う日本のブランド米を。料理や気分に合わせてご案内します。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/home.jpg", width: 1200, height: 630, alt: "KomeSomme 侍米師", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KomeSomme | 侍米師",
+    description: "味わいの地図から、今日のごはんに合う日本のブランド米を。料理や気分に合わせてご案内します。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/home.jpg", width: 1200, height: 630, alt: "KomeSomme 侍米師", type: "image/jpeg" as const }],
+  },
+};
 
 /** The reading strip's きょうの銘柄 follows the Tokyo calendar day. */
 export const revalidate = 600;

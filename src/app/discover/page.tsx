@@ -16,7 +16,6 @@ import { collectionArtSrc, resolveBrandArt } from "@/lib/editorial/art";
 import { collectionsForIndex } from "@/lib/editorial/collections";
 import { pickTodaysBowl } from "@/lib/editorial/todaysBowl";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
-import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 const TRAIL = [
   { name: "トップ", path: "/" },
@@ -34,15 +33,18 @@ export const metadata: Metadata = {
   description: DISCOVER_DESCRIPTION,
   alternates: { canonical: "/discover" },
   openGraph: {
+    url: "/discover?card=v2",
+    locale: "ja_JP",
     title: "ピックアップ",
     description: DISCOVER_DESCRIPTION,
     type: "website",
-    images: [ogShareImage("/discover", "KomeSomme | ピックアップ")],
+    images: [{ url: "/brand-art/pages/og-cards-v2/discover.jpg", width: 1200, height: 630, alt: "KomeSomme ピックアップ", type: "image/jpeg" as const }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ピックアップ",
     description: DISCOVER_DESCRIPTION,
+    images: [{ url: "/brand-art/pages/og-cards-v2/discover.jpg", width: 1200, height: 630, alt: "KomeSomme ピックアップ", type: "image/jpeg" as const }],
   },
 };
 

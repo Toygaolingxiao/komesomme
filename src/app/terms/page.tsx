@@ -10,6 +10,20 @@ export const metadata: Metadata = {
   title: "利用規約",
   description: "KomeSomme の利用条件について。",
   alternates: { canonical: "/terms" },
+  openGraph: {
+    url: "/terms?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "利用規約",
+    description: "KomeSomme の利用条件について。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/terms.jpg", width: 1200, height: 630, alt: "KomeSomme 利用規約", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "利用規約",
+    description: "KomeSomme の利用条件について。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/terms.jpg", width: 1200, height: 630, alt: "KomeSomme 利用規約", type: "image/jpeg" as const }],
+  },
 };
 
 export default function TermsPage() {

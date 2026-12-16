@@ -23,6 +23,20 @@ export const metadata: Metadata = {
   description:
     "カレー、刺身、弁当、鍋、寿司など、献立から米を選ぶページです。当サイトの評価と味の位置で並べています。",
   alternates: { canonical: "/pair" },
+  openGraph: {
+    url: "/pair?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "料理で選ぶ米｜甘み・粒感の比較表",
+    description: "カレー、刺身、弁当、鍋、寿司など、献立から米を選ぶページです。当サイトの評価と味の位置で並べています。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/pair.jpg", width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "料理で選ぶ米｜甘み・粒感の比較表",
+    description: "カレー、刺身、弁当、鍋、寿司など、献立から米を選ぶページです。当サイトの評価と味の位置で並べています。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/pair.jpg", width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
+  },
 };
 
 const TRAIL = [

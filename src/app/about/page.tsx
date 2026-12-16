@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   title: "サイトについて",
   description: "KomeSomme 侍米師の運営者と、銘柄データ・価格の出所について。",
   alternates: { canonical: "/about" },
+  openGraph: {
+    url: "/about?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "サイトについて",
+    description: "KomeSomme 侍米師の運営者と、銘柄データ・価格の出所について。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/about.jpg", width: 1200, height: 630, alt: "KomeSomme サイトについて", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "サイトについて",
+    description: "KomeSomme 侍米師の運営者と、銘柄データ・価格の出所について。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/about.jpg", width: 1200, height: 630, alt: "KomeSomme サイトについて", type: "image/jpeg" as const }],
+  },
 };
 
 export default function AboutPage() {

@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   description:
     "KomeSomme の12指標が何を測り、どう付けているか。食味ランキングとの違いも説明します。",
   alternates: { canonical: "/ratings" },
+  openGraph: {
+    url: "/ratings?card=v2",
+    type: "website",
+    locale: "ja_JP",
+    title: "味わい評価の考え方",
+    description: "KomeSomme の12指標が何を測り、どう付けているか。食味ランキングとの違いも説明します。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/ratings.jpg", width: 1200, height: 630, alt: "KomeSomme 味わい評価", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "味わい評価の考え方",
+    description: "KomeSomme の12指標が何を測り、どう付けているか。食味ランキングとの違いも説明します。",
+    images: [{ url: "/brand-art/pages/og-cards-v2/ratings.jpg", width: 1200, height: 630, alt: "KomeSomme 味わい評価", type: "image/jpeg" as const }],
+  },
 };
 
 const H2 = "font-serif text-lg font-semibold text-[var(--km-ink)]";
