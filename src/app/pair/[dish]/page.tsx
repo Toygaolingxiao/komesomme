@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: `${page.dishLabel}に合う米`,
       description: page.dek,
+      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ")],
     },
   };
 }
