@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
-    url: "https://komesomme.jp/?card=v2",
+    url: "https://komesomme.jp/?card=v2#top",
     type: "website",
     locale: "ja_JP",
     siteName: "KomeSomme",
