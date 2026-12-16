@@ -92,7 +92,7 @@ export default function DiscoverPage() {
         crumbs={TRAIL}
         mark={<CalendarMark className="h-8 w-8" />}
         title="ピックアップ"
-        lede="日付と旬で入れ替わる、きょうの銘柄と特集です。"
+        lede="日付と旬で入れ替わる、きょうの銘柄、特集、読み物です。"
         art={null}
       />
 

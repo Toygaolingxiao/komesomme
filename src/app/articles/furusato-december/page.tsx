@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalShell } from "@/components/LegalPage";
+import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { BrandThumb } from "@/components/editorial/BrandThumb";
 import { ShopLinksStrip } from "@/components/ShopLinksStrip";
@@ -15,10 +16,18 @@ export const metadata: Metadata = {
     "ふるさと納税の返礼品で米を選ぶなら、寄附先は産地の自治体。粘り系から粒立ち系まで、産地の顔8銘柄を味わいの違いで並べました。締切は12月31日。",
   alternates: { canonical: "/articles/furusato-december" },
   openGraph: {
+    url: "/articles/furusato-december?card=v2",
+    type: "article",
+    locale: "ja_JP",
     title: TITLE,
     description:
       "ふるさと納税の返礼品で米を選ぶなら、寄附先は産地の自治体。産地の顔8銘柄を味わいの違いで並べました。",
-    images: ["/brand-art/articles/furusato-december.webp"],
+    images: [{ url: "/brand-art/articles/og-cards-v2/furusato-december.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    images: [{ url: "/brand-art/articles/og-cards-v2/furusato-december.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
   },
 };
 
@@ -64,6 +73,7 @@ const PICKS = [
 export default function FurusatoDecemberArticlePage() {
   return (
     <LegalShell title={TITLE}>
+      <ReadingCategoryTag category="kisetsu" />
       <p className="text-[12px] text-[var(--km-muted)]">2026年12月11日</p>
 
       <figure>

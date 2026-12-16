@@ -1,0 +1,69 @@
+export type ReadingCategoryId = "shin-hinshu" | "kisetsu" | "dogu";
+
+export const READING_CATEGORIES: {
+  id: ReadingCategoryId;
+  label: string;
+  note: string;
+}[] = [
+  {
+    id: "shin-hinshu",
+    label: "新品種を追う",
+    note: "新しく生まれた品種の来歴と、産地での広がり方を見ます。",
+  },
+  {
+    id: "kisetsu",
+    label: "季節と買い方",
+    note: "旬の時期に合わせた選び方と、買い方の案内です。",
+  },
+  {
+    id: "dogu",
+    label: "道具と台所",
+    note: "炊く・保存する道具と、台所まわりの選び方です。",
+  },
+];
+
+export const READINGS: {
+  href: string;
+  art: string;
+  date: string;
+  title: string;
+  dek: string;
+  category: ReadingCategoryId;
+}[] = [
+  {
+    href: "/articles/konohoshi",
+    art: "/brand-art/articles/konohoshi.webp",
+    date: "2026年12月14日",
+    title: "兵庫の新しい星――コ・ノ・ホ・シ",
+    dek: "出道から一気に広がる、高温に強い兵庫の新品種を見ます。",
+    category: "shin-hinshu",
+  },
+  {
+    href: "/articles/yudai21-contest",
+    art: "/brand-art/brands/yudai21.webp",
+    date: "2026年12月8日（12月9日更新）",
+    title: "品評会の王者は、大学の試験田から来た",
+    dek: "ゆうだい21が金賞の大半を取った品評会と、その米の来歴を見ます。",
+    category: "shin-hinshu",
+  },
+  {
+    href: "/articles/furusato-december",
+    art: "/brand-art/articles/furusato-december.webp",
+    date: "2026年12月11日",
+    title: "12月、ふるさと納税の米ランキング",
+    dek: "返礼品の米を、産地の顔ぶれと味の見立てで八銘柄並べました。",
+    category: "kisetsu",
+  },
+  {
+    href: "/dogu",
+    art: "/brand-art/articles/dogu.webp",
+    date: "2026年12月11日",
+    title: "米まわりの道具",
+    dek: "炊飯器から米びつまで、米の味を落とさない道具を八点選びました。",
+    category: "dogu",
+  },
+];
+
+export function readingCategoryLabel(id: ReadingCategoryId): string {
+  return READING_CATEGORIES.find((row) => row.id === id)?.label ?? "";
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalShell } from "@/components/LegalPage";
+import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { DoguAmazonLink } from "@/components/editorial/DoguAmazonLink";
 import { FOCUS } from "@/components/matrix/shared";
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
     "おいしい米は、炊く道具と保存の道具で半分決まります。圧力IH炊飯器、土鍋、米びつなど、侍米師が理由を持って選ぶ米まわりの道具8点。",
   alternates: { canonical: "/dogu" },
   openGraph: {
+    url: "/dogu?card=v2",
+    type: "article",
+    locale: "ja_JP",
     title: TITLE,
     description:
       "おいしい米は、炊く道具と保存の道具で半分決まります。侍米師が理由を持って選ぶ米まわりの道具8点。",
@@ -125,6 +129,7 @@ const ITEMS = [
 export default function DoguPage() {
   return (
     <LegalShell title={TITLE}>
+      <ReadingCategoryTag category="dogu" />
       <figure>
         <EditorialArt
           src="/brand-art/articles/dogu.webp"
