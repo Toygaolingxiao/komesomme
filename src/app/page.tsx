@@ -20,7 +20,7 @@ import { RICE_REGIONS } from "@/lib/rice/regions";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    url: "/?card=v2",
+    url: "https://komesomme.jp/?card=v2",
     type: "website",
     locale: "ja_JP",
     title: "KomeSomme | 侍米師",

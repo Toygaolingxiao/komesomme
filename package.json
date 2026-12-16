@@ -1,6 +1,6 @@
 {
   "name": "komesomme",
-  "version": "1.65.18",
+  "version": "1.65.19",
   "private": true,
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--use-system-ca next dev --turbopack",
