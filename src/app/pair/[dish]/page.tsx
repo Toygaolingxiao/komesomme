@@ -43,17 +43,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: page.dek,
     alternates: { canonical: `/pair/${page.slug}` },
     openGraph: {
+      url: `/pair/${page.slug}?card=v2`,
       title: `${page.dishLabel}に合う米`,
       description: page.dek,
       type: "article",
       locale: "ja_JP",
-      images: [{ url: `/brand-art/pairings/og-cards/${page.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
+      images: [{ url: `/brand-art/pairings/og-cards-v2/${page.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${page.dishLabel}に合う米`,
       description: page.dek,
-      images: [{ url: `/brand-art/pairings/og-cards/${page.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
+      images: [{ url: `/brand-art/pairings/og-cards-v2/${page.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
     },
   };
 }
@@ -75,7 +76,7 @@ export default async function PairDishPage({ params }: PageProps) {
             headline: page.title,
             description: page.dek,
             path: `/pair/${page.slug}`,
-            imagePath: `/brand-art/pairings/og-cards/${page.slug}.jpg`,
+            imagePath: `/brand-art/pairings/og-cards-v2/${page.slug}.jpg`,
             datePublished: published,
           }),
           breadcrumbListLd(trail),
