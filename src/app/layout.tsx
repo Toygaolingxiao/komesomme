@@ -7,7 +7,6 @@ import { SkipOnOps } from "@/components/analytics/SkipOnOps";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GUIDE_ROLE } from "@/lib/brand/guideRole";
 import { websiteLd } from "@/lib/seo/jsonLd";
-import { ogShareImage } from "@/lib/seo/ogShareImage";
 import { siteMetadataBase } from "@/lib/site";
 import "./globals.css";
 
@@ -38,17 +37,19 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
+    url: "/?card=v2",
     type: "website",
     locale: "ja_JP",
     siteName: "KomeSomme",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],
+    images: [{ url: "/brand-art/pages/og-cards-v2/home.jpg", width: 1200, height: 630, alt: "KomeSomme 侍米師", type: "image/jpeg" as const }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [{ url: "/brand-art/pages/og-cards-v2/home.jpg", width: 1200, height: 630, alt: "KomeSomme 侍米師", type: "image/jpeg" as const }],
   },
 };
 

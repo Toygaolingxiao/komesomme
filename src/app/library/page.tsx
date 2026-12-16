@@ -10,7 +10,6 @@ import { PAGE_TITLE, SITE_COLUMN } from "@/components/siteChrome";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
 import { mastheadArtSrc } from "@/lib/editorial/art";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
-import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 const TRAIL = [
   { name: "トップ", path: "/" },
@@ -34,13 +33,13 @@ export function generateMetadata(): Metadata {
       locale: "ja_JP",
       title: "銘柄ライブラリ",
       description,
-      images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],
+      images: [{ url: "/brand-art/pages/og-cards-v2/home.jpg", width: 1200, height: 630, alt: "KomeSomme 侍米師", type: "image/jpeg" as const }],
     },
     twitter: {
       card: "summary_large_image",
       title: "銘柄ライブラリ",
       description,
-      images: [ogShareImage("/", "KomeSomme | 侍米師（じべいし）")],
+      images: [{ url: "/brand-art/pages/og-cards-v2/home.jpg", width: 1200, height: 630, alt: "KomeSomme 侍米師", type: "image/jpeg" as const }],
     },
   };
 }
