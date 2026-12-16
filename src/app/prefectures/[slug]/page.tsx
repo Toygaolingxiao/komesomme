@@ -43,6 +43,7 @@ export async function generateMetadata({
     description: prefectureLede(page),
     alternates: { canonical: `/prefectures/${page.slug}` },
     openGraph: {
+      url: `/prefectures/${page.slug}?card=v2`,
       title,
       description: prefectureLede(page),
       type: "article",

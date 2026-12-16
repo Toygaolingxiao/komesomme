@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     alternates: { canonical: `/library/${rice.id}` },
     openGraph: {
+      url: `/library/${rice.id}?card=v2`,
       title,
       description,
       locale: "ja_JP",
