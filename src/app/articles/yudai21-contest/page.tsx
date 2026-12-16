@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalShell } from "@/components/LegalPage";
+import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { FOCUS } from "@/components/matrix/shared";
 
@@ -13,10 +14,18 @@ export const metadata: Metadata = {
     "国内最大級のコメ品評会で、宇都宮大学発のゆうだい21が金賞18点中13点を占めました。昨年の12点に続く圧勝の数字と、侍米師の見方をまとめます。",
   alternates: { canonical: "/articles/yudai21-contest" },
   openGraph: {
+    url: "/articles/yudai21-contest?card=v2",
+    type: "article",
+    locale: "ja_JP",
     title: TITLE,
     description:
       "国内最大級のコメ品評会で、宇都宮大学発のゆうだい21が金賞18点中13点を占めました。昨年の12点に続く圧勝の数字と、侍米師の見方をまとめます。",
-    images: ["/brand-art/brands/yudai21.webp"],
+    images: [{ url: "/brand-art/articles/og-cards-v2/yudai21-contest.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    images: [{ url: "/brand-art/articles/og-cards-v2/yudai21-contest.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
   },
 };
 
@@ -74,6 +83,7 @@ const SOURCES = [
 export default function Yudai21ContestArticlePage() {
   return (
     <LegalShell title={TITLE}>
+      <ReadingCategoryTag category="shin-hinshu" />
       <p className="text-[12px] text-[var(--km-muted)]">2026年12月8日（12月9日更新）</p>
 
       <figure>
