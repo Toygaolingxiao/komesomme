@@ -15,7 +15,6 @@ import {
   itemListLd,
   type SeoLink,
 } from "@/lib/seo/jsonLd";
-import { ogShareImage } from "@/lib/seo/ogShareImage";
 
 type PageProps = {
   params: Promise<{ dish: string }>;
@@ -48,13 +47,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: page.dek,
       type: "article",
       locale: "ja_JP",
-      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ", 2)],
+      images: [{ url: `/brand-art/pairings/og-cards/${page.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${page.dishLabel}に合う米`,
       description: page.dek,
-      images: [ogShareImage(`/pair/${page.slug}`, "KomeSomme 料理で選ぶ", 2)],
+      images: [{ url: `/brand-art/pairings/og-cards/${page.slug}.jpg`, width: 1200, height: 630, alt: "KomeSomme 料理で選ぶ", type: "image/jpeg" as const }],
     },
   };
 }
@@ -76,7 +75,7 @@ export default async function PairDishPage({ params }: PageProps) {
             headline: page.title,
             description: page.dek,
             path: `/pair/${page.slug}`,
-            imagePath: `/pair/${page.slug}/opengraph-image-v2.png`,
+            imagePath: `/brand-art/pairings/og-cards/${page.slug}.jpg`,
             datePublished: published,
           }),
           breadcrumbListLd(trail),
