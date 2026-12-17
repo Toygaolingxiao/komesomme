@@ -204,7 +204,11 @@ export default function KonohoshiArticlePage() {
         <DoguAmazonLink item="konohoshi" query="コ・ノ・ホ・シ 米 兵庫県産 白米" />
       </p>
       <p>
-        兵庫の米の顔ぶれは
+        銘柄の詳細と味わいの位置は
+        <Link href="/library/konohoshi" className={LINK}>
+          コ・ノ・ホ・シの銘柄ページ
+        </Link>
+        へ。兵庫の米の顔ぶれは
         <Link href="/discover" className={LINK}>
           ピックアップ
         </Link>

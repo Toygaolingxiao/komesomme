@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-11-07T10:52:46.335Z",
-  "count": 107,
+  "count": 108,
   "entries": [
     {
       "id": "aichi-no-kaori",
@@ -1288,6 +1288,19 @@
       "sweetness": 2,
       "hardness": 5,
       "stickiness": 2
+    },
+    {
+      "id": "konohoshi",
+      "name": "コ・ノ・ホ・シ",
+      "reading": "このほし",
+      "prefecture": "兵庫県",
+      "region": "近畿",
+      "headline": "兵庫が9年で育てた、暑さに強い新しい星。ほど良い甘みともちもちで、冷めてもおいしいとされる日常米です。",
+      "confidence": "medium",
+      "sweetness": 4,
+      "hardness": 3,
+      "stickiness": 4,
+      "contentHash": "ff22dd82f5d427e1"
     }
   ]
 }
