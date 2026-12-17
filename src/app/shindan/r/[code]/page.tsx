@@ -32,7 +32,7 @@ export async function generateMetadata({
   const honmei = outcome.picks[0].rice;
   return {
     title: `今日の相棒米は${honmei.name}｜侍米師の米診断`,
-    description: `${outcome.base.name}をものさしに、108銘柄から選んだ三席。本命は${honmei.name}（${honmei.prefecture}）でした。`,
+    description: `${outcome.base.name}をものさしに、109銘柄から選んだ三席。本命は${honmei.name}（${honmei.prefecture}）でした。`,
     alternates: { canonical: `/shindan/r/${code}` },
     openGraph: {
       images: [

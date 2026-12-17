@@ -26,6 +26,7 @@ export const BRAND_I18N: Record<string, BrandI18n> = {
   oborozuki: { zh: "朦月", en: "Oborozuki" },
   kitakurin: { zh: "北光", en: "Kitakurin" },
   kinuhikari: { zh: "绢光", en: "Kinuhikari" },
+  konohoshi: { zh: "此之星", en: "Konohoshi", aliases: ["コノホシ", "Kono Hoshi"] },
   kinumusume: { zh: "绢娘", en: "Kinumusume" },
   kirara397: { zh: "绮罗拉397", en: "Kirara 397", aliases: ["きらら", "Kirara"] },
   "kumasan-no-kagayaki": { zh: "熊先生的光辉", en: "Kumasan no Kagayaki" },

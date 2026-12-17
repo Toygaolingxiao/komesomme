@@ -132,6 +132,15 @@
       "accessed_on": "2026-09-11",
       "source_kind": "pref_gov",
       "notes": "県ページに大嘗祭献上米の記載あり。"
+    },
+    {
+      "id": "hyogo-pref-konohoshi",
+      "organization": "兵庫県",
+      "title": "兵庫の水稲新品種『コ・ノ・ホ・シ』",
+      "url": "https://web.pref.hyogo.lg.jp/nk12/originalrice.html",
+      "accessed_on": "2026-12-14",
+      "source_kind": "prefecture",
+      "notes": "品種名の由来・育成経緯・作付計画の一次情報。"
     }
   ]
 }

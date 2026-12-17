@@ -1,0 +1,31 @@
+{
+  "brand_id": "konohoshi",
+  "updated_at": "2026-12-17T14:40:00.000Z",
+  "source_ids": [
+    "hyogo-pref-konohoshi"
+  ],
+  "claims": [
+    {
+      "id": "konohoshi:prefecture",
+      "field_path": "origin.prefecture",
+      "claim_text": "主産地（カタログ）は兵庫県",
+      "status": "verified",
+      "source_ids": [
+        "hyogo-pref-konohoshi"
+      ],
+      "verified_at": "2026-12-17T14:40:00.000Z",
+      "notes": "兵庫県とJAグループ兵庫の共同育成。県公式ページで確認（2026-12-14）。"
+    },
+    {
+      "id": "konohoshi:editorial-scores",
+      "field_path": "caveats.editorial",
+      "claim_text": "味わいスコアは公式説明をもとにした推定であり、実食未確認",
+      "status": "partial",
+      "source_ids": [
+        "hyogo-pref-konohoshi"
+      ],
+      "verified_at": "2026-12-17T14:40:00.000Z",
+      "notes": "侍米師はまだ炊いて食べていない。記事・百科に明記。"
+    }
+  ]
+}
