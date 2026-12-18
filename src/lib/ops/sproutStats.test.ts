@@ -15,7 +15,7 @@ const VALID = {
 describe("parseSproutStats", () => {
   it("accepts the contracted shape", () => {
     const parsed = parseSproutStats(VALID);
-    expect(parsed?.kpis).toEqual({ pageViews: 120, sessions: 80, affiliateClicks: 3 });
+    expect(parsed?.kpis).toMatchObject({ pageViews: 120, sessions: 80, affiliateClicks: 3 });
     expect(parsed?.feedbackCount).toBe(2);
     expect(parsed?.topPages).toEqual([{ path: "/ja", views: 50 }]);
     expect(parsed?.referrers).toEqual([{ host: "google.com", count: 20 }]);

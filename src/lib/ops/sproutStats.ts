@@ -4,16 +4,55 @@
  * 未設定・失敗時は理由付きで返し、呼び出し側は「未接入/取数失败」を表示する（数字は作らない）。
  */
 
+export type SproutKpis = {
+  sessions: number;
+  pageViews: number;
+  affiliateClicks: number;
+  toggles: number;
+  checks: number;
+  searches: number;
+  shares: number;
+  dangerViews: number;
+};
+
+export type IdCount = { id: string; count: number };
+
 export type SproutStats = {
   project: string;
   range: string;
   generatedAt: string;
-  kpis: {
-    pageViews: number;
-    sessions: number;
-    affiliateClicks: number;
+  kpis: SproutKpis;
+  /** Same KPIs for the immediately preceding window (period comparison). */
+  previous: SproutKpis;
+  rates: {
+    affiliatePerView: number;
+    togglePerView: number;
+    searchPerView: number;
+    sharePerView: number;
+    returningRate: number;
   };
+  funnel: Array<{ id: string; label: string; count: number }>;
+  byDay: Array<{
+    day: string;
+    pageViews: number;
+    toggles: number;
+    affiliateClicks: number;
+    searches: number;
+  }>;
+  pageTypes: IdCount[];
+  stages: IdCount[];
+  months: IdCount[];
+  topics: IdCount[];
+  languages: IdCount[];
+  returning: IdCount[];
+  sources: Array<{ id: string; sessions: number; views: number }>;
+  landingPages: Array<{ path: string; sessions: number }>;
   topPages: Array<{ path: string; views: number }>;
+  topItems: Array<{ id: string; toggles: number; checks: number }>;
+  searchTerms: IdCount[];
+  affiliateByMerchant: IdCount[];
+  affiliateBySlug: IdCount[];
+  sharesByMethod: IdCount[];
   referrers: Array<{ host: string; count: number }>;
   feedbackCount: number;
   source: string;
@@ -39,15 +78,53 @@ function asText(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-/** 応答 JSON を検証して SproutStats にする。形が合わなければ null。 */
-export function parseSproutStats(raw: unknown): SproutStats | null {
-  if (!isRecord(raw) || !isRecord(raw.kpis)) return null;
-  const pageViews = asCount(raw.kpis.pageViews);
-  const sessions = asCount(raw.kpis.sessions);
-  const affiliateClicks = asCount(raw.kpis.affiliateClicks);
-  const feedbackCount = asCount(raw.feedbackCount);
+function asRate(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function parseKpis(raw: unknown): SproutKpis | null {
+  if (!isRecord(raw)) return null;
+  const pageViews = asCount(raw.pageViews);
+  const sessions = asCount(raw.sessions);
+  const affiliateClicks = asCount(raw.affiliateClicks);
   if (pageViews === null || sessions === null || affiliateClicks === null) return null;
-  if (feedbackCount === null) return null;
+  return {
+    sessions,
+    pageViews,
+    affiliateClicks,
+    toggles: asCount(raw.toggles) ?? 0,
+    checks: asCount(raw.checks) ?? 0,
+    searches: asCount(raw.searches) ?? 0,
+    shares: asCount(raw.shares) ?? 0,
+    dangerViews: asCount(raw.dangerViews) ?? 0,
+  };
+}
+
+const ZERO_KPIS: SproutKpis = {
+  sessions: 0, pageViews: 0, affiliateClicks: 0, toggles: 0,
+  checks: 0, searches: 0, shares: 0, dangerViews: 0,
+};
+
+function parseIdCounts(raw: unknown): IdCount[] {
+  if (!Array.isArray(raw)) return [];
+  const out: IdCount[] = [];
+  for (const row of raw) {
+    if (!isRecord(row)) continue;
+    const count = asCount(row.count);
+    if (typeof row.id === "string" && row.id && count !== null) {
+      out.push({ id: row.id, count });
+    }
+  }
+  return out;
+}
+
+/** 応答 JSON を検証して SproutStats にする。形が合わなければ null。
+ *  旧API（粒度拡張前）の応答も受理し、新フィールドはゼロ/空で埋める。 */
+export function parseSproutStats(raw: unknown): SproutStats | null {
+  if (!isRecord(raw)) return null;
+  const kpis = parseKpis(raw.kpis);
+  const feedbackCount = asCount(raw.feedbackCount);
+  if (!kpis || feedbackCount === null) return null;
 
   const topPages: SproutStats["topPages"] = [];
   if (Array.isArray(raw.topPages)) {
@@ -59,7 +136,6 @@ export function parseSproutStats(raw: unknown): SproutStats | null {
       }
     }
   }
-
   const referrers: SproutStats["referrers"] = [];
   if (Array.isArray(raw.referrers)) {
     for (const row of raw.referrers) {
@@ -70,13 +146,89 @@ export function parseSproutStats(raw: unknown): SproutStats | null {
       }
     }
   }
+  const funnel: SproutStats["funnel"] = [];
+  if (Array.isArray(raw.funnel)) {
+    for (const row of raw.funnel) {
+      if (!isRecord(row)) continue;
+      const count = asCount(row.count);
+      if (typeof row.id === "string" && count !== null) {
+        funnel.push({ id: row.id, label: asText(row.label) || row.id, count });
+      }
+    }
+  }
+  const byDay: SproutStats["byDay"] = [];
+  if (Array.isArray(raw.byDay)) {
+    for (const row of raw.byDay) {
+      if (!isRecord(row) || typeof row.day !== "string") continue;
+      byDay.push({
+        day: row.day,
+        pageViews: asCount(row.pageViews) ?? 0,
+        toggles: asCount(row.toggles) ?? 0,
+        affiliateClicks: asCount(row.affiliateClicks) ?? 0,
+        searches: asCount(row.searches) ?? 0,
+      });
+    }
+  }
+  const sources: SproutStats["sources"] = [];
+  if (Array.isArray(raw.sources)) {
+    for (const row of raw.sources) {
+      if (!isRecord(row) || typeof row.id !== "string") continue;
+      sources.push({
+        id: row.id,
+        sessions: asCount(row.sessions) ?? 0,
+        views: asCount(row.views) ?? 0,
+      });
+    }
+  }
+  const landingPages: SproutStats["landingPages"] = [];
+  if (Array.isArray(raw.landingPages)) {
+    for (const row of raw.landingPages) {
+      if (!isRecord(row) || typeof row.path !== "string") continue;
+      landingPages.push({ path: row.path, sessions: asCount(row.sessions) ?? 0 });
+    }
+  }
+  const topItems: SproutStats["topItems"] = [];
+  if (Array.isArray(raw.topItems)) {
+    for (const row of raw.topItems) {
+      if (!isRecord(row) || typeof row.id !== "string") continue;
+      topItems.push({
+        id: row.id,
+        toggles: asCount(row.toggles) ?? 0,
+        checks: asCount(row.checks) ?? 0,
+      });
+    }
+  }
+  const rates = isRecord(raw.rates) ? raw.rates : {};
 
   return {
     project: asText(raw.project),
     range: asText(raw.range),
     generatedAt: asText(raw.generatedAt),
-    kpis: { pageViews, sessions, affiliateClicks },
+    kpis,
+    previous: parseKpis(raw.previous) ?? ZERO_KPIS,
+    rates: {
+      affiliatePerView: asRate(rates.affiliatePerView),
+      togglePerView: asRate(rates.togglePerView),
+      searchPerView: asRate(rates.searchPerView),
+      sharePerView: asRate(rates.sharePerView),
+      returningRate: asRate(rates.returningRate),
+    },
+    funnel,
+    byDay,
+    pageTypes: parseIdCounts(raw.pageTypes),
+    stages: parseIdCounts(raw.stages),
+    months: parseIdCounts(raw.months),
+    topics: parseIdCounts(raw.topics),
+    languages: parseIdCounts(raw.languages),
+    returning: parseIdCounts(raw.returning),
+    sources,
+    landingPages,
     topPages,
+    topItems,
+    searchTerms: parseIdCounts(raw.searchTerms),
+    affiliateByMerchant: parseIdCounts(raw.affiliateByMerchant),
+    affiliateBySlug: parseIdCounts(raw.affiliateBySlug),
+    sharesByMethod: parseIdCounts(raw.sharesByMethod),
     referrers,
     feedbackCount,
     source: asText(raw.source),
