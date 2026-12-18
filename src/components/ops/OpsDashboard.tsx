@@ -233,9 +233,12 @@ function LeaderGroup({
 export function OpsDashboard({
   initial,
   loadError = false,
+  matrix,
 }: {
   initial: OpsSummary;
   loadError?: boolean;
+  /** somme 矩陣（サーバーコンポーネント）。固定近7日で、区间切换には追従しない。 */
+  matrix?: React.ReactNode;
 }) {
   const [summary, setSummary] = useState(initial);
   const [range, setRange] = useState<OpsRange>(initial.range);
@@ -288,6 +291,8 @@ export function OpsDashboard({
           ))}
         </div>
       </OpsChrome>
+
+      {matrix}
 
       {pending ? (
         <p className="mt-4 text-xs tracking-wide text-[#9a8774]">刷新中…</p>
