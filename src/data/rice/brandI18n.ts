@@ -125,6 +125,7 @@ export const BRAND_I18N: Record<string, BrandI18n> = {
   },
   yukihotaka: { zh: "雪穗高", en: "Yukihotaka" },
   yukiwakamaru: { zh: "雪若丸", en: "Yukiwakamaru" },
+  yukimanten: { zh: "雪满天", en: "Yukimanten", aliases: ["雪まんてん", "Yuki Manten"] },
   "daichi-no-hoshi": { zh: "大地之星", en: "Daichi no Hoshi" },
   "ten-no-tsubu": { zh: "天之粒", en: "Ten no Tsubu" },
   norin48: { zh: "农林48号", en: "Norin 48" },

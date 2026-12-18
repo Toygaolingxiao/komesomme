@@ -31,6 +31,14 @@ export const READINGS: {
   category: ReadingCategoryId;
 }[] = [
   {
+    href: "/articles/yukimanten",
+    art: "/brand-art/articles/yukimanten.webp",
+    date: "2026年12月18日",
+    title: "雪若丸の子、ゆきまんてん",
+    dek: "山形の日常米が新しくなります。プレデビューから2027年秋へ広がる米を見ます。",
+    category: "shin-hinshu",
+  },
+  {
     href: "/articles/konohoshi",
     art: "/brand-art/articles/konohoshi.webp",
     date: "2026年12月14日",

@@ -438,7 +438,7 @@ export const DIAGNOSIS_COPY = {
   // engine and the result code (always the default), so a fourth question
   // can be added later without changing the code format.
   wizardLead:
-    "いらっしゃい。三つだけ聞かせてください。ふだんの食卓と、いつもの米。それだけで、うちの109銘柄の中から「今日の相棒米」を三つ、理由つきで出します。値段の話はしません。味の相性だけ見ます。",
+    "いらっしゃい。三つだけ聞かせてください。ふだんの食卓と、いつもの米。それだけで、うちの110銘柄の中から「今日の相棒米」を三つ、理由つきで出します。値段の話はしません。味の相性だけ見ます。",
   startButton: "診断をはじめる",
   invalidNotice:
     "リンクの診断コードを読み取れませんでした。お手数ですが、もう一度どうぞ。",
@@ -453,8 +453,8 @@ export const DIAGNOSIS_COPY = {
   back: "戻る",
   resultEyebrow: "侍米師の米診断",
   resultTitle: "今日の相棒米",
-  subtitleNamed: "{base}をものさしに、109銘柄から三つ選びました。",
-  subtitleAvg: "ものさしのコシヒカリと比べながら、109銘柄から三つ選びました。",
+  subtitleNamed: "{base}をものさしに、110銘柄から三つ選びました。",
+  subtitleAvg: "ものさしのコシヒカリと比べながら、110銘柄から三つ選びました。",
   warningTitle: "侍米師から一言",
   baseBarPrefix: "ものさし",
   fallbackNote:
