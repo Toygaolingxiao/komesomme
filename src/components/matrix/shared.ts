@@ -2,7 +2,6 @@ import {
   amazonSearchUrl,
   rakutenFurusatoSearchUrl,
   wrapSatofullSearchUrl,
-  yahooFurusatoSearchUrl,
   yahooShoppingSearchUrl,
 } from "@/lib/affiliate";
 import { wrapRakutenAffiliateUrl, rakutenSearchUrl } from "@/lib/rakuten/affiliate";
@@ -102,9 +101,6 @@ export function rakutenFurusatoUrl(keyword: string): string {
   return rakutenFurusatoSearchUrl(keyword);
 }
 
-export function yahooFurusatoUrl(keyword: string): string {
-  return yahooFurusatoSearchUrl(keyword);
-}
 
 export function furusatoUrl(keyword: string): string {
   return wrapSatofullSearchUrl(keyword);

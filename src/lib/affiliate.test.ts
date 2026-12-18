@@ -18,8 +18,6 @@ import {
   wrapFurusatoHonpoSearchUrl,
   wrapFurusatoLaboSearchUrl,
   wrapYahooSearchUrl,
-  yahooFurusatoSearchUrl,
-  yahooFurusatoSheetKeyword,
   yahooShoppingSearchUrl,
   yahooValueCommerceAffiliateId,
 } from "./affiliate";
@@ -50,16 +48,6 @@ describe("TS-UNIT-04 shop / amazon URL builders", () => {
     expect(furusatoQuery({ prefecture: "福島県", brand: "里山のつぶ" })).toBe(
       "福島県 里山のつぶ",
     );
-    expect(
-      yahooFurusatoSheetKeyword({
-        prefecture: "北海道",
-        brand: "ゆめぴりか",
-        furusatoKeywords: ["北海道 ゆめぴりか ふるさと納税"],
-      }),
-    ).toBe("北海道 ゆめぴりか ふるさと納税");
-    expect(yahooFurusatoSheetKeyword({ prefecture: "栃木県", brand: "あさひの夢" })).toBe(
-      "栃木県 あさひの夢 ふるさと納税",
-    );
   });
 
   it("builds amazon search with optional tag", () => {
@@ -73,13 +61,10 @@ describe("TS-UNIT-04 shop / amazon URL builders", () => {
     expect(tagged).toContain("tag=komesomme-22");
   });
 
-  it("builds rakuten and yahoo furusato search URLs", () => {
+  it("builds rakuten furusato search URL", () => {
     const rakuten = rakutenFurusatoSearchUrl("北海道 ゆめぴりか");
     expect(rakuten).toContain("search.rakuten.co.jp/search/mall/");
     expect(rakuten).toContain(encodeURIComponent("ふるさと納税"));
-    const yahoo = yahooFurusatoSearchUrl("北海道 ゆめぴりか");
-    expect(yahoo).toContain("shopping.yahoo.co.jp/search");
-    expect(yahoo).toContain(encodeURIComponent("ふるさと納税"));
   });
 
   it("builds yahoo shopping search", () => {

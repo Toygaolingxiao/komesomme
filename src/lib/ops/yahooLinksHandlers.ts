@@ -1,12 +1,8 @@
 import { NextResponse } from "next/server";
 import {
   loadYahooAffiliateSheet,
-  loadYahooFurusatoAffiliateSheet,
   saveYahooAffiliateRow,
-  saveYahooFurusatoAffiliateRow,
   syncYahooAffiliateBrandRows,
-  syncYahooFurusatoAffiliateBrandRows,
-  type YahooPromoChannel,
 } from "@/lib/affiliate/yahooPromo";
 import { opsDashboardConfigured } from "@/lib/ops/auth";
 import { hasValidOpsSession } from "@/lib/ops/session";
@@ -15,19 +11,11 @@ import { takeToken } from "@/lib/security/rateLimit";
 
 const MINUTE_MS = 60_000;
 
-const CHANNEL = {
-  shopping: {
-    load: loadYahooAffiliateSheet,
-    save: saveYahooAffiliateRow,
-    sync: syncYahooAffiliateBrandRows,
-    rate: "ops-yahoo",
-  },
-  furusato: {
-    load: loadYahooFurusatoAffiliateSheet,
-    save: saveYahooFurusatoAffiliateRow,
-    sync: syncYahooFurusatoAffiliateBrandRows,
-    rate: "ops-yahoo-furusato",
-  },
+const api = {
+  load: loadYahooAffiliateSheet,
+  save: saveYahooAffiliateRow,
+  sync: syncYahooAffiliateBrandRows,
+  rate: "ops-yahoo",
 } as const;
 
 function gate() {
@@ -56,7 +44,7 @@ function rateLimit(request: Request, key: string, limit: number) {
   return null;
 }
 
-function asTableError(cause: unknown, channel: YahooPromoChannel) {
+function asTableError(cause: unknown) {
   const message = cause instanceof Error ? cause.message : "unavailable";
   if (message === "table missing" || /does not exist|schema cache/i.test(message)) {
     return NextResponse.json({ message: "table missing" }, { status: 409 });
@@ -70,12 +58,11 @@ function asTableError(cause: unknown, channel: YahooPromoChannel) {
   if (message === "invalid promo url") {
     return NextResponse.json({ message: "invalid promo url" }, { status: 400 });
   }
-  console.error(`ops yahoo-links (${channel}):`, cause);
+  console.error("ops yahoo-links:", cause);
   return NextResponse.json({ message: "unavailable" }, { status: 502 });
 }
 
-export function createYahooLinksHandlers(channel: YahooPromoChannel) {
-  const api = CHANNEL[channel];
+export function createYahooLinksHandlers() {
 
   async function GET(request: Request) {
     const denied = gate() ?? (await requireSession()) ?? rateLimit(request, `${api.rate}-get`, 30);
@@ -91,7 +78,7 @@ export function createYahooLinksHandlers(channel: YahooPromoChannel) {
         { headers: { "Cache-Control": "private, no-store" } },
       );
     } catch (cause) {
-      return asTableError(cause, channel);
+      return asTableError(cause);
     }
   }
 
@@ -107,7 +94,7 @@ export function createYahooLinksHandlers(channel: YahooPromoChannel) {
         { headers: { "Cache-Control": "private, no-store" } },
       );
     } catch (cause) {
-      return asTableError(cause, channel);
+      return asTableError(cause);
     }
   }
 
@@ -142,7 +129,7 @@ export function createYahooLinksHandlers(channel: YahooPromoChannel) {
       const row = await api.save(brandId, patch);
       return NextResponse.json({ row }, { headers: { "Cache-Control": "private, no-store" } });
     } catch (cause) {
-      return asTableError(cause, channel);
+      return asTableError(cause);
     }
   }
 

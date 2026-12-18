@@ -5,52 +5,34 @@ import {
   type YahooAffiliateDbRow,
   type YahooAffiliateSheetRow,
 } from "@/lib/affiliate/yahooShortLinks";
-import { yahooFurusatoSheetKeyword } from "@/lib/affiliate";
 import { riceProfiles } from "@/data/rice/catalog";
 import type { RiceProfileV2 } from "@/types/rice";
 import type { YahooShoppingAffiliateLinkRow } from "@/types/database";
 
 const CACHE_MS = 45_000;
 
-export type YahooPromoChannel = "shopping" | "furusato";
-
 type PromoCache = {
   expires: number;
   byBrand: Map<string, string>;
 };
 
-const caches: Record<YahooPromoChannel, PromoCache | null> = {
-  shopping: null,
-  furusato: null,
-};
+let cache: PromoCache | null = null;
 
-const TABLE: Record<YahooPromoChannel, "yahoo_shopping_affiliate_links" | "yahoo_furusato_affiliate_links"> =
-  {
-    shopping: "yahoo_shopping_affiliate_links",
-    furusato: "yahoo_furusato_affiliate_links",
-  };
+const TABLE = "yahoo_shopping_affiliate_links";
 
 type SavedPromo = Pick<YahooShoppingAffiliateLinkRow, "promo_url" | "recorded_at" | "no_products">;
 
-function yahooLinks(channel: YahooPromoChannel) {
-  return createAdminClient().from(TABLE[channel]);
+function yahooLinks() {
+  return createAdminClient().from(TABLE);
 }
 
 export function invalidateYahooPromoCache() {
-  caches.shopping = null;
-}
-
-export function invalidateYahooFurusatoPromoCache() {
-  caches.furusato = null;
-}
-
-function invalidateChannel(channel: YahooPromoChannel) {
-  caches[channel] = null;
+  cache = null;
 }
 
 /** True only when the table itself is missing — not when a column is missing. */
-function isMissingTable(message: string, channel: YahooPromoChannel): boolean {
-  const table = TABLE[channel];
+function isMissingTable(message: string): boolean {
+  const table = TABLE;
   if (new RegExp(`column\\s+.*${table}`, "i").test(message)) return false;
   return (
     new RegExp(`could not find the table [^]*${table}`, "i").test(message) ||
@@ -59,21 +41,9 @@ function isMissingTable(message: string, channel: YahooPromoChannel): boolean {
   );
 }
 
-function searchKeywordFor(rice: RiceProfileV2, channel: YahooPromoChannel): string {
-  if (channel === "furusato") {
-    return yahooFurusatoSheetKeyword({
-      prefecture: rice.prefecture,
-      brand: rice.name,
-      furusatoKeywords: rice.furusato_keywords,
-    });
-  }
-  return rice.name.trim();
-}
-
 function toSheetRow(
   rice: RiceProfileV2,
   saved: SavedPromo | null,
-  channel: YahooPromoChannel,
 ): YahooAffiliateSheetRow {
   const promoUrl = saved?.promo_url ? parseYahooShoppingShortLink(saved.promo_url) ?? null : null;
   return {
@@ -81,45 +51,42 @@ function toSheetRow(
     name: rice.name,
     prefecture: rice.prefecture,
     region: rice.region,
-    searchKeyword: searchKeywordFor(rice, channel),
+    searchKeyword: rice.name.trim(),
     promoUrl,
     noProducts: Boolean(saved?.no_products) && !promoUrl,
     recordedAt: promoUrl ? saved?.recorded_at ?? null : null,
   };
 }
 
-function sortedCatalog(channel: YahooPromoChannel) {
+function sortedCatalog() {
   return riceProfiles
     .map((rice) => ({
       id: rice.id,
       name: rice.name,
       prefecture: rice.prefecture,
       region: rice.region,
-      searchKeyword: searchKeywordFor(rice, channel),
+      searchKeyword: rice.name.trim(),
     }))
     .sort(
       (a, b) => a.region.localeCompare(b.region, "ja") || a.name.localeCompare(b.name, "ja"),
     );
 }
 
-async function lookupPromoUrl(
-  channel: YahooPromoChannel,
-  brandId: string,
-): Promise<string | undefined> {
-  const map = await loadPromoMap(channel);
+async function lookupPromoUrl(brandId: string): Promise<string | undefined> {
+  const map = await loadPromoMap();
   const cached = map.get(brandId);
   if (cached) return cached;
 
   // Map cache can miss a row filled seconds ago. One-row read so the shop CTA
   // prefers the new short link without waiting for CACHE_MS.
   try {
-    const { data, error } = await yahooLinks(channel)
+    const { data, error } = await yahooLinks()
       .select("promo_url")
       .eq("brand_id", brandId)
       .maybeSingle();
     if (error) {
-      if (!isMissingTable(error.message, channel)) {
-        console.error(`yahoo ${channel} promo lookup:`, error.message);
+      if (!isMissingTable(error.message)) {
+        console.error(`yahoo shopping promo lookup:`, error.message);
       }
       return undefined;
     }
@@ -131,24 +98,24 @@ async function lookupPromoUrl(
       return url;
     }
   } catch (cause) {
-    console.error(`yahoo ${channel} promo lookup:`, cause);
+    console.error(`yahoo shopping promo lookup:`, cause);
   }
   return undefined;
 }
 
-async function loadPromoMap(channel: YahooPromoChannel): Promise<Map<string, string>> {
-  const hit = caches[channel];
+async function loadPromoMap(): Promise<Map<string, string>> {
+  const hit = cache;
   if (hit && hit.expires > Date.now()) return hit.byBrand;
 
   const byBrand = new Map<string, string>();
   try {
-    const { data, error } = await yahooLinks(channel)
+    const { data, error } = await yahooLinks()
       .select("brand_id, promo_url")
       .not("promo_url", "is", null);
 
     if (error) {
-      if (!isMissingTable(error.message, channel)) {
-        console.error(`yahoo ${channel} promo lookup:`, error.message);
+      if (!isMissingTable(error.message)) {
+        console.error(`yahoo shopping promo lookup:`, error.message);
       }
     } else {
       const rows = (data ?? []) as Array<Pick<YahooShoppingAffiliateLinkRow, "brand_id" | "promo_url">>;
@@ -158,54 +125,51 @@ async function loadPromoMap(channel: YahooPromoChannel): Promise<Map<string, str
       }
     }
   } catch (cause) {
-    console.error(`yahoo ${channel} promo lookup:`, cause);
+    console.error(`yahoo shopping promo lookup:`, cause);
   }
 
-  caches[channel] = { expires: Date.now() + CACHE_MS, byBrand };
+  cache = { expires: Date.now() + CACHE_MS, byBrand };
   return byBrand;
 }
 
-async function probeTable(channel: YahooPromoChannel): Promise<boolean> {
+async function probeTable(): Promise<boolean> {
   try {
-    const { error } = await yahooLinks(channel).select("brand_id").limit(1);
-    if (error) return !isMissingTable(error.message, channel);
+    const { error } = await yahooLinks().select("brand_id").limit(1);
+    if (error) return !isMissingTable(error.message);
     return true;
   } catch {
     return false;
   }
 }
 
-async function fetchAffiliateRows(channel: YahooPromoChannel): Promise<YahooAffiliateDbRow[]> {
-  const attempts =
-    channel === "shopping"
-      ? [
-          "brand_id, name, prefecture, region, search_keyword, promo_url, no_products, recorded_at",
-          "brand_id, name, prefecture, region, promo_url, no_products, recorded_at",
-          "brand_id, name, prefecture, region, promo_url, recorded_at",
-        ]
-      : ["brand_id, name, prefecture, region, search_keyword, promo_url, no_products, recorded_at"];
+async function fetchAffiliateRows(): Promise<YahooAffiliateDbRow[]> {
+  const attempts = [
+    "brand_id, name, prefecture, region, search_keyword, promo_url, no_products, recorded_at",
+    "brand_id, name, prefecture, region, promo_url, no_products, recorded_at",
+    "brand_id, name, prefecture, region, promo_url, recorded_at",
+  ];
   try {
     let lastMessage = "";
     for (const columns of attempts) {
-      const { data, error } = await yahooLinks(channel).select(columns);
+      const { data, error } = await yahooLinks().select(columns);
       if (!error) return (data ?? []) as YahooAffiliateDbRow[];
       lastMessage = error.message;
-      if (isMissingTable(error.message, channel)) return [];
+      if (isMissingTable(error.message)) return [];
     }
-    throw new Error(lastMessage || `yahoo ${channel} affiliate select failed`);
+    throw new Error(lastMessage || `yahoo shopping affiliate select failed`);
   } catch (cause) {
-    if (cause instanceof Error && isMissingTable(cause.message, channel)) return [];
+    if (cause instanceof Error && isMissingTable(cause.message)) return [];
     throw cause;
   }
 }
 
-async function loadAffiliateSheet(channel: YahooPromoChannel): Promise<{
+async function loadAffiliateSheet(): Promise<{
   rows: YahooAffiliateSheetRow[];
   tableReady: boolean;
 }> {
-  const tableReady = await probeTable(channel);
-  const dbRows = tableReady ? await fetchAffiliateRows(channel) : [];
-  return { rows: mergeYahooAffiliateSheet(sortedCatalog(channel), dbRows), tableReady };
+  const tableReady = await probeTable();
+  const dbRows = tableReady ? await fetchAffiliateRows() : [];
+  return { rows: mergeYahooAffiliateSheet(sortedCatalog(), dbRows), tableReady };
 }
 
 export type YahooAffiliateSavePatch = {
@@ -214,7 +178,6 @@ export type YahooAffiliateSavePatch = {
 };
 
 async function saveAffiliateRow(
-  channel: YahooPromoChannel,
   brandId: string,
   patch: YahooAffiliateSavePatch,
 ): Promise<YahooAffiliateSheetRow> {
@@ -232,7 +195,7 @@ async function saveAffiliateRow(
     }
   }
 
-  const existing = await yahooLinks(channel)
+  const existing = await yahooLinks()
     .select("promo_url, no_products, recorded_at")
     .eq("brand_id", brandId)
     .maybeSingle();
@@ -258,21 +221,21 @@ async function saveAffiliateRow(
     name: rice.name,
     prefecture: rice.prefecture,
     region: rice.region,
-    search_keyword: searchKeywordFor(rice, channel),
+    search_keyword: rice.name.trim(),
     promo_url: nextNoProducts ? null : nextPromo,
     no_products: nextNoProducts,
   };
 
   // defaultToNull must stay false — otherwise omitted columns (e.g. sync) wipe promo_url.
   const upsertOpts = { onConflict: "brand_id", defaultToNull: false } as const;
-  const links = yahooLinks(channel);
+  const links = yahooLinks();
 
   let { data, error } = await links
     .upsert(payload as never, upsertOpts)
     .select("promo_url, recorded_at, no_products")
     .single();
 
-  if (channel === "shopping" && error && /no_products/i.test(error.message)) {
+  if (error && /no_products/i.test(error.message)) {
     if (patch.noProducts !== undefined) {
       throw new Error("column missing");
     }
@@ -284,7 +247,7 @@ async function saveAffiliateRow(
       .single());
   }
 
-  if (channel === "shopping" && error && /search_keyword/i.test(error.message)) {
+  if (error && /search_keyword/i.test(error.message)) {
     const slim = {
       brand_id: rice.id,
       name: rice.name,
@@ -300,14 +263,14 @@ async function saveAffiliateRow(
   }
 
   if (error) {
-    throw new Error(isMissingTable(error.message, channel) ? "table missing" : error.message);
+    throw new Error(isMissingTable(error.message) ? "table missing" : error.message);
   }
 
-  invalidateChannel(channel);
-  return toSheetRow(rice, data as SavedPromo | null, channel);
+  invalidateYahooPromoCache();
+  return toSheetRow(rice, data as SavedPromo | null);
 }
 
-async function syncAffiliateBrandRows(channel: YahooPromoChannel): Promise<{
+async function syncAffiliateBrandRows(): Promise<{
   upserted: number;
   filled: number;
   noProducts: number;
@@ -317,10 +280,10 @@ async function syncAffiliateBrandRows(channel: YahooPromoChannel): Promise<{
     name: rice.name,
     prefecture: rice.prefecture,
     region: rice.region,
-    search_keyword: searchKeywordFor(rice, channel),
+    search_keyword: rice.name.trim(),
   }));
 
-  const supabaseLinks = yahooLinks(channel);
+  const supabaseLinks = yahooLinks();
   const chunk = 80;
   let payload: unknown[] = rows;
   for (let i = 0; i < payload.length; i += chunk) {
@@ -329,28 +292,28 @@ async function syncAffiliateBrandRows(channel: YahooPromoChannel): Promise<{
       defaultToNull: false,
     });
     if (error) {
-      const missingKeyword = channel === "shopping" && /search_keyword/i.test(error.message);
+      const missingKeyword = /search_keyword/i.test(error.message);
       if (missingKeyword && payload === rows) {
         payload = rows.map(({ search_keyword: _ignored, ...rest }) => rest);
         i = -chunk;
         continue;
       }
-      throw new Error(isMissingTable(error.message, channel) ? "table missing" : error.message);
+      throw new Error(isMissingTable(error.message) ? "table missing" : error.message);
     }
   }
 
-  const filled = await yahooLinks(channel)
+  const filled = await yahooLinks()
     .select("brand_id", { count: "exact", head: true })
     .not("promo_url", "is", null);
   if (filled.error) throw new Error(filled.error.message);
 
   let noProductsCount = 0;
-  const noProducts = await yahooLinks(channel)
+  const noProducts = await yahooLinks()
     .select("brand_id", { count: "exact", head: true })
     .eq("no_products", true);
   if (!noProducts.error) noProductsCount = noProducts.count ?? 0;
 
-  invalidateChannel(channel);
+  invalidateYahooPromoCache();
   return {
     upserted: rows.length,
     filled: filled.count ?? 0,
@@ -359,47 +322,29 @@ async function syncAffiliateBrandRows(channel: YahooPromoChannel): Promise<{
 }
 
 export async function lookupYahooPromoUrl(brandId: string): Promise<string | undefined> {
-  return lookupPromoUrl("shopping", brandId);
-}
-
-export async function lookupYahooFurusatoPromoUrl(brandId: string): Promise<string | undefined> {
-  return lookupPromoUrl("furusato", brandId);
+  return lookupPromoUrl(brandId);
 }
 
 export async function loadYahooPromoMap(): Promise<Map<string, string>> {
-  return loadPromoMap("shopping");
+  return loadPromoMap();
 }
 
 export async function probeYahooAffiliateTable(): Promise<boolean> {
-  return probeTable("shopping");
+  return probeTable();
 }
 
 export async function loadYahooAffiliateSheet(): Promise<{
   rows: YahooAffiliateSheetRow[];
   tableReady: boolean;
 }> {
-  return loadAffiliateSheet("shopping");
-}
-
-export async function loadYahooFurusatoAffiliateSheet(): Promise<{
-  rows: YahooAffiliateSheetRow[];
-  tableReady: boolean;
-}> {
-  return loadAffiliateSheet("furusato");
+  return loadAffiliateSheet();
 }
 
 export async function saveYahooAffiliateRow(
   brandId: string,
   patch: YahooAffiliateSavePatch,
 ): Promise<YahooAffiliateSheetRow> {
-  return saveAffiliateRow("shopping", brandId, patch);
-}
-
-export async function saveYahooFurusatoAffiliateRow(
-  brandId: string,
-  patch: YahooAffiliateSavePatch,
-): Promise<YahooAffiliateSheetRow> {
-  return saveAffiliateRow("furusato", brandId, patch);
+  return saveAffiliateRow(brandId, patch);
 }
 
 /** @deprecated Prefer saveYahooAffiliateRow. */
@@ -415,13 +360,5 @@ export async function syncYahooAffiliateBrandRows(): Promise<{
   filled: number;
   noProducts: number;
 }> {
-  return syncAffiliateBrandRows("shopping");
-}
-
-export async function syncYahooFurusatoAffiliateBrandRows(): Promise<{
-  upserted: number;
-  filled: number;
-  noProducts: number;
-}> {
-  return syncAffiliateBrandRows("furusato");
+  return syncAffiliateBrandRows();
 }

@@ -58,17 +58,6 @@ export function furusatoQuery({ prefecture, brand }: AffiliateBrandInput): strin
   return [prefecture.trim(), brand.trim()].filter(Boolean).join(" ");
 }
 
-/**
- * Keyword shown on the Yahoo ふるさと ops sheet and pasted into Yahoo search.
- * Always includes ふるさと納税 so the affiliate tool hits 返礼品, not 通販米.
- */
-export function yahooFurusatoSheetKeyword(
-  input: AffiliateBrandInput & { furusatoKeywords?: readonly string[] | null },
-): string {
-  const fromCatalog = input.furusatoKeywords?.[0]?.trim();
-  return qualifyFurusatoQuery(fromCatalog || furusatoQuery(input));
-}
-
 /** Search UIs expect ふるさと納税 in the query; overlay keywords often already include it. */
 export function qualifyFurusatoQuery(query: string): string {
   const trimmed = query.trim();
@@ -128,10 +117,6 @@ export function mercariSearchUrl(query: string): string {
 
 export function yahooShoppingSearchUrl(query: string): string {
   return `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(query)}`;
-}
-
-export function yahooFurusatoSearchUrl(query: string): string {
-  return `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(qualifyFurusatoQuery(query))}`;
 }
 
 export function rakutenFurusatoSearchUrl(query: string): string {
@@ -266,11 +251,6 @@ export function laboValueCommerceEnv(): { sid: string; pid: string } {
 export function wrapYahooSearchUrl(query: string, sid?: string, pid?: string): string {
   const { sid: envSid, pid: envPid } = yahooValueCommerceEnv();
   return wrapValueCommerceIfReady(yahooShoppingSearchUrl(query), sid ?? envSid, pid ?? envPid);
-}
-
-export function wrapYahooFurusatoSearchUrl(query: string, sid?: string, pid?: string): string {
-  const { sid: envSid, pid: envPid } = yahooValueCommerceEnv();
-  return wrapValueCommerceIfReady(yahooFurusatoSearchUrl(query), sid ?? envSid, pid ?? envPid);
 }
 
 export function wrapSatofullSearchUrl(query: string, sid?: string, pid?: string): string {

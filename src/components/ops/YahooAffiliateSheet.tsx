@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { yahooFurusatoSearchUrl, yahooShoppingSearchUrl } from "@/lib/affiliate";
+import { yahooShoppingSearchUrl } from "@/lib/affiliate";
 import type { YahooAffiliateSheetRow } from "@/lib/affiliate/yahooShortLinks";
 
 type Filter = "all" | "todo" | "filled" | "none";
@@ -11,7 +11,6 @@ export type YahooAffiliateSheetProps = {
   tableReady: boolean;
   apiPath?: string;
   migrationFile?: string;
-  searchKind?: "shopping" | "furusato";
   noneLabel?: string;
 };
 
@@ -55,7 +54,6 @@ export function YahooAffiliateSheet({
   tableReady,
   apiPath = "/api/ops/yahoo-links",
   migrationFile = "0006_yahoo_shopping_affiliate_links.sql",
-  searchKind = "shopping",
   noneLabel = "暂无商品",
 }: YahooAffiliateSheetProps) {
   const [rows, setRows] = useState(initialRows);
@@ -308,11 +306,7 @@ export function YahooAffiliateSheet({
                   </td>
                   <td className="px-3 py-2.5">
                     <a
-                      href={
-                        searchKind === "furusato"
-                          ? yahooFurusatoSearchUrl(row.searchKeyword)
-                          : yahooShoppingSearchUrl(row.searchKeyword)
-                      }
+                      href={yahooShoppingSearchUrl(row.searchKeyword)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#fff5e5] underline decoration-[#5c4e42] underline-offset-2 hover:decoration-[#d49a2a]"

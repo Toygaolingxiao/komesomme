@@ -210,7 +210,6 @@
 #### TS-OPS-01 `/ops` は未認証の公開ランディングにしない
 - 秘密未設定 → 404。設定時 → login へリダイレクト。ダッシュボード生 HTML を返さない
 - `/ops/yahoo` も同じ
-- `/ops/yahoo-furusato` も同じ
 - **自動:** `e2e/ops.spec.ts`
 
 #### TS-OPS-02 `robots.txt` が `/ops` を Disallow

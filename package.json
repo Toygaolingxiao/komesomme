@@ -1,6 +1,6 @@
 {
   "name": "komesomme",
-  "version": "1.67.2",
+  "version": "1.67.3",
   "private": true,
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--use-system-ca next dev --turbopack",
@@ -21,7 +21,6 @@
     "brand-art:optimize": "node --import tsx scripts/optimize-brand-art.ts",
     "brand-art:sync-prefs": "node --import tsx scripts/sync-prefecture-art-ids.ts",
     "yahoo:sync": "node --use-system-ca --import tsx scripts/sync-yahoo-affiliate-links.ts",
-    "yahoo:sync:furusato": "node --use-system-ca --import tsx scripts/sync-yahoo-affiliate-links.ts --furusato",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",

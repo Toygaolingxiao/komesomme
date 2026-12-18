@@ -249,7 +249,7 @@ ValueCommerce 未承認の間は、LINE Yahoo ショッピング公式の**検�
 
 ### 公式ふるさと納税アフィリエイト短鎖（使わない）
 
-Yahoo 公式アフィの成果は**購入・発送**。ふるさと納税は寄附のため**成果対象外**（料率 0）。CTA はプレーン検索のまま。観測台 `/ops/yahoo-furusato` と表 `yahoo_furusato_affiliate_links` は残すが、購入ボタンは `promo_url` を使わない。
+Yahoo 公式アフィの成果は**購入・発送**。ふるさと納税は寄附のため**成果対象外**（料率 0）。ふるさと用 CTA 自体を 2026-11-10 に撤去し、観測台ページと管線も v1.67.3 で削除。表 `yahoo_furusato_affiliate_links` のみ残置。
 
 楽天ふるさとは `wrapRakutenAffiliateUrl`（本番で `NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID`）。
 
