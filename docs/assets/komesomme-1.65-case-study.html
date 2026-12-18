@@ -5226,6 +5226,62 @@
 
   <div class="rule max-w-6xl mx-auto"></div>
 
+  <section id="chat" class="px-5 sm:px-10 pb-[var(--sec-y)] flow-block" data-chapter="chat">
+    <div class="max-w-6xl mx-auto">
+      <p class="sec-label mb-2">6b · AIチャットの実装</p>
+      <h2 class="font-display text-xl sm:text-2xl text-ink mb-2 font-medium">侍米師に相談――検索で候補を決め、LLMは二文だけ書く</h2>
+      <p class="lead-concl">個人プロジェクトで一人で設計・実装・運用している相談チャットです。候補と順位はカタログと検索が決め、LLMに任せるのは案内文だけです。</p>
+
+      <div class="funnel" role="img" aria-label="相談チャットの処理順序">
+        <div><b>入口の振り分け</b><span>銘柄名・産地・料理は<br>規則で即答、LLM不使用</span></div>
+        <div><b>意味検索</b><span>埋め込み → pgvector<br>類似度順に上位4件</span></div>
+        <div><b>理由文</b><span>決定的な規則で生成<br>LLM不関与</span></div>
+        <div><b>案内文</b><span>LLMが二文だけ<br>失敗しても候補は返す</span></div>
+      </div>
+      <p class="viz-caption">自由文の相談だけがサーバ経路に入ります。米診断は決定的な規則のみで、AIは使いません。地図の順位は端末内で計算します。</p>
+
+      <div class="sheet overflow-x-auto mb-5">
+        <table class="grid-doc">
+          <thead><tr><th>部品</th><th>実装</th><th>決めた理由</th></tr></thead>
+          <tbody>
+            <tr><td>入口の振り分け</td><td>銘柄名の名指し、産地名、料理名はカタログと料理ページの規則で先に処理</td><td>確実に答えられる質問に、費用と待ち時間のかかる経路を使わない</td></tr>
+            <tr><td>埋め込み</td><td>gemini-embedding-001、1536次元。OpenAI text-embedding-3-small へ切替可能</td><td>両モデルとも1536次元で、同じ vector 列を使い回せる。モデル版を行に記録し、検索時にフィルタする</td></tr>
+            <tr><td>検索</td><td>Supabase pgvector の RPC（match_rice_profiles）。類似度の下限0.1、上位4件（最大10件）</td><td>候補は実在するカタログ110銘柄（2026-12-18時点）の中からしか出ない</td></tr>
+            <tr><td>案内文</td><td>Gemini Flash-Lite 系のモデルチェーン、temperature 0.4、180字・二文まで</td><td>無料枠の1日上限はモデル単位。軽いモデルから順に試し、上限や404で次へ進む</td></tr>
+            <tr><td>予備経路</td><td>Gemini が落ちたら OpenAI gpt-4o-mini、それも駄目なら規則の理由文</td><td>案内文が書けなくても、候補と理由は必ず返す</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="issue-card mb-5">
+        <p class="eyebrow">プロンプトの制約</p>
+        <p class="body">LLMに渡すのは、相談文と、検索で決まった候補4件の名前・産地・理由文だけです。候補以外の銘柄名は出さない、知らない相性は書かない、と明記しています。出力は日本語の本文二文のみ。誇張語（最強、究極など）は禁止語として持ち、生成文に混ざれば規則の文に差し替えます。番号付きリストや指示文の漏れ、英字の混入、括弧の不整合も検査し、崩れた文は捨てます。</p>
+      </article>
+
+      <div class="sheet overflow-x-auto mb-5">
+        <table class="grid-doc">
+          <thead><tr><th>守り</th><th>値</th><th>狙い</th></tr></thead>
+          <tbody>
+            <tr><td>回数制限</td><td>同一IPで1分8回・1日80回（環境変数で変更可）</td><td>公開APIの濫用と、無料枠の食い潰しを防ぐ</td></tr>
+            <tr><td>停止スイッチ</td><td>環境変数ひとつで相談APIを503にできる</td><td>異常時に、再デプロイなしで止める</td></tr>
+            <tr><td>入力の上限</td><td>相談文は500字まで</td><td>長い入力で費用と待ち時間を膨らませない</td></tr>
+            <tr><td>待ち時間の上限</td><td>埋め込み5秒、案内文5秒、関数全体15秒</td><td>外部モデルが詰まっても、候補の表示を道連れにしない</td></tr>
+            <tr><td>キャッシュ</td><td>同じ相談文の埋め込みを再利用</td><td>繰り返しの質問で外部呼び出しを増やさない</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="issue-card mb-5">
+        <p class="eyebrow">運用で踏んだ失敗（2026-12-10）</p>
+        <p class="body">Gemini のプロジェクトに課金アカウントを紐付けたところ、無料枠が外れ、前払い残高が0のまま相談が止まりました。課金を外して無料枠に戻すと復旧しました。教訓は単純で、無料枠で回すプロジェクトに課金を混ぜないこと。費用の実測値はまだ取っていません。現状は無料枠の範囲で動いており、1回あたりの単価は未計測です。</p>
+      </article>
+
+      <p class="viz-caption">回答の品質評価（人手採点や一致率）は未実施です。次に測るのは、相談文の実ログに対する候補の妥当性です。</p>
+    </div>
+  </section>
+
+  <div class="rule max-w-6xl mx-auto"></div>
+
   <!-- 5 DELIVERY -->
   <section id="delivery" class="px-5 sm:px-10 sec-y flow-block" data-chapter="delivery">
     <div class="max-w-6xl mx-auto">
