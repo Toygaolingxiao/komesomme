@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import {
   Area,
   AreaChart,
@@ -13,10 +14,29 @@ import {
 import { OpsChrome } from "@/components/ops/OpsChrome";
 import { kpiDelta, type OpsRange, type OpsSummary } from "@/lib/ops/aggregate";
 
+/**
+ * 观测台主体。版式原则（2026-12-18 重构）：
+ * - 区间全局生效：切换时改 ?range= 让服务端矩阵同窗重取，明细走 summary 接口。
+ * - 去方块：细线分隔 + 留白 + 字重对比，不用 uniform 圆角卡片网格。
+ * - 榜单统一：名次 + 占比条 + 等宽右对齐数字；空状态统一一句话说明。
+ * 数据口径未动，只改呈现。
+ */
+
 const RANGES: Array<{ id: OpsRange; label: string }> = [
   { id: "1d", label: "近24小时" },
   { id: "7d", label: "近7日" },
   { id: "30d", label: "近30日" },
+];
+
+const ANCHORS: Array<{ id: string; label: string }> = [
+  { id: "matrix", label: "矩阵" },
+  { id: "kome-kpi", label: "侍米師总览" },
+  { id: "sources", label: "来源" },
+  { id: "funnel", label: "漏斗与趋势" },
+  { id: "content", label: "内容效率" },
+  { id: "channels", label: "渠道" },
+  { id: "shares", label: "分享" },
+  { id: "guide", label: "读数须知" },
 ];
 
 const INK = "#fff5e5";
@@ -42,6 +62,20 @@ function pct(rate: number): string {
 
 function num(value: number): string {
   return value.toLocaleString("zh-CN");
+}
+
+function formatJst(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Tokyo",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(date);
 }
 
 const GUIDE: Array<{ title: string; body: string }> = [
@@ -81,19 +115,20 @@ const GUIDE: Array<{ title: string; body: string }> = [
 
 function DeltaLine({ delta }: { delta: number | null }) {
   if (delta === null) {
-    return <p className="mt-1 text-[11px] text-[#766658]">— 对上一窗（上一窗为 0）</p>;
+    return <p className="mt-1 text-[11px] tabular-nums text-[#5f5042]">上一窗为 0</p>;
   }
   const flat = delta === 0;
   const up = delta > 0;
-  const color = flat ? "text-[#766658]" : up ? "text-[#7ca83b]" : "text-[#e56b3f]";
+  const color = flat ? "text-[#766658]" : up ? "text-[#9dbb63]" : "text-[#d98a63]";
   const arrow = flat ? "—" : up ? "▲" : "▼";
   return (
-    <p className={`mt-1 text-[11px] ${color}`}>
+    <p className={`mt-1 text-[11px] tabular-nums ${color}`}>
       {arrow} {Math.abs(delta * 100).toFixed(0)}% 对上一窗
     </p>
   );
 }
 
+/** KPI 不是方块：顶细线 + 纵向分隔，大数字做锚点。 */
 function Kpi({
   label,
   value,
@@ -106,26 +141,38 @@ function Kpi({
   delta?: number | null;
 }) {
   return (
-    <div className="rounded-2xl border border-[#3d2f24] bg-[#1a1410]/80 px-4 py-4">
+    <div className="border-t-2 border-[#3d2f24] pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:first:border-l-0 sm:first:pl-0">
       <p className="text-[11px] tracking-[0.16em] text-[#9a8774]">{label}</p>
-      <p className="mt-2 font-serif text-3xl font-semibold tabular-nums text-[#fff5e5]">
+      <p className="mt-1.5 font-serif text-[32px] font-semibold leading-none tabular-nums text-[#fff5e5]">
         {typeof value === "number" ? num(value) : value}
       </p>
       {delta !== undefined ? <DeltaLine delta={delta} /> : null}
-      {hint ? <p className="mt-1 text-[11px] text-[#766658]">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-[11px] text-[#766658]">{hint}</p> : null}
     </div>
   );
 }
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({
+  id,
+  eyebrow,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="mb-4 mt-10 flex items-baseline gap-3">
-      <h2 className="font-serif text-lg font-semibold text-[#fff5e5]">{children}</h2>
-      <span className="h-px flex-1 translate-y-[-4px] bg-[#3d2f24]" />
+    <div id={id} className="mb-5 mt-12 scroll-mt-6">
+      <p className="text-[10px] tracking-[0.22em] text-[#d49a2a]">{eyebrow}</p>
+      <div className="mt-1 flex items-baseline gap-3">
+        <h2 className="font-serif text-xl font-semibold text-[#fff5e5]">{children}</h2>
+        <span className="h-px flex-1 translate-y-[-4px] bg-[#3d2f24]" />
+      </div>
     </div>
   );
 }
 
+/** 面板去盒化：只有标题、说明与内容，靠细线和留白分节。 */
 function Panel({
   title,
   caption,
@@ -136,11 +183,70 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[1.5rem] border border-[#3d2f24] bg-[#1a1410]/80 p-5">
-      <h3 className="font-serif text-xl text-[#fff5e5]">{title}</h3>
-      {caption ? <p className="mt-1 text-xs text-[#9a8774]">{caption}</p> : null}
+    <section className="min-w-0">
+      <h3 className="font-serif text-[17px] text-[#fff5e5]">{title}</h3>
+      {caption ? <p className="mt-1 text-xs leading-relaxed text-[#9a8774]">{caption}</p> : null}
       {children}
     </section>
+  );
+}
+
+function Empty({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="border-t border-[#2a211a] py-4 text-[13px] text-[#766658]">{children}</p>
+  );
+}
+
+/**
+ * 通用榜单行：名次 + 名称（可带副信息）+ 占比条 + 右对齐数字列。
+ * columns 之外的主数字 value 决定条长。
+ */
+function RankedRows({
+  rows,
+  barClass = "bg-[#d49a2a]",
+}: {
+  rows: Array<{
+    key: string;
+    label: string;
+    mono?: boolean;
+    value: number;
+    extra?: string;
+  }>;
+  barClass?: string;
+}) {
+  const max = Math.max(...rows.map((row) => row.value), 0);
+  return (
+    <ol>
+      {rows.map((row, index) => (
+        <li key={row.key} className="border-t border-[#2a211a] py-2">
+          <div className="flex items-baseline gap-2.5">
+            <span className="w-4 shrink-0 text-right font-mono text-[11px] tabular-nums text-[#766658]">
+              {index + 1}
+            </span>
+            <span
+              className={`min-w-0 flex-1 truncate text-[13px] text-[#f6ebdd] ${
+                row.mono ? "font-mono text-[12px]" : ""
+              }`}
+              title={row.label}
+            >
+              {row.label}
+            </span>
+            {row.extra ? (
+              <span className="shrink-0 text-[11px] tabular-nums text-[#766658]">{row.extra}</span>
+            ) : null}
+            <span className="w-14 shrink-0 text-right tabular-nums text-[13px] text-[#fff5e5]">
+              {num(row.value)}
+            </span>
+          </div>
+          <div className="ml-[26px] mt-1.5 h-[3px] bg-[#2a211a]">
+            <div
+              className={`h-full ${barClass}`}
+              style={{ width: `${max > 0 ? Math.max(2, (row.value / max) * 100) : 0}%` }}
+            />
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -158,26 +264,21 @@ function ChannelGroup({
     <div>
       <h4 className="text-sm font-medium text-[#fff5e5]">{title}</h4>
       <p className="mt-0.5 text-[11px] text-[#9a8774]">{note}</p>
-      <table className="mt-3 w-full text-left text-sm">
-        <thead className="text-[11px] text-[#9a8774]">
-          <tr>
-            <th className="pb-2 font-normal">网站</th>
-            <th className="pb-2 text-right font-normal">点击</th>
-            <th className="pb-2 text-right font-normal">组内占比</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id} className="border-t border-[#2a211a]">
-              <td className="py-2.5 text-[#fff5e5]">{row.label}</td>
-              <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">{num(row.count)}</td>
-              <td className="py-2.5 text-right tabular-nums text-[#9a8774]">
-                {pct(total > 0 ? row.count / total : 0)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="mt-2">
+        {total === 0 ? (
+          <Empty>这一窗没有{title}点击</Empty>
+        ) : (
+          <RankedRows
+            barClass="bg-[#e56b3f]"
+            rows={rows.map((row) => ({
+              key: row.id,
+              label: row.label,
+              value: row.count,
+              extra: `组内 ${pct(row.count / total)}`,
+            }))}
+          />
+        )}
+      </div>
     </div>
   );
 }
@@ -191,41 +292,27 @@ function LeaderGroup({
 }) {
   return (
     <div>
-      <h4 className="text-sm font-medium text-[#fff5e5]">{title}</h4>
-      <table className="mt-2 w-full text-left text-sm">
-        <thead className="text-[11px] text-[#9a8774]">
-          <tr>
-            <th className="pb-1.5 font-normal">页</th>
-            <th className="pb-1.5 text-right font-normal">浏览</th>
-            <th className="pb-1.5 text-right font-normal">购入</th>
-            <th className="pb-1.5 text-right font-normal">购入率</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.length === 0 ? (
-            <tr>
-              <td colSpan={4} className="py-3 text-[#9a8774]">
-                暂无
-              </td>
-            </tr>
-          ) : (
-            rows.map((row) => (
-              <tr key={row.slug} className="border-t border-[#2a211a]">
-                <td className="max-w-[180px] truncate py-2 font-mono text-[12px] text-[#fff5e5]">
-                  {row.slug}
-                </td>
-                <td className="py-2 text-right tabular-nums text-[#cbb9a4]">{num(row.views)}</td>
-                <td className="py-2 text-right tabular-nums text-[#cbb9a4]">
-                  {num(row.purchaseClicks)}
-                </td>
-                <td className="py-2 text-right tabular-nums text-[#9a8774]">
-                  {pct(row.views > 0 ? row.purchaseClicks / row.views : 0)}
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+      <h4 className="text-sm font-medium text-[#fff5e5]">
+        {title}
+        <span className="ml-2 text-[11px] font-normal text-[#766658]">浏览 · 购入率</span>
+      </h4>
+      <div className="mt-1">
+        {rows.length === 0 ? (
+          <Empty>暂无</Empty>
+        ) : (
+          <RankedRows
+            rows={rows.map((row) => ({
+              key: row.slug,
+              label: row.slug,
+              mono: true,
+              value: row.views,
+              extra: `购入 ${num(row.purchaseClicks)} · ${pct(
+                row.views > 0 ? row.purchaseClicks / row.views : 0
+              )}`,
+            }))}
+          />
+        )}
+      </div>
     </div>
   );
 }
@@ -237,9 +324,10 @@ export function OpsDashboard({
 }: {
   initial: OpsSummary;
   loadError?: boolean;
-  /** somme 矩陣（サーバーコンポーネント）。固定近7日で、区间切换には追従しない。 */
+  /** somme 矩陣（サーバーコンポーネント）。?range= で区间連動。 */
   matrix?: React.ReactNode;
 }) {
+  const router = useRouter();
   const [summary, setSummary] = useState(initial);
   const [range, setRange] = useState<OpsRange>(initial.range);
   const [pending, startTransition] = useTransition();
@@ -249,6 +337,8 @@ export function OpsDashboard({
 
   function loadRange(next: OpsRange) {
     setRange(next);
+    // 矩阵在服务端取数：改 ?range= 让它同窗重取，明细走接口并行刷新。
+    router.replace(`/ops?range=${next}`, { scroll: false });
     startTransition(async () => {
       setError(null);
       try {
@@ -266,6 +356,11 @@ export function OpsDashboard({
     });
   }
 
+  function refresh() {
+    router.refresh();
+    loadRange(range);
+  }
+
   const prev = summary.previous;
   const prevPurchaseRate =
     prev && prev.pageViews > 0 ? prev.purchaseClicks / prev.pageViews : 0;
@@ -273,38 +368,78 @@ export function OpsDashboard({
 
   return (
     <main className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
-      <OpsChrome title="观测台" subtitle={`${rangeCaption(range)}的站点行为。滚动窗口，东京时间。`}>
-        <div className="flex rounded-full border border-[#3d2f24] bg-[#1a1410] p-1">
+      <OpsChrome
+        title="观测台"
+        subtitle={`somme 矩阵两站同窗对比，侍米師明细在下。${rangeCaption(range)}，滚动窗口，东京时间。`}
+      >
+        <div
+          className="flex items-baseline gap-4"
+          role="group"
+          aria-label="统计区间（两站全局）"
+        >
           {RANGES.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => loadRange(item.id)}
-              className={`rounded-full px-3 py-1.5 text-xs transition ${
+              aria-pressed={range === item.id}
+              className={`border-b-2 pb-1 text-[13px] transition ${
                 range === item.id
-                  ? "bg-[#e56b3f] font-semibold text-[#fffdf7]"
-                  : "text-[#cbb9a4] hover:text-[#fff5e5]"
+                  ? "border-[#e56b3f] font-semibold text-[#fff5e5]"
+                  : "border-transparent text-[#9a8774] hover:text-[#fff5e5]"
               }`}
             >
               {item.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={refresh}
+            disabled={pending}
+            className="text-[13px] text-[#cbb9a4] underline decoration-[#3d2f24] underline-offset-4 transition hover:text-[#fff5e5] hover:decoration-[#d49a2a] disabled:opacity-50"
+          >
+            {pending ? "刷新中…" : "刷新"}
+          </button>
         </div>
       </OpsChrome>
 
-      {matrix}
+      {/* 数据新鲜度 + 节内导航 */}
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 border-b border-[#2a211a] py-3">
+        <p className="text-[11px] tabular-nums text-[#766658]" aria-live="polite">
+          {pending
+            ? "正在取数…"
+            : `数据截至 ${formatJst(summary.until)}（东京）· ${num(summary.rowCount)} 条事件 · ${rangeCaption(range)}`}
+        </p>
+        <nav className="ml-auto flex flex-wrap gap-x-4 gap-y-1" aria-label="本页导航">
+          {ANCHORS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="text-[11px] text-[#9a8774] transition hover:text-[#fff5e5]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
 
-      {pending ? (
-        <p className="mt-4 text-xs tracking-wide text-[#9a8774]">刷新中…</p>
+      {error ? (
+        <p className="mt-4 border-l-2 border-[#e56b3f] py-1 pl-3 text-sm text-[#f0b59a]">
+          {error}下面数字可能不是最新，稍后点「刷新」。
+        </p>
       ) : null}
-      {error ? <p className="mt-4 text-sm text-[#e56b3f]">{error}</p> : null}
       {summary.truncated ? (
-        <p className="mt-4 rounded-xl border border-[#d49a2a]/35 bg-[#d49a2a]/10 px-3 py-2 text-xs text-[#f0d59a]">
+        <p className="mt-4 border-l-2 border-[#d49a2a] py-1 pl-3 text-xs leading-relaxed text-[#f0d59a]">
           已超过 1.5 万条上限，只统计最近写入，数字会偏低。缩短区间可看全量。这一窗也不出上一窗对比。
         </p>
       ) : null}
 
-      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {matrix}
+
+      <SectionHeading id="kome-kpi" eyebrow="KOMESOMME DETAIL">
+        侍米師总览
+      </SectionHeading>
+      <section className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
         <Kpi
           label="会话"
           value={summary.kpis.sessions}
@@ -337,109 +472,94 @@ export function OpsDashboard({
         />
       </section>
 
-      <section className="mt-4">
+      <section className="mt-10 border-t border-[#2a211a] pt-5">
         <Panel title="合格购买意向（QPIS）" caption={summary.qpis.note}>
-          <div className="mt-4 flex flex-wrap items-end gap-x-10 gap-y-4">
+          <div className="mt-4 flex flex-wrap items-end gap-x-12 gap-y-4">
             <div>
-              <p className="font-serif text-4xl font-semibold tabular-nums text-[#fff5e5]">
+              <p className="font-serif text-4xl font-semibold leading-none tabular-nums text-[#fff5e5]">
                 {num(summary.qpis.sessions)}
                 <span className="ml-2 align-middle text-sm font-normal text-[#9a8774]">会话</span>
               </p>
-              <p className="mt-1 text-[11px] text-[#766658]">
+              <p className="mt-1.5 text-[11px] tabular-nums text-[#766658]">
                 占全部会话 {pct(summary.qpis.shareOfSessions)}
               </p>
-            </div>
-            <div className="flex gap-8 pb-1 text-sm">
-              <div>
-                <p className="text-[11px] tracking-[0.12em] text-[#9a8774]">推荐面</p>
-                <p className="mt-1 tabular-nums text-[#fff5e5]">{num(summary.qpis.recommendSessions)}</p>
-              </div>
-              <div>
-                <p className="text-[11px] tracking-[0.12em] text-[#9a8774]">銘柄页</p>
-                <p className="mt-1 tabular-nums text-[#fff5e5]">{num(summary.qpis.brandViewSessions)}</p>
-              </div>
-              <div>
-                <p className="text-[11px] tracking-[0.12em] text-[#9a8774]">购买区看到</p>
-                <p className="mt-1 tabular-nums text-[#fff5e5]">{num(summary.qpis.purchaseViewSessions)}</p>
+              <div className="mt-2 h-[3px] w-44 bg-[#2a211a]">
+                <div
+                  className="h-full bg-[#d49a2a]"
+                  style={{
+                    width: `${Math.min(100, Math.max(0, summary.qpis.shareOfSessions * 100))}%`,
+                  }}
+                />
               </div>
             </div>
+            <dl className="flex gap-10 pb-0.5">
+              {[
+                { label: "推荐面", value: summary.qpis.recommendSessions },
+                { label: "銘柄页", value: summary.qpis.brandViewSessions },
+                { label: "购买区看到", value: summary.qpis.purchaseViewSessions },
+              ].map((row) => (
+                <div key={row.label}>
+                  <dt className="text-[11px] tracking-[0.12em] text-[#9a8774]">{row.label}</dt>
+                  <dd className="mt-1 font-serif text-xl tabular-nums text-[#fff5e5]">
+                    {num(row.value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Panel>
       </section>
 
-      <SectionHeading>人从哪来</SectionHeading>
-      <section className="grid gap-4 lg:grid-cols-2">
+      <SectionHeading id="sources" eyebrow="ACQUISITION">
+        人从哪来
+      </SectionHeading>
+      <section className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
         <Panel title="来源" caption="按会话第一次着地时的 UTM / 参照元判定，只认第一次。">
-          <table className="mt-4 w-full text-left text-sm">
-            <thead className="text-[11px] tracking-[0.12em] text-[#9a8774]">
-              <tr>
-                <th className="pb-2 font-normal">来源</th>
-                <th className="pb-2 text-right font-normal">会话</th>
-                <th className="pb-2 text-right font-normal">占比</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.sources.length === 0 ? (
-                <tr>
-                  <td colSpan={3} className="py-6 text-[#9a8774]">
-                    暂无来源数据
-                  </td>
-                </tr>
-              ) : (
-                summary.sources.map((row) => (
-                  <tr key={row.id} className="border-t border-[#2a211a]">
-                    <td className="max-w-[220px] truncate py-2.5 text-[#fff5e5]">{row.label}</td>
-                    <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                      {num(row.sessions)}
-                    </td>
-                    <td className="py-2.5 text-right tabular-nums text-[#9a8774]">
-                      {pct(sourceSessionTotal > 0 ? row.sessions / sourceSessionTotal : 0)}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+          <div className="mt-3">
+            {summary.sources.length === 0 ? (
+              <Empty>这一窗还没有来源数据</Empty>
+            ) : (
+              <RankedRows
+                rows={summary.sources.map((row) => ({
+                  key: row.id,
+                  label: row.label,
+                  value: row.sessions,
+                  extra: pct(sourceSessionTotal > 0 ? row.sessions / sourceSessionTotal : 0),
+                }))}
+              />
+            )}
+          </div>
         </Panel>
 
         <Panel title="落地页" caption="每个会话打开的第一页。着地在哪，决定第一印象。">
-          <table className="mt-4 w-full text-left text-sm">
-            <thead className="text-[11px] tracking-[0.12em] text-[#9a8774]">
-              <tr>
-                <th className="pb-2 font-normal">路径</th>
-                <th className="pb-2 text-right font-normal">会话</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.landingPages.length === 0 ? (
-                <tr>
-                  <td colSpan={2} className="py-6 text-[#9a8774]">
-                    暂无落地数据
-                  </td>
-                </tr>
-              ) : (
-                summary.landingPages.map((row) => (
-                  <tr key={row.path} className="border-t border-[#2a211a]">
-                    <td className="py-2.5 font-mono text-[12px] text-[#fff5e5]">{row.path}</td>
-                    <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                      {num(row.sessions)}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+          <div className="mt-3">
+            {summary.landingPages.length === 0 ? (
+              <Empty>这一窗还没有落地数据</Empty>
+            ) : (
+              <RankedRows
+                barClass="bg-[#d49a2a]/70"
+                rows={summary.landingPages.map((row) => ({
+                  key: row.path,
+                  label: row.path,
+                  mono: true,
+                  value: row.sessions,
+                }))}
+              />
+            )}
+          </div>
         </Panel>
       </section>
 
-      <SectionHeading>有没有在找米</SectionHeading>
-      <section className="space-y-4">
+      <SectionHeading id="funnel" eyebrow="ENGAGEMENT">
+        有没有在找米
+      </SectionHeading>
+      <section className="space-y-10">
         <Panel
           title="页型漏斗"
           caption="按页面种类拆开的五步。各行自己计数，条形是占全部浏览的份额。"
         >
           <div className="overflow-x-auto">
-            <table className="mt-4 w-full min-w-[640px] text-left text-sm">
+            <table className="mt-4 w-full min-w-[600px] text-left text-sm">
               <thead className="text-[11px] tracking-[0.12em] text-[#9a8774]">
                 <tr>
                   <th className="pb-2 font-normal">页型</th>
@@ -454,8 +574,8 @@ export function OpsDashboard({
               <tbody>
                 {summary.pageTypes.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-6 text-[#9a8774]">
-                      暂无数据
+                    <td colSpan={7} className="border-t border-[#2a211a] py-4 text-[#766658]">
+                      这一窗还没有数据
                     </td>
                   </tr>
                 ) : (
@@ -467,9 +587,9 @@ export function OpsDashboard({
                       </td>
                       <td className="w-[22%] py-2.5 pr-4">
                         <span className="tabular-nums text-[#fff5e5]">{num(row.views)}</span>
-                        <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-[#2a211a]">
+                        <span className="mt-1 block h-[3px] bg-[#2a211a]">
                           <span
-                            className="block h-full rounded-full bg-gradient-to-r from-[#d49a2a] to-[#e56b3f]"
+                            className="block h-full bg-[#d49a2a]"
                             style={{
                               width: `${
                                 summary.kpis.pageViews > 0
@@ -501,77 +621,103 @@ export function OpsDashboard({
               </tbody>
             </table>
           </div>
+          <p className="mt-2 text-[11px] text-[#5f5042] sm:hidden">表格可横向滑动</p>
         </Panel>
 
         <Panel title="日趋势" caption="浏览、购入、咨询 · 东京日历日">
-          <div className="mt-4 h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={summary.byDay} margin={{ left: 0, right: 8, top: 8 }}>
-                <defs>
-                  <linearGradient id="pv" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={GOLD} stopOpacity={0.45} />
-                    <stop offset="100%" stopColor={GOLD} stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="buy" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={HARVEST} stopOpacity={0.3} />
-                    <stop offset="100%" stopColor={HARVEST} stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="ask" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={LEAF} stopOpacity={0.3} />
-                    <stop offset="100%" stopColor={LEAF} stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid stroke={GRID} vertical={false} />
-                <XAxis
-                  dataKey="day"
-                  tickFormatter={formatDay}
-                  stroke={MUTED}
-                  tick={{ fill: MUTED, fontSize: 11 }}
-                />
-                <YAxis stroke={MUTED} tick={{ fill: MUTED, fontSize: 11 }} allowDecimals={false} />
-                <Tooltip
-                  contentStyle={{
-                    background: "#1a1410",
-                    border: "1px solid #3d2f24",
-                    borderRadius: 12,
-                    color: INK,
-                  }}
-                  labelFormatter={(value) => String(value)}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="pageViews"
-                  name="浏览"
-                  stroke={GOLD}
-                  fill="url(#pv)"
-                  strokeWidth={2}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="purchaseClicks"
-                  name="购入"
-                  stroke={HARVEST}
-                  fill="url(#buy)"
-                  strokeWidth={2}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="consults"
-                  name="咨询"
-                  stroke={LEAF}
-                  fill="url(#ask)"
-                  strokeWidth={2}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
+          <ul className="mt-3 flex gap-5 text-[11px] text-[#9a8774]" aria-label="图例">
+            <li className="flex items-center gap-1.5">
+              <span className="inline-block h-[3px] w-4 bg-[#d49a2a]" /> 浏览
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span className="inline-block h-[3px] w-4 bg-[#e56b3f]" /> 购入
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span className="inline-block h-[3px] w-4 bg-[#7ca83b]" /> 咨询
+            </li>
+          </ul>
+          {summary.byDay.every(
+            (row) => row.pageViews === 0 && row.purchaseClicks === 0 && row.consults === 0
+          ) ? (
+            <div className="mt-3">
+              <Empty>这一窗还没有趋势数据</Empty>
+            </div>
+          ) : (
+            <div className="mt-2 h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={summary.byDay} margin={{ left: 0, right: 8, top: 8 }}>
+                  <defs>
+                    <linearGradient id="pv" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={GOLD} stopOpacity={0.35} />
+                      <stop offset="100%" stopColor={GOLD} stopOpacity={0} />
+                    </linearGradient>
+                    <linearGradient id="buy" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={HARVEST} stopOpacity={0.25} />
+                      <stop offset="100%" stopColor={HARVEST} stopOpacity={0} />
+                    </linearGradient>
+                    <linearGradient id="ask" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={LEAF} stopOpacity={0.25} />
+                      <stop offset="100%" stopColor={LEAF} stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid stroke={GRID} vertical={false} />
+                  <XAxis
+                    dataKey="day"
+                    tickFormatter={formatDay}
+                    stroke={MUTED}
+                    tick={{ fill: MUTED, fontSize: 11 }}
+                  />
+                  <YAxis
+                    stroke={MUTED}
+                    tick={{ fill: MUTED, fontSize: 11 }}
+                    allowDecimals={false}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      background: "#241c16",
+                      border: "1px solid #3d2f24",
+                      borderRadius: 4,
+                      color: INK,
+                    }}
+                    labelFormatter={(value) => String(value)}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="pageViews"
+                    name="浏览"
+                    stroke={GOLD}
+                    fill="url(#pv)"
+                    strokeWidth={2}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="purchaseClicks"
+                    name="购入"
+                    stroke={HARVEST}
+                    fill="url(#buy)"
+                    strokeWidth={2}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="consults"
+                    name="咨询"
+                    stroke={LEAF}
+                    fill="url(#ask)"
+                    strokeWidth={2}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </Panel>
       </section>
 
-      <SectionHeading>哪页最能送客</SectionHeading>
-      <section className="grid gap-4 lg:grid-cols-2">
+      <SectionHeading id="content" eyebrow="CONTENT">
+        哪页最能送客
+      </SectionHeading>
+      <section className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
         <Panel title="内容效率" caption="内容页各自的浏览与购入。索引页本身不计，只看单页。">
-          <div className="mt-5 grid gap-x-6 gap-y-6 sm:grid-cols-2">
+          <div className="mt-5 grid gap-x-8 gap-y-7 sm:grid-cols-2">
             <LeaderGroup title="料理" rows={summary.leaders.pair} />
             <LeaderGroup title="産地" rows={summary.leaders.prefecture} />
             <LeaderGroup title="銘柄くらべ" rows={summary.leaders.compare} />
@@ -579,196 +725,146 @@ export function OpsDashboard({
           </div>
         </Panel>
 
-        <Panel title="热门銘柄" caption="銘柄ページ的浏览与购入点击，按购入排。">
-          <table className="mt-4 w-full text-left text-sm">
-            <thead className="text-[11px] tracking-[0.12em] text-[#9a8774]">
-              <tr>
-                <th className="pb-2 font-normal">銘柄</th>
-                <th className="pb-2 text-right font-normal">浏览</th>
-                <th className="pb-2 text-right font-normal">购入</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.topBrands.length === 0 ? (
-                <tr>
-                  <td colSpan={3} className="py-6 text-[#9a8774]">
-                    暂无銘柄浏览
-                  </td>
-                </tr>
-              ) : (
-                summary.topBrands.map((row) => (
-                  <tr key={row.id} className="border-t border-[#2a211a]">
-                    <td className="py-2.5 font-mono text-[12px] text-[#fff5e5]">{row.id}</td>
-                    <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                      {num(row.views)}
-                    </td>
-                    <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                      {num(row.purchaseClicks)}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+        <Panel title="热门銘柄" caption="銘柄ページ的浏览与购入点击，按购入排。条长按浏览。">
+          <div className="mt-3">
+            {summary.topBrands.length === 0 ? (
+              <Empty>这一窗还没有銘柄浏览</Empty>
+            ) : (
+              <RankedRows
+                rows={summary.topBrands.map((row) => ({
+                  key: row.id,
+                  label: row.id,
+                  mono: true,
+                  value: row.views,
+                  extra: `购入 ${num(row.purchaseClicks)}`,
+                }))}
+              />
+            )}
+          </div>
         </Panel>
       </section>
 
-      <SectionHeading>出路往哪走</SectionHeading>
+      <SectionHeading id="channels" eyebrow="OUTBOUND">
+        出路往哪走
+      </SectionHeading>
       <section>
         <Panel title="渠道" caption="点了去店里找的次数，按组各算各的占比。不是订单数。">
-          <div className="mt-5 space-y-8">
+          <div className="mt-5 grid gap-x-10 gap-y-8 lg:grid-cols-2">
             <ChannelGroup
               title="通販"
               note="楽天市場、Amazon、Yahoo!、メルカリ。"
               rows={summary.retailChannels ?? []}
             />
-            <div className="border-t border-[#2a211a] pt-6">
-              <ChannelGroup
-                title="ふるさと納税"
-                note="三家搜索页分开数。不是捐款件数，也不是返礼品订单。"
-                rows={summary.furusatoChannels ?? []}
-              />
-            </div>
+            <ChannelGroup
+              title="ふるさと納税"
+              note="三家搜索页分开数。不是捐款件数，也不是返礼品订单。"
+              rows={summary.furusatoChannels ?? []}
+            />
           </div>
         </Panel>
       </section>
 
-      <SectionHeading>有没有被传出去</SectionHeading>
+      <SectionHeading id="shares" eyebrow="SHARING">
+        有没有被传出去
+      </SectionHeading>
       <section>
         <Panel title="分享" caption="分享卡的下载、系统分享与复制链接。图被存走，才有被传出去的机会。">
-          <div className="mt-5 grid gap-8 sm:grid-cols-2">
+          <div className="mt-5 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             <div>
               <p className="text-[11px] tracking-[0.16em] text-[#9a8774]">分享总数</p>
-              <p className="mt-2 font-serif text-3xl font-semibold tabular-nums text-[#fff5e5]">
+              <p className="mt-1.5 font-serif text-[32px] font-semibold leading-none tabular-nums text-[#fff5e5]">
                 {num(summary.shares.total)}
               </p>
-              <table className="mt-4 w-full text-left text-sm">
-                <thead className="text-[11px] text-[#9a8774]">
-                  <tr>
-                    <th className="pb-2 font-normal">方式</th>
-                    <th className="pb-2 text-right font-normal">次数</th>
-                    <th className="pb-2 text-right font-normal">占比</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {summary.shares.byKind.map((row) => (
-                    <tr key={row.id} className="border-t border-[#2a211a]">
-                      <td className="py-2.5 text-[#fff5e5]">{row.label}</td>
-                      <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                        {num(row.count)}
-                      </td>
-                      <td className="py-2.5 text-right tabular-nums text-[#9a8774]">
-                        {pct(summary.shares.total > 0 ? row.count / summary.shares.total : 0)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="mt-4">
+                {summary.shares.total === 0 ? (
+                  <Empty>这一窗还没有分享记录</Empty>
+                ) : (
+                  <RankedRows
+                    barClass="bg-[#7ca83b]"
+                    rows={summary.shares.byKind.map((row) => ({
+                      key: row.id,
+                      label: row.label,
+                      value: row.count,
+                      extra: pct(row.count / summary.shares.total),
+                    }))}
+                  />
+                )}
+              </div>
             </div>
             <div>
               <h4 className="text-sm font-medium text-[#fff5e5]">分享最多的銘柄</h4>
-              <table className="mt-3 w-full text-left text-sm">
-                <thead className="text-[11px] text-[#9a8774]">
-                  <tr>
-                    <th className="pb-2 font-normal">銘柄</th>
-                    <th className="pb-2 text-right font-normal">次数</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {summary.shares.topBrands.length === 0 ? (
-                    <tr>
-                      <td colSpan={2} className="py-6 text-[#9a8774]">
-                        暂无分享记录
-                      </td>
-                    </tr>
-                  ) : (
-                    summary.shares.topBrands.map((row) => (
-                      <tr key={row.id} className="border-t border-[#2a211a]">
-                        <td className="py-2.5 font-mono text-[12px] text-[#fff5e5]">{row.id}</td>
-                        <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                          {num(row.count)}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+              <div className="mt-2">
+                {summary.shares.topBrands.length === 0 ? (
+                  <Empty>这一窗还没有分享记录</Empty>
+                ) : (
+                  <RankedRows
+                    barClass="bg-[#7ca83b]/70"
+                    rows={summary.shares.topBrands.map((row) => ({
+                      key: row.id,
+                      label: row.id,
+                      mono: true,
+                      value: row.count,
+                    }))}
+                  />
+                )}
+              </div>
             </div>
           </div>
         </Panel>
       </section>
 
-      <section className="mt-10 grid gap-4 lg:grid-cols-2">
+      <section className="mt-12 grid gap-x-10 gap-y-8 border-t border-[#2a211a] pt-6 lg:grid-cols-2">
         <Panel title="热门路径">
-          <table className="mt-4 w-full text-left text-sm">
-            <thead className="text-[11px] tracking-[0.12em] text-[#9a8774]">
-              <tr>
-                <th className="pb-2 font-normal">路径</th>
-                <th className="pb-2 text-right font-normal">浏览</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.topPaths.length === 0 ? (
-                <tr>
-                  <td colSpan={2} className="py-6 text-[#9a8774]">
-                    暂无浏览
-                  </td>
-                </tr>
-              ) : (
-                summary.topPaths.map((row) => (
-                  <tr key={row.path} className="border-t border-[#2a211a]">
-                    <td className="py-2.5 font-mono text-[12px] text-[#fff5e5]">{row.path}</td>
-                    <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                      {num(row.count)}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+          <div className="mt-3">
+            {summary.topPaths.length === 0 ? (
+              <Empty>这一窗还没有浏览</Empty>
+            ) : (
+              <RankedRows
+                barClass="bg-[#d49a2a]/70"
+                rows={summary.topPaths.map((row) => ({
+                  key: row.path,
+                  label: row.path,
+                  mono: true,
+                  value: row.count,
+                }))}
+              />
+            )}
+          </div>
         </Panel>
 
         <Panel title="事件清单">
-          <details className="mt-4">
+          <details className="mt-3">
             <summary className="cursor-pointer text-sm text-[#cbb9a4] transition hover:text-[#fff5e5]">
               这一窗共 {summary.events.length} 种事件，点开看明细
             </summary>
-            <table className="mt-3 w-full text-left text-sm">
-              <thead className="text-[11px] tracking-[0.12em] text-[#9a8774]">
-                <tr>
-                  <th className="pb-2 font-normal">事件</th>
-                  <th className="pb-2 text-right font-normal">次数</th>
-                </tr>
-              </thead>
-              <tbody>
-                {summary.events.length === 0 ? (
-                  <tr>
-                    <td colSpan={2} className="py-6 text-[#9a8774]">
-                      这一窗还没有事件
-                    </td>
-                  </tr>
-                ) : (
-                  summary.events.map((row) => (
-                    <tr key={row.event} className="border-t border-[#2a211a]">
-                      <td className="py-2.5 font-mono text-[12px] text-[#fff5e5]">{row.event}</td>
-                      <td className="py-2.5 text-right tabular-nums text-[#cbb9a4]">
-                        {num(row.count)}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+            <div className="mt-2">
+              {summary.events.length === 0 ? (
+                <Empty>这一窗还没有事件</Empty>
+              ) : (
+                <RankedRows
+                  barClass="bg-[#766658]"
+                  rows={summary.events.map((row) => ({
+                    key: row.event,
+                    label: row.event,
+                    mono: true,
+                    value: row.count,
+                  }))}
+                />
+              )}
+            </div>
           </details>
         </Panel>
       </section>
 
-      <section className="mt-4 rounded-[1.5rem] border border-[#3d2f24] bg-[#1a1410]/80 p-5">
+      <section id="guide" className="mt-12 scroll-mt-6 border-t-2 border-[#3d2f24] pt-5">
         <details>
-          <summary className="cursor-pointer font-serif text-xl text-[#fff5e5]">
+          <summary className="cursor-pointer font-serif text-lg text-[#fff5e5]">
             读数须知
+            <span className="ml-3 text-xs font-normal text-[#766658]">
+              数字怎么来的、哪些不能加总
+            </span>
           </summary>
-          <div className="mt-5 grid gap-6 sm:grid-cols-2">
+          <div className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {GUIDE.map((item) => (
               <div key={item.title}>
                 <h3 className="text-[13px] font-medium text-[#fff5e5]">{item.title}</h3>
@@ -779,8 +875,19 @@ export function OpsDashboard({
         </details>
       </section>
 
-      <footer className="mt-10 border-t border-[#3d2f24] pt-4 text-[11px] text-[#766658]">
-        {num(summary.rowCount)} 条事件 · {rangeCaption(range)} · 东京时间
+      <footer className="mt-10 flex flex-wrap gap-x-5 gap-y-1 border-t border-[#3d2f24] pt-4 text-[11px] tabular-nums text-[#766658]">
+        <span>
+          {num(summary.rowCount)} 条事件 · {rangeCaption(range)} · 东京时间
+        </span>
+        <span>数据截至 {formatJst(summary.until)}</span>
+        <button
+          type="button"
+          onClick={refresh}
+          disabled={pending}
+          className="ml-auto underline decoration-[#3d2f24] underline-offset-4 transition hover:text-[#fff5e5] disabled:opacity-50"
+        >
+          {pending ? "刷新中…" : "刷新数据"}
+        </button>
       </footer>
     </main>
   );

@@ -18,15 +18,8 @@ export default function OpsLayout({ children }: { children: ReactNode }) {
   if (!opsDashboardConfigured()) notFound();
 
   return (
-    <div className="min-h-[100dvh] bg-[#241c16] text-[#f6ebdd] antialiased">
-      <div
-        className="pointer-events-none fixed inset-0 opacity-40"
-        style={{
-          background:
-            "radial-gradient(ellipse at 12% 0%, rgba(212,154,42,0.18), transparent 42%), radial-gradient(ellipse at 90% 10%, rgba(229,107,63,0.12), transparent 36%)",
-        }}
-      />
-      <div className="relative">{children}</div>
+    <div className="min-h-[100dvh] bg-[#1d1611] text-[#f6ebdd] antialiased">
+      {children}
     </div>
   );
 }
