@@ -141,6 +141,15 @@
       "accessed_on": "2026-12-14",
       "source_kind": "prefecture",
       "notes": "品種名の由来・育成経緯・作付計画の一次情報。"
+    },
+    {
+      "id": "yamagata-pref-yukimanten",
+      "organization": "山形県",
+      "title": "ゆきまんてんの特性",
+      "url": "https://www.pref.yamagata.jp/documents/49541/04_yukimanten_tokusei.pdf",
+      "accessed_on": "2026-12-14",
+      "source_kind": "prefecture",
+      "notes": "交配・食味・千粒重など品種特性の一次情報。"
     }
   ]
 }

@@ -78,6 +78,7 @@ export const BRAND_ART_IDS = new Set<string>([
   "kinnoibuki",
   "kinuhikari",
   "konohoshi",
+  "yukimanten",
   "kitakurin",
   "koi-no-yokan",
   "konjiki-no-kaze",

@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-11-07T10:52:46.335Z",
-  "count": 108,
+  "count": 109,
   "entries": [
     {
       "id": "aichi-no-kaori",
@@ -1301,6 +1301,19 @@
       "hardness": 3,
       "stickiness": 4,
       "contentHash": "ff22dd82f5d427e1"
+    },
+    {
+      "id": "yukimanten",
+      "name": "ゆきまんてん",
+      "reading": "ゆきまんてん",
+      "prefecture": "山形県",
+      "region": "北海道・東北",
+      "headline": "雪若丸を母に持つ、山形の新しい日常米。白く大きな粒と、しっかりした食感が持ち味です。",
+      "confidence": "medium",
+      "sweetness": 3,
+      "hardness": 4,
+      "stickiness": 3,
+      "contentHash": "6bdb1969f25fc816"
     }
   ]
 }

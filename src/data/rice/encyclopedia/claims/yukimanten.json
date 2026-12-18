@@ -1,0 +1,31 @@
+{
+  "brand_id": "yukimanten",
+  "updated_at": "2026-12-18T04:40:00.000Z",
+  "source_ids": [
+    "yamagata-pref-yukimanten"
+  ],
+  "claims": [
+    {
+      "id": "yukimanten:prefecture",
+      "field_path": "origin.prefecture",
+      "claim_text": "主産地（カタログ）は山形県",
+      "status": "verified",
+      "source_ids": [
+        "yamagata-pref-yukimanten"
+      ],
+      "verified_at": "2026-12-18T04:40:00.000Z",
+      "notes": "山形県農業総合研究センター水田農業研究所の育成。県公式資料で確認（2026-12-14）。"
+    },
+    {
+      "id": "yukimanten:editorial-scores",
+      "field_path": "caveats.editorial",
+      "claim_text": "味わいスコアは公式説明をもとにした推定であり、実食未確認",
+      "status": "partial",
+      "source_ids": [
+        "yamagata-pref-yukimanten"
+      ],
+      "verified_at": "2026-12-18T04:40:00.000Z",
+      "notes": "大粒・白さ・しっかりした食感は4、その他は3前後。甘み・粘り・冷後は公式未表述のため推定。侍米師はまだ炊いて食べていない。記事・百科に明記。"
+    }
+  ]
+}
