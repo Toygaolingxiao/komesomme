@@ -2,7 +2,10 @@ import { kpiDelta, type OpsRange } from "@/lib/ops/aggregate";
 import { loadSproutStats, type SproutStats } from "@/lib/ops/sproutStats";
 
 /**
- * somme 矩阵: 侍米師と Sprout を同口径で並べるサーバーコンポーネント。
+ * somme 矩阵观测台（サーバーコンポーネント）。
+ * 情報架构（2026-12-18 用户裁定）：総覧タブで各プロジェクトの主要数字を一屏で見て、
+ * プロジェクト tab に切り替えてから詳細を展開する。総覧はプロジェクト配列駆動で、
+ * 矩阵が増えたら配列に 1 件足す（tab 側も同期追加）。
  * /ops のセッション確認を通った後でのみ描画される（page.tsx 側）。
  * 区间は上部の 1d/7d/30d と連動する（?range= 経由で page.tsx から渡る）。
  * 数字が取れない側は理由を出す。数字は作らない。
@@ -99,62 +102,6 @@ function Sparkline({
       <polyline points={line} fill="none" stroke={stroke} strokeWidth="1.5" />
       <circle cx={lastX} cy={lastY} r="2.2" fill={stroke} />
     </svg>
-  );
-}
-
-/** 同口径对比行：指标 | 侍米師 | Sprout，行行对齐；底部细条是两站占比。 */
-function CompareRow({
-  label,
-  note,
-  kome,
-  sprout,
-  komeDelta,
-  sproutDelta,
-}: {
-  label: string;
-  note?: string;
-  kome: number | null;
-  sprout: number | null;
-  komeDelta?: number | null;
-  sproutDelta?: number | null;
-}) {
-  const total = (kome ?? 0) + (sprout ?? 0);
-  const komeShare = total > 0 && kome !== null ? kome / total : null;
-  return (
-    <div className="border-t border-[#2a211a] py-3">
-      <div className="grid grid-cols-[1fr_auto_auto] items-baseline gap-x-4 sm:grid-cols-[180px_1fr_1fr]">
-        <div className="min-w-0">
-          <p className="text-[13px] text-[#cbb9a4]">{label}</p>
-          {note ? <p className="mt-0.5 text-[11px] text-[#766658]">{note}</p> : null}
-        </div>
-        <div className="text-right sm:text-left">
-          <p className="font-serif text-[26px] font-semibold leading-none tabular-nums text-[#fff5e5]">
-            {kome === null ? "—" : num(kome)}
-          </p>
-          <p className="mt-1 text-[11px] tabular-nums">
-            <Delta delta={komeDelta} />
-          </p>
-        </div>
-        <div className="text-right sm:text-left">
-          <p className="font-serif text-[26px] font-semibold leading-none tabular-nums text-[#fff5e5]">
-            {sprout === null ? "—" : num(sprout)}
-          </p>
-          <p className="mt-1 text-[11px] tabular-nums">
-            <Delta delta={sproutDelta} />
-          </p>
-        </div>
-      </div>
-      {komeShare !== null ? (
-        <div
-          className="mt-2.5 flex h-[3px] overflow-hidden bg-[#2a211a]"
-          role="img"
-          aria-label={`${label} 两站占比：侍米師 ${pct(komeShare)}，Sprout ${pct(1 - komeShare)}`}
-        >
-          <span className="bg-[#d49a2a]" style={{ width: `${komeShare * 100}%` }} />
-          <span className="bg-[#7ca83b]" style={{ width: `${(1 - komeShare) * 100}%` }} />
-        </div>
-      ) : null}
-    </div>
   );
 }
 
@@ -330,7 +277,139 @@ function Unavailable({ reason }: { reason: string }) {
   );
 }
 
-export async function SommeMatrix({
+type OverviewMetric = {
+  label: string;
+  value: string;
+  delta?: number | null;
+};
+
+type ProjectOverview = {
+  id: string;
+  name: string;
+  domain: string;
+  accent: string;
+  /** 詳細 tab の ?tab= 値 */
+  tab: string;
+  metrics: OverviewMetric[];
+  sparkPoints: number[] | null;
+  unique: Array<{ label: string; value: string; note?: string }>;
+  unavailable?: string;
+};
+
+/** 総覧のプロジェクト塊。主要数字 + 趋势 + 独有指標だけ。詳細は tab へ。 */
+function ProjectBlock({ project, range }: { project: ProjectOverview; range: OpsRange }) {
+  return (
+    <section
+      className="min-w-0 border-t-2 pt-4"
+      style={{ borderColor: project.accent }}
+      aria-label={`${project.name} 总览`}
+    >
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span
+          className="inline-block h-2 w-2 shrink-0 translate-y-[-1px]"
+          style={{ background: project.accent }}
+        />
+        <h3 className="font-serif text-lg font-semibold text-[#fff5e5]">{project.name}</h3>
+        <span className="font-mono text-[11px] text-[#766658]">{project.domain}</span>
+        <a
+          href={`/ops?tab=${project.tab}&range=${range}`}
+          className="ml-auto text-xs text-[#cbb9a4] underline decoration-[#3d2f24] underline-offset-4 transition hover:text-[#fff5e5] hover:decoration-[#e56b3f]"
+        >
+          查看详细 →
+        </a>
+      </div>
+
+      {project.unavailable ? (
+        <div className="mt-4">
+          <Unavailable reason={project.unavailable} />
+        </div>
+      ) : (
+        <>
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5">
+            {project.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="text-[11px] tracking-[0.14em] text-[#9a8774]">{metric.label}</dt>
+                <dd className="mt-1 font-serif text-[28px] font-semibold leading-none tabular-nums text-[#fff5e5]">
+                  {metric.value}
+                </dd>
+                {metric.delta !== undefined ? (
+                  <dd className="mt-1 text-[11px] tabular-nums">
+                    <Delta delta={metric.delta} />
+                  </dd>
+                ) : null}
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-5 flex items-center gap-4 border-t border-[#2a211a] pt-3">
+            <p className="text-[11px] text-[#766658]">
+              浏览趋势
+              <span className="block">按日 · 东京</span>
+            </p>
+            {project.sparkPoints ? (
+              <Sparkline
+                points={project.sparkPoints}
+                stroke={project.accent}
+                label={`${project.name} 浏览趋势`}
+              />
+            ) : (
+              <span className="text-[11px] text-[#5f5042]">按日数据未接入</span>
+            )}
+          </div>
+
+          <dl className="mt-2">
+            {project.unique.map((row) => (
+              <div
+                key={row.label}
+                className="flex items-baseline justify-between border-t border-[#2a211a] py-2.5"
+              >
+                <dt className="text-[13px] text-[#cbb9a4]">
+                  {row.label}
+                  {row.note ? (
+                    <span className="ml-2 text-[11px] text-[#766658]">{row.note}</span>
+                  ) : null}
+                </dt>
+                <dd className="font-serif text-xl font-semibold tabular-nums text-[#fff5e5]">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** 数据源说明 + 外部后台入口，一行收尾。 */
+function ConsolesFooter({ note }: { note: string }) {
+  return (
+    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#2a211a] pt-4">
+      <p className="text-[11px] leading-relaxed text-[#766658]">{note}</p>
+      <nav className="ml-auto flex gap-4" aria-label="外部后台">
+        {CONSOLES.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs text-[#cbb9a4] underline decoration-[#3d2f24] underline-offset-4 transition hover:text-[#fff5e5] hover:decoration-[#e56b3f]"
+          >
+            {item.label} ↗
+          </a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+const ADSENSE_NOTE = "AdSense 两站审核中（2026-12-18 提交），通过前无收益数据";
+
+/**
+ * 総覧タブ：各プロジェクトの主要数字を一屏で。
+ * プロジェクトが増えたら projects 配列に足し、OpsDashboard の TABS にも同期追加する。
+ */
+export async function SommeOverview({
   kome,
   range,
 }: {
@@ -340,212 +419,273 @@ export async function SommeMatrix({
   const sprout = await loadSproutStats(range);
   const sproutData: SproutStats | null = sprout.ok ? sprout.data : null;
   const sproutPrev = sproutData?.previous;
+  const prevAffiliateRate =
+    sproutPrev && sproutPrev.pageViews > 0
+      ? sproutPrev.affiliateClicks / sproutPrev.pageViews
+      : null;
+
+  const projects: ProjectOverview[] = [
+    {
+      id: "komesomme",
+      name: "侍米師",
+      domain: "komesomme.jp",
+      accent: "#d49a2a",
+      tab: "komesomme",
+      metrics: kome
+        ? [
+            {
+              label: "会话",
+              value: num(kome.sessions),
+              delta: kome.previous ? kpiDelta(kome.sessions, kome.previous.sessions) : undefined,
+            },
+            {
+              label: "浏览",
+              value: num(kome.pageViews),
+              delta: kome.previous ? kpiDelta(kome.pageViews, kome.previous.pageViews) : undefined,
+            },
+            {
+              label: "购入点击",
+              value: num(kome.purchaseClicks),
+              delta: kome.previous
+                ? kpiDelta(kome.purchaseClicks, kome.previous.purchaseClicks)
+                : undefined,
+            },
+            { label: "购入率", value: pct(kome.purchasePerView) },
+          ]
+        : [],
+      sparkPoints: kome ? kome.byDay.map((row) => row.pageViews) : null,
+      unique: kome
+        ? [{ label: "咨询提交", value: num(kome.consultSubmits), note: "侍米師に相談" }]
+        : [],
+      unavailable: kome ? undefined : "取数失败：本站这一窗的数据没有读到。",
+    },
+    {
+      id: "sprout",
+      name: "Sprout",
+      domain: "sprout.sommeatlas.com",
+      accent: "#7ca83b",
+      tab: "sprout",
+      metrics: sproutData
+        ? [
+            {
+              label: "会话",
+              value: num(sproutData.kpis.sessions),
+              delta: sproutPrev
+                ? kpiDelta(sproutData.kpis.sessions, sproutPrev.sessions)
+                : undefined,
+            },
+            {
+              label: "浏览",
+              value: num(sproutData.kpis.pageViews),
+              delta: sproutPrev
+                ? kpiDelta(sproutData.kpis.pageViews, sproutPrev.pageViews)
+                : undefined,
+            },
+            {
+              label: "联盟点击",
+              value: num(sproutData.kpis.affiliateClicks),
+              delta: sproutPrev
+                ? kpiDelta(sproutData.kpis.affiliateClicks, sproutPrev.affiliateClicks)
+                : undefined,
+            },
+            {
+              label: "联盟/浏览",
+              value: pct(sproutData.rates.affiliatePerView),
+              delta:
+                prevAffiliateRate !== null
+                  ? kpiDelta(sproutData.rates.affiliatePerView, prevAffiliateRate)
+                  : undefined,
+            },
+          ]
+        : [],
+      sparkPoints:
+        sproutData && sproutData.byDay.length > 0
+          ? sproutData.byDay.map((row) => row.pageViews)
+          : null,
+      unique: sproutData
+        ? [
+            {
+              label: "勾选操作",
+              value: num(sproutData.kpis.toggles),
+              note: `勾上 ${num(sproutData.kpis.checks)}`,
+            },
+            { label: "反馈", value: num(sproutData.feedbackCount), note: "累计条数" },
+          ]
+        : [],
+      unavailable: sproutData ? undefined : sprout.ok ? "数据为空" : sprout.reason,
+    },
+  ];
 
   return (
-    <section id="matrix" className="mt-8 scroll-mt-6">
+    <SommeOverviewView
+      projects={projects}
+      range={range}
+      footerNote={`${
+        sproutData
+          ? `Sprout 数据生成于 ${formatJst(sproutData.generatedAt)}（东京）${
+              sproutData.note ? ` · ${sproutData.note}` : ""
+            }`
+          : "Sprout 未取到数，原因见上"
+      } · ${ADSENSE_NOTE}`}
+    />
+  );
+}
+
+/** 総覧の純表示（サンプル検証用に分離）。 */
+export function SommeOverviewView({
+  projects,
+  range,
+  footerNote,
+}: {
+  projects: ProjectOverview[];
+  range: OpsRange;
+  footerNote: string;
+}) {
+  return (
+    <section id="matrix" className="mt-8 scroll-mt-6" aria-label="somme 矩阵总览">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="font-serif text-lg font-semibold text-[#fff5e5]">somme 矩阵</h2>
+        <h2 className="font-serif text-lg font-semibold text-[#fff5e5]">矩阵总览</h2>
         <span className="h-px min-w-8 flex-1 translate-y-[-4px] bg-[#3d2f24]" />
         <span className="text-[11px] text-[#766658]">
-          {RANGE_LABEL[range]} · 与上方区间切换连动 · 打开页面时现取
+          {RANGE_LABEL[range]} · 主要数据一屏看完，详细切上方 tab
         </span>
       </div>
 
-      {/* 两站表头 */}
-      <div className="mt-4 grid grid-cols-[1fr_auto_auto] items-end gap-x-4 sm:grid-cols-[180px_1fr_1fr]">
-        <span className="text-[11px] tracking-[0.16em] text-[#766658]">同口径对比</span>
-        <div>
-          <p className="flex items-baseline gap-2">
-            <span className="inline-block h-2 w-2 shrink-0 translate-y-[-1px] bg-[#d49a2a]" />
-            <span className="font-serif text-base text-[#fff5e5]">侍米師</span>
+      <div className="mt-6 grid gap-x-10 gap-y-10 lg:grid-cols-2 xl:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectBlock key={project.id} project={project} range={range} />
+        ))}
+        {/* 第三个项目的位置：矩阵扩充时把占位换成 ProjectBlock，并同步加 tab */}
+        <section
+          className="min-w-0 border-t-2 border-dashed border-[#2a211a] pt-4"
+          aria-label="下一个项目（预留）"
+        >
+          <h3 className="font-serif text-lg text-[#5f5042]">下一个项目</h3>
+          <p className="mt-3 text-[13px] leading-relaxed text-[#766658]">
+            矩阵扩充时在此新增项目总览，详细页同步加一个 tab。
           </p>
-          <p className="mt-0.5 font-mono text-[11px] text-[#766658]">komesomme.jp</p>
-        </div>
-        <div className="text-right sm:text-left">
-          <p className="flex items-baseline gap-2 sm:justify-start">
-            <span className="ml-auto inline-block h-2 w-2 shrink-0 translate-y-[-1px] bg-[#7ca83b] sm:ml-0" />
-            <span className="font-serif text-base text-[#fff5e5]">Sprout</span>
-          </p>
-          <p className="mt-0.5 font-mono text-[11px] text-[#766658]">sprout.sommeatlas.com</p>
-        </div>
+        </section>
       </div>
 
-      <CompareRow
-        label="会话"
-        note="标签页 sid 去重"
-        kome={kome?.sessions ?? null}
-        sprout={sproutData?.kpis.sessions ?? null}
-        komeDelta={
-          kome?.previous ? kpiDelta(kome.sessions, kome.previous.sessions) : undefined
-        }
-        sproutDelta={
-          sproutData && sproutPrev
-            ? kpiDelta(sproutData.kpis.sessions, sproutPrev.sessions)
-            : undefined
-        }
-      />
-      <CompareRow
-        label="浏览"
-        note="page_view 次数"
-        kome={kome?.pageViews ?? null}
-        sprout={sproutData?.kpis.pageViews ?? null}
-        komeDelta={
-          kome?.previous ? kpiDelta(kome.pageViews, kome.previous.pageViews) : undefined
-        }
-        sproutDelta={
-          sproutData && sproutPrev
-            ? kpiDelta(sproutData.kpis.pageViews, sproutPrev.pageViews)
-            : undefined
-        }
-      />
-      <CompareRow
-        label="出站点击"
-        note="侍米師=购入点击 · Sprout=联盟点击，口径相近不相同"
-        kome={kome?.purchaseClicks ?? null}
-        sprout={sproutData?.kpis.affiliateClicks ?? null}
-        komeDelta={
-          kome?.previous
-            ? kpiDelta(kome.purchaseClicks, kome.previous.purchaseClicks)
-            : undefined
-        }
-        sproutDelta={
-          sproutData && sproutPrev
-            ? kpiDelta(sproutData.kpis.affiliateClicks, sproutPrev.affiliateClicks)
-            : undefined
-        }
-      />
+      <ConsolesFooter note={footerNote} />
+    </section>
+  );
+}
 
-      {/* 浏览趋势 sparkline */}
-      <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 border-t border-[#2a211a] py-3 sm:grid-cols-[180px_1fr_1fr]">
-        <p className="text-[13px] text-[#cbb9a4]">
-          浏览趋势
-          <span className="mt-0.5 block text-[11px] text-[#766658]">按日，东京时间</span>
-        </p>
-        {kome ? (
-          <Sparkline
-            points={kome.byDay.map((row) => row.pageViews)}
-            stroke="#d49a2a"
-            label="侍米師浏览趋势"
-          />
-        ) : (
-          <span className="text-[11px] text-[#5f5042]">取数失败</span>
-        )}
-        <div className="flex justify-end sm:justify-start">
-          {sproutData && sproutData.byDay.length > 0 ? (
-            <Sparkline
-              points={sproutData.byDay.map((row) => row.pageViews)}
-              stroke="#7ca83b"
-              label="Sprout 浏览趋势"
-            />
-          ) : (
-            <span className="text-[11px] text-[#5f5042]">按日数据未接入</span>
-          )}
-        </div>
+export type { ProjectOverview };
+
+/** Sprout 詳細タブ：全粒度はここでだけ展開する。 */
+export async function SommeSproutDetail({ range }: { range: OpsRange }) {
+  const sprout = await loadSproutStats(range);
+  const data: SproutStats | null = sprout.ok ? sprout.data : null;
+  return (
+    <SommeSproutDetailView
+      data={data}
+      range={range}
+      unavailableReason={data ? undefined : sprout.ok ? "数据为空" : sprout.reason}
+    />
+  );
+}
+
+/** Sprout 詳細の純表示（サンプル検証用に分離）。 */
+export function SommeSproutDetailView({
+  data,
+  range,
+  unavailableReason,
+}: {
+  data: SproutStats | null;
+  range: OpsRange;
+  unavailableReason?: string;
+}) {
+  const prev = data?.previous;
+  return (
+    <section className="mt-8" aria-label="Sprout 详细">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="inline-block h-2 w-2 shrink-0 translate-y-[-1px] bg-[#7ca83b]" />
+        <h2 className="font-serif text-lg font-semibold text-[#fff5e5]">Sprout</h2>
+        <span className="font-mono text-[11px] text-[#766658]">sprout.sommeatlas.com</span>
+        <span className="h-px min-w-8 flex-1 translate-y-[-4px] bg-[#3d2f24]" />
+        <span className="text-[11px] text-[#766658]">{RANGE_LABEL[range]} · 打开页面时现取</span>
       </div>
 
-      {/* 各自独有粒度 */}
-      <div className="mt-6 grid gap-x-10 gap-y-8 border-t border-[#3d2f24] pt-5 lg:grid-cols-2">
-        <div>
-          <h3 className="font-serif text-[15px] text-[#fff5e5]">
-            侍米師独有
-            <span className="ml-2 text-[11px] font-normal text-[#766658]">
-              明细在下方各节
-            </span>
-          </h3>
-          {kome ? (
-            <dl className="mt-2">
-              {[
-                { label: "购入率", value: pct(kome.purchasePerView), note: "购入点击 ÷ 浏览" },
-                { label: "咨询提交", value: num(kome.consultSubmits), note: "侍米師に相談" },
-              ].map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-baseline justify-between border-t border-[#2a211a] py-2.5"
-                >
-                  <dt className="text-[13px] text-[#cbb9a4]">
-                    {row.label}
-                    <span className="ml-2 text-[11px] text-[#766658]">{row.note}</span>
-                  </dt>
-                  <dd className="font-serif text-xl font-semibold tabular-nums text-[#fff5e5]">
-                    {row.value}
+      {data ? (
+        <>
+          <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+            {[
+              {
+                label: "会话",
+                value: num(data.kpis.sessions),
+                delta: prev ? kpiDelta(data.kpis.sessions, prev.sessions) : undefined,
+              },
+              {
+                label: "浏览",
+                value: num(data.kpis.pageViews),
+                delta: prev ? kpiDelta(data.kpis.pageViews, prev.pageViews) : undefined,
+              },
+              {
+                label: "联盟点击",
+                value: num(data.kpis.affiliateClicks),
+                delta: prev
+                  ? kpiDelta(data.kpis.affiliateClicks, prev.affiliateClicks)
+                  : undefined,
+              },
+              { label: "联盟/浏览", value: pct(data.rates.affiliatePerView), delta: undefined },
+            ].map((metric) => (
+              <div key={metric.label} className="border-t-2 border-[#3d2f24] pt-3">
+                <dt className="text-[11px] tracking-[0.14em] text-[#9a8774]">{metric.label}</dt>
+                <dd className="mt-1.5 font-serif text-[32px] font-semibold leading-none tabular-nums text-[#fff5e5]">
+                  {metric.value}
+                </dd>
+                {metric.delta !== undefined ? (
+                  <dd className="mt-1 text-[11px] tabular-nums">
+                    <Delta delta={metric.delta} />
                   </dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <div className="mt-3">
-              <Unavailable reason="取数失败：本站这一窗的数据没有读到。" />
-            </div>
-          )}
+                ) : null}
+              </div>
+            ))}
+          </dl>
+
+          <SproutDetail data={data} />
+
+          <div className="mt-8 grid gap-x-10 gap-y-8 border-t border-[#3d2f24] pt-5 sm:grid-cols-2">
+            <RankedList
+              title="热门页"
+              barClass="bg-[#7ca83b]"
+              emptyText="这一窗还没有浏览记录"
+              rows={data.topPages.slice(0, 8).map((row) => ({
+                key: row.path,
+                label: row.path,
+                value: row.views,
+                mono: true,
+              }))}
+            />
+            <RankedList
+              title="来源站"
+              barClass="bg-[#7ca83b]/70"
+              emptyText="这一窗还没有外部来源"
+              rows={data.referrers.slice(0, 8).map((row) => ({
+                key: row.host,
+                label: row.host,
+                value: row.count,
+              }))}
+            />
+          </div>
+        </>
+      ) : (
+        <div className="mt-5">
+          <Unavailable reason={unavailableReason ?? "数据为空"} />
         </div>
+      )}
 
-        <div>
-          <h3 className="font-serif text-[15px] text-[#fff5e5]">
-            Sprout 独有
-            {sproutData ? (
-              <span className="ml-2 text-[11px] font-normal text-[#766658]">
-                反馈 {num(sproutData.feedbackCount)} 条
-              </span>
-            ) : null}
-          </h3>
-          {sproutData ? (
-            <div className="mt-3 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-              <RankedList
-                title="热门页"
-                barClass="bg-[#7ca83b]"
-                emptyText="这一窗还没有浏览记录"
-                rows={sproutData.topPages.slice(0, 5).map((row) => ({
-                  key: row.path,
-                  label: row.path,
-                  value: row.views,
-                  mono: true,
-                }))}
-              />
-              <RankedList
-                title="来源站"
-                barClass="bg-[#7ca83b]/70"
-                emptyText="这一窗还没有外部来源"
-                rows={sproutData.referrers.slice(0, 5).map((row) => ({
-                  key: row.host,
-                  label: row.host,
-                  value: row.count,
-                }))}
-              />
-            </div>
-          ) : (
-            <div className="mt-3">
-              <Unavailable reason={sprout.ok ? "数据为空" : sprout.reason} />
-            </div>
-          )}
-        </div>
-      </div>
-
-      {sproutData ? <SproutDetail data={sproutData} /> : null}
-
-      {/* 数据源与外部后台：一行收尾，不再每卡重复 */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#2a211a] pt-4">
-        <p className="text-[11px] leading-relaxed text-[#766658]">
-          {sproutData
-            ? `Sprout 数据生成于 ${formatJst(sproutData.generatedAt)}（东京）${
-                sproutData.note ? ` · ${sproutData.note}` : ""
+      <ConsolesFooter
+        note={`${
+          data
+            ? `Sprout 数据生成于 ${formatJst(data.generatedAt)}（东京）${
+                data.note ? ` · ${data.note}` : ""
               }`
-            : "Sprout 未取到数，原因见上"}
-          {" · AdSense 两站审核中（2026-12-18 提交），通过前无收益数据"}
-        </p>
-        <nav className="ml-auto flex gap-4" aria-label="外部后台">
-          {CONSOLES.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs text-[#cbb9a4] underline decoration-[#3d2f24] underline-offset-4 transition hover:text-[#fff5e5] hover:decoration-[#e56b3f]"
-            >
-              {item.label} ↗
-            </a>
-          ))}
-        </nav>
-      </div>
+            : "Sprout 未取到数，原因见上"
+        } · ${ADSENSE_NOTE}`}
+      />
     </section>
   );
 }

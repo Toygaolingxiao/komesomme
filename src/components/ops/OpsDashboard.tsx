@@ -15,12 +15,21 @@ import { OpsChrome } from "@/components/ops/OpsChrome";
 import { kpiDelta, type OpsRange, type OpsSummary } from "@/lib/ops/aggregate";
 
 /**
- * 观测台主体。版式原则（2026-12-18 重构）：
- * - 区间全局生效：切换时改 ?range= 让服务端矩阵同窗重取，明细走 summary 接口。
+ * 观测台主体。信息架构（2026-12-18 用户裁定）：
+ * - 两层：总览 tab 看各项目主要数据一屏，项目 tab（侍米師 / Sprout）才展开详细。
+ * - tab 走 ?tab= 可直达、刷新保持；区间 1d/7d/30d 全局，切换保留当前 tab。
  * - 去方块：细线分隔 + 留白 + 字重对比，不用 uniform 圆角卡片网格。
  * - 榜单统一：名次 + 占比条 + 等宽右对齐数字；空状态统一一句话说明。
- * 数据口径未动，只改呈现。
+ * 数据口径未动，只改呈现。矩阵扩充时 TABS 与 SommeMatrix 的 projects 同步加。
  */
+
+export type OpsTab = "overview" | "komesomme" | "sprout";
+
+const TABS: Array<{ id: OpsTab; label: string; hint: string }> = [
+  { id: "overview", label: "总览", hint: "各项目主要数据" },
+  { id: "komesomme", label: "侍米師", hint: "komesomme.jp 详细" },
+  { id: "sprout", label: "Sprout", hint: "sprout.sommeatlas.com 详细" },
+];
 
 const RANGES: Array<{ id: OpsRange; label: string }> = [
   { id: "1d", label: "近24小时" },
@@ -29,8 +38,7 @@ const RANGES: Array<{ id: OpsRange; label: string }> = [
 ];
 
 const ANCHORS: Array<{ id: string; label: string }> = [
-  { id: "matrix", label: "矩阵" },
-  { id: "kome-kpi", label: "侍米師总览" },
+  { id: "kome-kpi", label: "总览" },
   { id: "sources", label: "来源" },
   { id: "funnel", label: "漏斗与趋势" },
   { id: "content", label: "内容效率" },
@@ -320,16 +328,19 @@ function LeaderGroup({
 export function OpsDashboard({
   initial,
   loadError = false,
+  initialTab = "overview",
   matrix,
 }: {
   initial: OpsSummary;
   loadError?: boolean;
-  /** somme 矩陣（サーバーコンポーネント）。?range= で区间連動。 */
+  initialTab?: OpsTab;
+  /** 総覧 / Sprout 詳細（サーバーコンポーネント）。?tab= と ?range= で連動。 */
   matrix?: React.ReactNode;
 }) {
   const router = useRouter();
   const [summary, setSummary] = useState(initial);
   const [range, setRange] = useState<OpsRange>(initial.range);
+  const [tab, setTab] = useState<OpsTab>(initialTab);
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(
     loadError ? "这一窗的数据没有读到。" : null
@@ -337,8 +348,8 @@ export function OpsDashboard({
 
   function loadRange(next: OpsRange) {
     setRange(next);
-    // 矩阵在服务端取数：改 ?range= 让它同窗重取，明细走接口并行刷新。
-    router.replace(`/ops?range=${next}`, { scroll: false });
+    // 矩阵在服务端取数：改 ?range= 让它同窗重取（保留当前 tab），明细走接口并行刷新。
+    router.replace(`/ops?tab=${tab}&range=${next}`, { scroll: false });
     startTransition(async () => {
       setError(null);
       try {
@@ -361,6 +372,12 @@ export function OpsDashboard({
     loadRange(range);
   }
 
+  function switchTab(next: OpsTab) {
+    setTab(next);
+    // 服务端按 ?tab= 渲染总览 / Sprout 详细；侍米師详细在本组件内按 tab 展开。
+    router.replace(`/ops?tab=${next}&range=${range}`, { scroll: false });
+  }
+
   const prev = summary.previous;
   const prevPurchaseRate =
     prev && prev.pageViews > 0 ? prev.purchaseClicks / prev.pageViews : 0;
@@ -370,7 +387,7 @@ export function OpsDashboard({
     <main className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
       <OpsChrome
         title="观测台"
-        subtitle={`somme 矩阵两站同窗对比，侍米師明细在下。${rangeCaption(range)}，滚动窗口，东京时间。`}
+        subtitle={`${tab === "overview" ? "各项目主要数据一屏看完，详细切 tab。" : tab === "komesomme" ? "侍米師详细。" : "Sprout 详细。"}${rangeCaption(range)}，滚动窗口，东京时间。`}
       >
         <div
           className="flex items-baseline gap-4"
@@ -410,6 +427,7 @@ export function OpsDashboard({
             ? "正在取数…"
             : `数据截至 ${formatJst(summary.until)}（东京）· ${num(summary.rowCount)} 条事件 · ${rangeCaption(range)}`}
         </p>
+        {tab === "komesomme" ? (
         <nav className="ml-auto flex flex-wrap gap-x-4 gap-y-1" aria-label="本页导航">
           {ANCHORS.map((item) => (
             <a
@@ -421,6 +439,34 @@ export function OpsDashboard({
             </a>
           ))}
         </nav>
+        ) : null}
+      </div>
+
+      {/* 两层信息架构：总览 / 项目详细 tab */}
+      <div
+        className="flex flex-wrap items-baseline gap-x-7 gap-y-2 border-b border-[#2a211a] py-3"
+        role="tablist"
+        aria-label="观测台视图"
+      >
+        {TABS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === item.id}
+            onClick={() => switchTab(item.id)}
+            className={`border-b-2 pb-1 text-left transition ${
+              tab === item.id
+                ? "border-[#e56b3f] text-[#fff5e5]"
+                : "border-transparent text-[#9a8774] hover:text-[#fff5e5]"
+            }`}
+          >
+            <span className={`font-serif text-[17px] ${tab === item.id ? "font-semibold" : ""}`}>
+              {item.label}
+            </span>
+            <span className="ml-2 hidden text-[11px] text-[#766658] sm:inline">{item.hint}</span>
+          </button>
+        ))}
       </div>
 
       {error ? (
@@ -434,8 +480,10 @@ export function OpsDashboard({
         </p>
       ) : null}
 
-      {matrix}
+      {tab !== "komesomme" ? matrix : null}
 
+      {tab === "komesomme" ? (
+        <>
       <SectionHeading id="kome-kpi" eyebrow="KOMESOMME DETAIL">
         侍米師总览
       </SectionHeading>
@@ -874,6 +922,8 @@ export function OpsDashboard({
           </div>
         </details>
       </section>
+        </>
+      ) : null}
 
       <footer className="mt-10 flex flex-wrap gap-x-5 gap-y-1 border-t border-[#3d2f24] pt-4 text-[11px] tabular-nums text-[#766658]">
         <span>
