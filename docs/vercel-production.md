@@ -30,7 +30,7 @@ Vercel → Project → **Settings → Environment Variables**。
 | `NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID` | アフィリエイト ID | **置かない** | リンクに出る公開情報。未登録 Preview への掲載はガイドライン違反になりうる。Production のみ `rakutenAffiliateWrapEnabled` が包む |
 | `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG` | Amazon アソシエイト tag | 同左 | 検索 URL の `tag=`。未設定なら tag なし |
 | `NEXT_PUBLIC_MERCARI_AFID` | メルカリアンバサダー afid | 同左 | 検索 URL の `afid=`。未設定はコード側フォールバック |
-| `YAHOO_CLIENT_ID` | Yahoo ショッピング appid | 同左 | **Server only**。未設定なら検索 URL。通販は公式短鎖テーブル優先 |
+| `YAHOO_CLIENT_ID` | Yahoo ショッピング appid | 同左 | **Server only**。未設定なら検索 URL。通販は VC 包裹リンク |
 | `SATOFULL_SEARCH_BASE_URL` | さとふる検索ベース | 同左 | 未設定時は公式 list.php |
 | `NEXT_PUBLIC_SHOP_LINKS_ENABLED` | 購入 CTA | 同左 | 未設定 = 表示。`0` で「お店で探す」全体を隠す |
 | `NEXT_PUBLIC_SHARE_CARD_ENABLED` | 未設定 = 表示 | 同左 | 一键分享卡。`0` でボタンと `/api/rice/share-card` を止める。本番で以前 `1` を入れている場合はそのままでよい |
@@ -43,7 +43,7 @@ Vercel → Project → **Settings → Environment Variables**。
 
 1. Production に `OPS_DASHBOARD_SECRET`（16〜256 文字の乱数）を入れる。Preview には置かないか**別秘密**にする  
 2. Redeploy 後 `https://komesomme.jp/ops/login` で密钥登录（未設定時は 404，不宣传该路径）  
-3. 看板只读 `access_events`（service_role）。anon SELECT 依然不可。Yahoo 短鎖表 `yahoo_shopping_affiliate_links` も anon 不可（0006）  
+3. 看板只读 `access_events`（service_role）。anon SELECT 依然不可。Yahoo 短鎖表 `yahoo_shopping_affiliate_links` は残置・未使用で anon 不可（0006）  
 4. 公开导航・sitemap 不出。`robots.txt` Disallow `/ops`。响应 `Cache-Control: private, no-store`  
 5. 密钥禁止 `NEXT_PUBLIC_`。浏览器只持有 12h HttpOnly 签名 cookie。门禁在 Node（layout / Route Handler），不依赖 Edge middleware  
 

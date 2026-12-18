@@ -16,8 +16,6 @@ import {
   wrapYahooSearchUrl,
 } from "@/lib/affiliate";
 import { yahooShoppingItemUrl } from "@/lib/affiliate/yahoo";
-import { resolveYahooShopHref } from "@/lib/affiliate/yahooShortLinks";
-import { lookupYahooPromoUrl } from "@/lib/affiliate/yahooPromo";
 import { wrapRakutenAffiliateUrl, rakutenSearchUrl } from "@/lib/rakuten/affiliate";
 import { recommendRakutenItem } from "@/lib/rakuten/ichiba";
 import { riceRakutenKeyword } from "@/lib/rakuten/keyword";
@@ -81,14 +79,10 @@ export async function GET(request: Request) {
   const laboSid = process.env.LABO_VC_SID?.trim();
   const laboPid = process.env.LABO_VC_PID?.trim();
 
-  // VC Yahoo が使える間は、手貼り公式短鎖より VC の商品/検索リンクを優先する
-  // （短鎖は VC 未承認時代の暫定措置。docs/14 §4）。短鎖テーブルは残し、
-  // VC を止めたら自動で従来動作に戻る。
+  // Yahoo 通販は ValueCommerce 包裹の商品/検索リンクのみ（手貼り短鎖テーブルは
+  // VC 未承認時代の暫定措置として 2026-12-18 撤去。docs/14 §4）。
   const vcYahooReady =
     valueCommerceWrapEnabled() && Boolean(yahooSid && yahooPid);
-  const yahooPromo = vcYahooReady
-    ? undefined
-    : await lookupYahooPromoUrl(rice.id);
   const yahooSearch = wrapYahooSearchUrl(shop, yahooSid, yahooPid);
 
   const impressionFor = (yahooHref: string): string | undefined =>
@@ -96,7 +90,7 @@ export async function GET(request: Request) {
       ? valueCommerceImpressionPixelUrl(yahooSid, yahooPid)
       : undefined;
 
-  const fallbackYahoo = resolveYahooShopHref(yahooPromo, yahooSearch);
+  const fallbackYahoo = yahooSearch;
   const fallback: ShopLinks = {
     amazon: amazonSearchUrl(shop),
     rakuten: wrapRakutenAffiliateUrl(rakutenSearchUrl(shop)),
@@ -118,10 +112,10 @@ export async function GET(request: Request) {
 
   const [rakuten, yahooItem] = await Promise.all([
     recommendRakutenItem({ keyword: shop, brandName: rice.name }),
-    yahooPromo ? Promise.resolve(yahooPromo) : yahooShoppingItemUrl(shop),
+    yahooShoppingItemUrl(shop),
   ]);
 
-  const finalYahoo = resolveYahooShopHref(yahooPromo, yahooItem);
+  const finalYahoo = yahooItem;
   const links: ShopLinks = {
     amazon: fallback.amazon,
     rakuten: rakuten.url,

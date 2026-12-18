@@ -22,7 +22,6 @@ import { wrapRakutenAffiliateUrl, rakutenSearchUrl } from "@/lib/rakuten/affilia
 import { riceRakutenKeyword } from "@/lib/rakuten/keyword";
 import type { RiceProfileV2 } from "@/types/rice";
 import { FOCUS } from "@/components/matrix/shared";
-import { isYahooPromoShortHref } from "@/lib/affiliate/yahooShortLinks";
 import { isShopLinksEnabled } from "@/lib/affiliate/shopLinksEnabled";
 import "@/components/home/sommelier-motion.css";
 
@@ -86,12 +85,8 @@ export function useShopLinks(rice: RiceProfileV2): ShopLinks {
   useEffect(() => {
     const hit = linkCache.get(rice.id);
     // Search fallbacks stay stale if we cache them forever. Refetch until a
-    // settled Yahoo href is in hand: a yahoo.jp promo short link, or a VC
-    // referral link now that ValueCommerce carries the Yahoo program.
-    if (
-      hit &&
-      (isYahooPromoShortHref(hit.yahoo) || isValueCommerceReferralHref(hit.yahoo))
-    ) {
+    // settled VC referral Yahoo href is in hand.
+    if (hit && isValueCommerceReferralHref(hit.yahoo)) {
       setLinks(hit);
       return;
     }

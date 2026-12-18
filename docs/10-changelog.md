@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.67.4 — 2026-12-18
+
+- Yahoo 通販の手貼り公式短鎖の死管線を削除。2026-11-10 の ValueCommerce 再採用後は実行時に短鎖テーブルを読んでおらず（VC 包裹リンクのみ使用）、観測台 `/ops/yahoo`・API・ナビ入口・`yahooPromo` / `yahooShortLinks`・同期スクリプトを撤去。DB 表 `yahoo_shopping_affiliate_links` とデータは残置。
+
 ## 1.67.3 — 2026-12-18
 
 - Yahoo ふるさと納税の死管線を削除。寄附は Yahoo 公式アフィの成果対象外で公開 CTA は 2026-11-10 に撤去済みだったため、観測台 `/ops/yahoo-furusato` ページ・API・ナビ入口と、ふるさと用短鎖の読み書き関数・検索 URL 生成を撤去した。Yahoo 通販リンク（VC 包裹で計佣可）は維持。DB 表 `yahoo_furusato_affiliate_links` と観測台の歴史渠道ラベルは残す。
