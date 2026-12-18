@@ -1,12 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-
-const NAV = [
-  { href: "/ops", label: "观测台" },
-] as const;
 
 export function OpsChrome({
   title,
@@ -17,7 +12,6 @@ export function OpsChrome({
   subtitle: string;
   children?: ReactNode;
 }) {
-  const pathname = usePathname();
   const router = useRouter();
 
   async function logout() {
@@ -49,25 +43,6 @@ export function OpsChrome({
         </div>
       </div>
       <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[#9a8774]">{subtitle}</p>
-      <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-1" aria-label="观测台">
-        {NAV.map((item) => {
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={`border-b-2 pb-1 text-[13px] transition ${
-                active
-                  ? "border-[#e56b3f] font-semibold text-[#fff5e5]"
-                  : "border-transparent text-[#9a8774] hover:text-[#fff5e5]"
-              }`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
     </header>
   );
 }
