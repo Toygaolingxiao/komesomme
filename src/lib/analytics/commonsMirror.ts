@@ -6,9 +6,10 @@
  * the site's own Supabase stays primary; this copy is secondary.
  * - Uses only the publishable key: RLS on somme-commons access_events is
  *   anon insert-only with a project whitelist, so this key cannot read.
- * - The row carries the same id as the primary row, so the one-off
- *   history import can upsert with ignore-duplicates and never double
- *   count the overlap window.
+ * - The primary row's id travels as source_id (commons id is an
+ *   identity column and cannot take the site's uuid), so the one-off
+ *   history import can upsert on source_id with ignore-duplicates
+ *   and never double count the overlap window.
  * - Never throws: a mirror failure is logged and reported as false,
  *   the visitor-facing request still succeeds on the primary write.
  *   The observatory's freshness indicator exposes a broken mirror.
@@ -46,7 +47,14 @@ export async function mirrorToCommons(
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
-      body: JSON.stringify({ project: "komesomme", ...row }),
+      body: JSON.stringify({
+        project: "komesomme",
+        source_id: row.id,
+        event: row.event,
+        path: row.path,
+        session_id: row.session_id,
+        meta: row.meta,
+      }),
       signal: AbortSignal.timeout(MIRROR_TIMEOUT_MS),
     });
     if (!res.ok) {

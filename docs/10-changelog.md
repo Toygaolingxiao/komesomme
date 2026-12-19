@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.67.8 — 2026-12-20
+
+- 双写修正：somme-commons の `access_events.id` は identity 列で自サイトの uuid を受け付けず、副写が 400 で落ちていた。主行 id は `source_id` 列（commons 側に unique index 追加）で送る形に変更。歴史导入の重複回避も source_id で行う。
+
 ## 1.67.7 — 2026-12-20
 
 - 匿名アクセスイベントを somme-commons（SommeAtlas 共用イベント表）へ双写開始（観測台独立化 P2、#283）。自サイト Supabase が主、commons が副で、同一 id の行を publishable key（insert-only）で書く。副写の失敗はリクエストを失敗させずログのみ。環境変数 `SOMME_COMMONS_SUPABASE_URL` / `SOMME_COMMONS_PUBLISHABLE_KEY`（Production のみ）。旧 /ops は当面併走し数字を対照する。

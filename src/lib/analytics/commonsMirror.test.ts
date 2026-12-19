@@ -15,12 +15,19 @@ const env = {
 };
 
 describe("mirrorToCommons", () => {
-  it("posts the row with project=komesomme and the same id", async () => {
+  it("posts the row with project=komesomme and source_id = primary id", async () => {
     const fetchImpl = vi.fn(async () => new Response(null, { status: 201 }));
     await expect(mirrorToCommons(row, env, fetchImpl as never)).resolves.toBe(true);
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://example.supabase.co/rest/v1/access_events");
-    expect(JSON.parse(init.body as string)).toEqual({ project: "komesomme", ...row });
+    expect(JSON.parse(init.body as string)).toEqual({
+      project: "komesomme",
+      source_id: row.id,
+      event: row.event,
+      path: row.path,
+      session_id: row.session_id,
+      meta: row.meta,
+    });
     const headers = init.headers as Record<string, string>;
     expect(headers.apikey).toBe("sb_publishable_test");
     expect(headers.Prefer).toBe("return=minimal");
