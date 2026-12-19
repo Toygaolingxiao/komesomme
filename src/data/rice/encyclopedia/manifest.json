@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-11-07T10:52:46.335Z",
-  "count": 109,
+  "count": 110,
   "entries": [
     {
       "id": "aichi-no-kaori",
@@ -578,6 +578,18 @@
       "sweetness": 3,
       "hardness": 3,
       "stickiness": 4
+    },
+    {
+      "id": "hinohikari",
+      "name": "ヒノヒカリ",
+      "reading": "ひのひかり",
+      "prefecture": "全国",
+      "region": "全国銘柄",
+      "headline": "宮崎で生まれ、西日本一帯の定番になった米。名前の「日」は西日本の太陽、作付は全国3位の規模です。",
+      "confidence": "high",
+      "sweetness": 3,
+      "hardness": 3,
+      "stickiness": 3
     },
     {
       "id": "hinohikari-nagasaki",

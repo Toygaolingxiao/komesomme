@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.67.9 — 2026-12-20
+
+- 銘柄ライブラリの件数を 110 に修正。記事は 110 件あるのに manifest に全国版ヒノヒカリが欠けており、ライブラリだけ 109 件表示だった。manifest にヒノヒカリ（全国銘柄）を補い、count も 110 に合わせた。
+
 ## 1.67.8 — 2026-12-20
 
 - 双写修正：somme-commons の `access_events.id` は identity 列で自サイトの uuid を受け付けず、副写が 400 で落ちていた。主行 id は `source_id` 列（commons 側に unique index 追加）で送る形に変更。歴史导入の重複回避も source_id で行う。
