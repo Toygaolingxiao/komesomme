@@ -139,7 +139,7 @@
       "title": "兵庫の水稲新品種『コ・ノ・ホ・シ』",
       "url": "https://web.pref.hyogo.lg.jp/nk12/originalrice.html",
       "accessed_on": "2026-12-14",
-      "source_kind": "prefecture",
+      "source_kind": "pref_gov",
       "notes": "品種名の由来・育成経緯・作付計画の一次情報。"
     },
     {
@@ -148,7 +148,7 @@
       "title": "ゆきまんてんの特性",
       "url": "https://www.pref.yamagata.jp/documents/49541/04_yukimanten_tokusei.pdf",
       "accessed_on": "2026-12-14",
-      "source_kind": "prefecture",
+      "source_kind": "pref_gov",
       "notes": "交配・食味・千粒重など品種特性の一次情報。"
     }
   ]
