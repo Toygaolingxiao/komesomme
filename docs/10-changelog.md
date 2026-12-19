@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.67.10 — 2026-12-20
+
+- seed:encyclopedia の source_kind 修正。registry の2件（兵庫コ・ノ・ホ・シ、山形ゆきまんてん）が DB 制約にない `prefecture` で、seed が check constraint 違反で落ちていた。許可値 `pref_gov` に統一。seed 再実行で articles 110 件同期済み。
+
 ## 1.67.9 — 2026-12-20
 
 - 銘柄ライブラリの件数を 110 に修正。記事は 110 件あるのに manifest に全国版ヒノヒカリが欠けており、ライブラリだけ 109 件表示だった。manifest にヒノヒカリ（全国銘柄）を補い、count も 110 に合わせた。
