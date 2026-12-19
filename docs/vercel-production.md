@@ -23,6 +23,8 @@ Vercel → Project → **Settings → Environment Variables**。
 | `NEXT_PUBLIC_SENTRY_DSN` | `https://…@….ingest.sentry.io/…`（任意） | 任意 | 未設定なら SDK は無効。DSN は公開情報。相談文は送らない |
 | `SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT` | source map 用（任意） | 任意 | 無くてもエラーは届く。スタックを読みやすくするときだけ |
 | `ACCESS_LOG_ENABLED` | `true` | `true` | `false` で Supabase `access_events` 書き込みを止める |
+| `SOMME_COMMONS_SUPABASE_URL` | somme-commons プロジェクト URL | 置かない | 観測台双写（P2）。未設定なら双写だけ止まる |
+| `SOMME_COMMONS_PUBLISHABLE_KEY` | publishable key | 置かない | insert-only。**service_role は絶対に置かない** |
 | `OPS_DASHBOARD_SECRET` | 16 文字以上の乱数 | **置かない**（または別秘密） | 内部 `/ops` 观测台。未設定なら 404。`NEXT_PUBLIC_` 禁止。cookie のみブラウザへ |
 | `RAKUTEN_APPLICATION_ID` | 楽天アプリ ID | 同左 | Item Search 用。未設定ならキーワード検索にフォールバック |
 | `RAKUTEN_ACCESS_KEY` | 楽天 accessKey | 同左 | **Server only**。2026-07-01 API 必須 |

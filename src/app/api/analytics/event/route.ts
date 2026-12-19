@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { mirrorToCommons } from "@/lib/analytics/commonsMirror";
 import { isLocalAnalyticsHost, requestHost } from "@/lib/analytics/recordPolicy";
 import { hasValidOpsSession } from "@/lib/ops/session";
 import { clientIpFromRequest } from "@/lib/security/clientIp";
@@ -37,6 +38,9 @@ function sanitizeMeta(input: unknown): Record<string, string | number | boolean 
 /**
  * Accepts anonymous product events from the browser.
  * Stores via service role; never returns stored rows.
+ * Dual-writes the same row (same id) to somme-commons for the
+ * independent observatory; the mirror is secondary and never
+ * fails the request (see commonsMirror.ts).
  */
 export async function POST(request: Request) {
   if (!analyticsEnabled()) {
@@ -90,14 +94,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "invalid json" }, { status: 400 });
   }
 
+  const row = {
+    id: crypto.randomUUID(),
+    event,
+    path,
+    session_id: sessionId,
+    meta,
+  };
   try {
     const supabase = createAdminClient();
-    const { error } = await supabase.from("access_events").insert({
-      event,
-      path,
-      session_id: sessionId,
-      meta,
-    } as never);
+    const { error } = await supabase.from("access_events").insert(row as never);
     if (error) {
       console.error("access_events insert failed:", error.message);
       return NextResponse.json({ message: "store failed" }, { status: 502 });
@@ -106,6 +112,8 @@ export async function POST(request: Request) {
     console.error("access_events unavailable:", cause);
     return NextResponse.json({ message: "store failed" }, { status: 502 });
   }
+
+  await mirrorToCommons(row);
 
   return NextResponse.json({ ok: true });
 }

@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.67.7 — 2026-12-20
+
+- 匿名アクセスイベントを somme-commons（SommeAtlas 共用イベント表）へ双写開始（観測台独立化 P2、#283）。自サイト Supabase が主、commons が副で、同一 id の行を publishable key（insert-only）で書く。副写の失敗はリクエストを失敗させずログのみ。環境変数 `SOMME_COMMONS_SUPABASE_URL` / `SOMME_COMMONS_PUBLISHABLE_KEY`（Production のみ）。旧 /ops は当面併走し数字を対照する。
+
 ## 1.67.6 — 2026-12-18
 
 - 観測台ヘッダーの重複表示を削除。Yahoo 入口撤去後に単項だけ残ったナビ「观测台」が大見出しと重なっていたため、ナビ自体を撤去した。
