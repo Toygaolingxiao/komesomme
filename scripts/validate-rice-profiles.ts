@@ -1,4 +1,6 @@
 import { riceProfiles } from "../src/data/rice/catalog";
+import { riceRegistry } from "../src/data/rice/registry";
+import { promotionBodies } from "../src/data/rice/promotionBodies";
 import { buildRiceSearchText } from "../src/lib/rice/buildRiceSearchText";
 import type { RiceProfileV2 } from "../src/types/rice";
 import { collectPairingErrors } from "./validate-pairings";
@@ -159,6 +161,83 @@ for (const rice of riceProfiles) {
     fail(`${label}: buildRiceSearchText produced empty output`);
   } else if (searchText.length < 120) {
     warnings.push(`${label}: search_text is short (${searchText.length} chars)`);
+  }
+}
+
+
+// Registry metadata (docs/28-data-model.md): every catalogue row must carry
+// entity type, evidence level and created/updated dates, and promotion body
+// references must resolve. New brands fail here until registered.
+const ENTITY_TYPES = ["cultivar", "brand", "origin_branch"];
+const EVIDENCE_LEVELS = [
+  "tasted_home",
+  "tasted_out",
+  "official_estimate",
+  "unverified",
+];
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const bodyIds = new Set(promotionBodies.map((body) => body.id));
+const catalogueIds = new Set(riceProfiles.map((rice) => rice.id));
+
+for (const rice of riceProfiles) {
+  const label = rice.name || rice.id;
+  if (!riceRegistry[rice.id]) {
+    fail(`${label}: missing registry row in src/data/rice/registry.ts`);
+    continue;
+  }
+  if (!ENTITY_TYPES.includes(rice.entity_type ?? "")) {
+    fail(`${label}: entity_type missing/invalid (${rice.entity_type})`);
+  }
+  if (
+    (rice.entity_type === "brand" || rice.entity_type === "origin_branch") &&
+    !rice.parent_cultivar?.trim()
+  ) {
+    fail(`${label}: ${rice.entity_type} rows must name parent_cultivar`);
+  }
+  if (!EVIDENCE_LEVELS.includes(rice.evidence_level ?? "")) {
+    fail(`${label}: evidence_level missing/invalid (${rice.evidence_level})`);
+  }
+  if (rice.evidence_level === "tasted_home" && !ISO_DATE.test(rice.tasted_at ?? "")) {
+    fail(`${label}: tasted_home requires tasted_at (YYYY-MM-DD)`);
+  }
+  if (rice.tasted_at && rice.evidence_level !== "tasted_home") {
+    fail(`${label}: tasted_at set but evidence_level is ${rice.evidence_level}`);
+  }
+  if (rice.promotion_body_id && !bodyIds.has(rice.promotion_body_id)) {
+    fail(`${label}: unknown promotion_body_id ${rice.promotion_body_id}`);
+  }
+  for (const field of ["created_at", "updated_at"] as const) {
+    if (!ISO_DATE.test(rice[field] ?? "")) {
+      fail(`${label}: ${field} must be YYYY-MM-DD, got ${rice[field]}`);
+    }
+  }
+  if ((rice.created_at ?? "") > (rice.updated_at ?? "")) {
+    fail(`${label}: created_at after updated_at`);
+  }
+}
+for (const id of Object.keys(riceRegistry)) {
+  if (!catalogueIds.has(id)) {
+    fail(`registry row ${id} has no catalogue profile`);
+  }
+}
+for (const body of promotionBodies) {
+  if (!ISO_DATE.test(body.verified_on)) {
+    fail(`promotion body ${body.id}: verified_on must be YYYY-MM-DD`);
+  }
+  if (body.source_urls.length === 0) {
+    fail(`promotion body ${body.id}: source_urls must not be empty`);
+  }
+  for (const url of [
+    body.website,
+    body.x,
+    body.instagram,
+    body.line,
+    body.contact_form,
+    ...body.source_urls,
+  ]) {
+    if (url && !url.startsWith("https://")) {
+      fail(`promotion body ${body.id}: channel URL must be https: ${url}`);
+    }
   }
 }
 
