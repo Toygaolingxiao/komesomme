@@ -35,14 +35,14 @@
     "塩むすびにすると、粒ぞろいと後味の短さがわかりやすいです。"
   ],
   "purchaseNotes": "富山県内では広く並びますが、登録生産者の作付に限られるため、県外では百貨店やアンテナショップ、産地直送の通販が主な入手先です。年産の表記を見て、新米の時期に選ぶのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:58.127Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "be534756ce4efe2f",
+  "contentHash": "27524c21e2cb010a",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

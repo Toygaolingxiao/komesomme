@@ -35,14 +35,14 @@
     "お弁当に入れても、冷めた後の食べやすさがあります。"
   ],
   "purchaseNotes": "栃木県内を中心に、統一デザインの米袋でスーパーや米店に並びます。県外では栃木県産を扱う米店や、産地直送の通販で探してください。冷めても食べやすい品種なので、精米したてのものをこまめに買う方が持ち味が出ます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:37:50.223Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T08:45:00.000Z",
   "revisionSource": "gate2-batch10-20261112",
   "factStatus": "verified",
-  "contentHash": "582a8d0c35a2d81a",
+  "contentHash": "3963ef94fba83e27",
   "sourceIds": [
     "maff-kome",
     "naro-top",

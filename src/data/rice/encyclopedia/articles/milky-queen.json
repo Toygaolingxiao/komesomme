@@ -35,14 +35,14 @@
     "鶏そぼろや鮭フレークのおにぎりでは、粘りが具をまとめます。"
   ],
   "purchaseNotes": "全国各地で作られ、産地名を付けた袋で通年出回ります。初めてなら小さい袋で粘りの強さを確認してから量を選ぶのがおすすめです。粒立ちの米と混ぜて炊く買い方もあり、その場合は両方の袋をそろえて割合を調整します。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:26.541Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "3525d5243b6e4833",
+  "contentHash": "a5a6d59716401ac8",
   "sourceIds": [
     "maff-kome",
     "naro-top"

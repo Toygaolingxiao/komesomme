@@ -35,14 +35,14 @@
     "焼き魚と味噌汁の日常の和食では、中ほどの粘りが主張しすぎず脇に収まります。"
   ],
   "purchaseNotes": "令和8年産から本格的に流通が始まったばかりの新しい品種です。県内のJA直売所や量販店で順次並び始めていますが、作付が広がり始めたところで、全国どこでも買える量にはまだなっていません。埼玉県産米を扱う店や産地直送の通販で見かけたら、それが買い時です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:02:47.713Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T14:00:00.000Z",
   "revisionSource": "gate2-pilot-manual-20261111",
   "factStatus": "verified",
-  "contentHash": "3efe1f8ef092d0ee",
+  "contentHash": "92c6385681db4de4",
   "sourceIds": [
     "maff-kome",
     "naro-top"

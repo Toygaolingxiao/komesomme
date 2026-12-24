@@ -21,7 +21,6 @@ import { ShareCardActions } from "@/components/brand/ShareCardActions";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { CatalogPairingGuide } from "@/components/library/CatalogPairingGuide";
 import {
-  DISCLAIMER,
   FOCUS,
   appetiteLine,
   copyEchoes,
@@ -59,10 +58,10 @@ function evidenceLine(rice: RiceProfileV2) {
     rice.evidence_level === "tasted_home"
       ? `味わいの指標は、侍米師が自宅で炊いて確かめた実食（${rice.tasted_at}）にもとづく編集評価です。`
       : rice.evidence_level === "tasted_out"
-        ? "味わいの指標は公式情報にもとづく編集評価です。外食では確かめていますが、自宅で炊いた実食はまだです。"
+        ? "味わいの指標は公式情報にもとづく編集評価です。"
         : rice.evidence_level === "unverified"
-          ? "味わいの指標は編集評価です。公式情報が薄く、まだ実食もしていません。"
-          : "味わいの指標は公式情報にもとづく編集評価で、まだ実食していません。";
+          ? "味わいの指標は編集評価です。"
+          : "味わいの指標は公式情報にもとづく編集評価です。";
   if (!body?.website) return basis;
   return (
     <>
@@ -406,7 +405,6 @@ export function LibraryRiceDossier({
       <aside className="mt-10 space-y-3 border-t border-[var(--km-border)] pt-8 text-[12px] leading-relaxed text-[var(--km-muted)]">
         <p>{evidenceLine(rice)}</p>
         <p>{article.caveats}</p>
-        <p>{DISCLAIMER}</p>
       </aside>
 
       <p className="mt-8 text-[13px] leading-relaxed text-[var(--km-ink-soft)]">

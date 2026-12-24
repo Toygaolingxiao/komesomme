@@ -35,14 +35,14 @@
     "卵かけご飯では、粘りが強すぎず黄身とさらりと混ざります。"
   ],
   "purchaseNotes": "作付が減ったため、量販店で常時見つかる米ではありません。宮城県産の袋を扱う米穀店や、寿司用として仕入れる専門店、産地直送の通販で探すのが確実です。同じ宮城のひとめぼれとの食べ比べが、この品種の入れ替わりを実感できる買い方です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:36:39.184Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "121b69dd132e6d9f",
+  "contentHash": "c48185d85b0c8c33",
   "sourceIds": [
     "maff-kome",
     "naro-top",

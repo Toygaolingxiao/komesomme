@@ -35,14 +35,14 @@
     "お弁当に入れると、冷めてもべたつかず粒感が残ります。"
   ],
   "purchaseNotes": "全国のスーパーや米穀店、産地直送の通販で扱われています。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:37.403Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T15:30:00.000Z",
   "revisionSource": "gate2-batch2-20261112",
   "factStatus": "verified",
-  "contentHash": "463a3e8452f46bc3",
+  "contentHash": "32fc746d001d8756",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

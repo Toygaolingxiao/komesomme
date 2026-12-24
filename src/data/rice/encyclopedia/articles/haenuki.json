@@ -35,14 +35,14 @@
     "焼き魚の定食では、米が主張せず魚を引き立てます。"
   ],
   "purchaseNotes": "山形県産が中心で、地区名（最上・村山・庄内など）を付けた袋も出回ります。業務用に回る量が多い品種なので、家庭用は産地直送の通販や、山形県産米を扱う米穀店で探すのが確実です。特Aを取った最上地区のものを選ぶ、という買い方もできます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:32.575Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "3ff2a4834e6d445d",
+  "contentHash": "e5da97aa56073872",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

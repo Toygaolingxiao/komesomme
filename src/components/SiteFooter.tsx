@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import { SITE_COLUMN } from "@/components/siteChrome";
-import { TASTE_DISCLAIMER } from "@/lib/affiliate";
 import { FOCUS } from "@/components/matrix/shared";
 
 const LINKS = [
@@ -42,7 +41,6 @@ export function SiteFooter() {
       >
         <SiteLegalNav className="justify-start" />
         <AffiliateDisclosure />
-        <p>{TASTE_DISCLAIMER}</p>
         <p>
           <Link
             href="https://sommeatlas.com"

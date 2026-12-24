@@ -35,14 +35,14 @@
     "肉じゃがなど、甘辛い煮物と合わせると粘りが働きます。"
   ],
   "purchaseNotes": "長崎県産を中心に、大分・岡山・愛媛・高知など西日本の産地表示でも出回ります。産地ごとに食味ランキングの顔ぶれが違う品種なので、袋の産地表示を見て選ぶのが楽しみ方です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:14.314Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T05:00:00.000Z",
   "revisionSource": "gate2-batch4-20261112",
   "factStatus": "verified",
-  "contentHash": "03c177847e6d7462",
+  "contentHash": "ad9ab3c00d0eeeb2",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

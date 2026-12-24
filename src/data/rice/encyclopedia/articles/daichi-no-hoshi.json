@@ -35,14 +35,14 @@
     "汁気のある丼ものにすると、タレとなじみます。"
   ],
   "purchaseNotes": "北海道内を中心に流通します。多収系の品種で、業務用や加工用に回る分も多く、家庭用の店頭では見かける機会が限られます。道産米を扱う通販で単一原料米を探すのが確実です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:42.131Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "72d05c1c3e2ea5d9",
+  "contentHash": "443a39ec13fe6574",
   "sourceIds": [
     "maff-kome",
     "naro-top",

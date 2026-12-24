@@ -35,14 +35,14 @@
     "会席の締めのご飯に、少量をゆっくり味わう食べ方が合います。"
   ],
   "purchaseNotes": "認定を受けた研究会の生産に限られるため、出回る量は多くありません。福島県内の百貨店や米専門店、取り扱いのある通販、ふるさと納税の返礼品で見かけます。年産を確認して、少量から試すのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:08.075Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "abbdf1a9646af027",
+  "contentHash": "58fccc2dd01dab6a",
   "sourceIds": [
     "maff-kome",
     "naro-top"

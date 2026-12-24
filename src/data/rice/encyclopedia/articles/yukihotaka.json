@@ -35,14 +35,14 @@
     "お弁当やおにぎりにすると、冷めた状態でも食べやすいです。"
   ],
   "purchaseNotes": "作られる量が限られ、川場村の直売所や村のふるさと納税、産地直送の通販が主な入手先です。一般のスーパーではまず見かけないので、村の名前と「雪ほたか」の表示を確認して選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:32.795Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch12-20261112",
   "factStatus": "verified",
-  "contentHash": "03ac3a16b468b35f",
+  "contentHash": "3046d3ddf44d0930",
   "sourceIds": [
     "maff-kome",
     "naro-top"

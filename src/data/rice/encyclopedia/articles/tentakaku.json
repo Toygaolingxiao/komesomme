@@ -35,14 +35,14 @@
     "新米の時期は、まず塩おにぎりでその年の味を確かめてください。"
   ],
   "purchaseNotes": "富山県内を中心に流通します。新米の出回りが早い品種なので、夏の終わりから秋の初めに米店をのぞくと出会いやすい米です。県外では産地直送の通販が探しやすいでしょう。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:37:29.576Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T09:00:00.000Z",
   "revisionSource": "gate2-batch11-20261112",
   "factStatus": "verified",
-  "contentHash": "7492b03e00f17053",
+  "contentHash": "9d24386cfaf705bd",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

@@ -35,14 +35,14 @@
     "おにぎりにすると、冷めた後の旨みが分かります。"
   ],
   "purchaseNotes": "福岡県産の表示で探すのが起点です。早生なので新米は秋口の早い時期から出回ります。県外では九州の物産を扱う店や通販で見つかります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:52.368Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T05:00:00.000Z",
   "revisionSource": "gate2-batch4-20261112",
   "factStatus": "verified",
-  "contentHash": "4fc374ed3c30848a",
+  "contentHash": "35aad72c8466ae56",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

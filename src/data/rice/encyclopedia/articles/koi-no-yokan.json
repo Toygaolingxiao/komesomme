@@ -35,14 +35,14 @@
     "カレーライスにすると、ルーを含んでも粒が立ちます。"
   ],
   "purchaseNotes": "山口県を中心に、中国・四国地方のスーパーや直売所などで見かけます。育成地の広島県でも作られており、全国では産地直送の通販が確実な入手先です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:49.100Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:45:00.000Z",
   "revisionSource": "gate2-batch8-20261112",
   "factStatus": "verified",
-  "contentHash": "6db769a704d4678d",
+  "contentHash": "dd62808de6ebd225",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

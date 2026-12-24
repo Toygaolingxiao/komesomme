@@ -35,14 +35,14 @@
     "おにぎりやお弁当にすると、冷めたときの食感が残ります。"
   ],
   "purchaseNotes": "群馬県産の単一原料米として、県内のスーパーや直売所を中心に扱われます。作付けが減っているため、見かける機会は多くありません。県内の直売所や産地の通販で、群馬県産の表示を確認して選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:36:00.906Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "87fa44f909c6f29a",
+  "contentHash": "db03d247aa3b3808",
   "sourceIds": [
     "maff-kome",
     "naro-top"

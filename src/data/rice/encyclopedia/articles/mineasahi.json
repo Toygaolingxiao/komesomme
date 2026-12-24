@@ -35,14 +35,14 @@
     "煮物の献立に添えると、やわらかな口当たりがなじみます。"
   ],
   "purchaseNotes": "流通は愛知県内、とくに三河地方が中心です。県外では産地直送の通販で探すのが確実です。出回るのは秋の新米の時期が中心で、店頭の「ミネアサヒ」は現在の作付けでは改良系統の「ミネアサヒSBL」が担っています。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:21.303Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "4b476534c00bc75a",
+  "contentHash": "08ca8c024c3b6c39",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

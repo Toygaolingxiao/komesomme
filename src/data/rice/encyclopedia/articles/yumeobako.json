@@ -36,14 +36,14 @@
     "出汁茶漬けにすると、さらっと食べられます。"
   ],
   "purchaseNotes": "秋田県を中心に、東北のスーパーや米店、産地直送の通販で探せます。冷めても持ち味が残る米なので、お弁当用に精米日の新しいものを選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:57.498Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch12-20261112",
   "factStatus": "verified",
-  "contentHash": "ed15e1c0b897da22",
+  "contentHash": "113386312f9a1e48",
   "sourceIds": [
     "brand-akitamai-hinsyu",
     "maff-kome",

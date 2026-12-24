@@ -35,14 +35,14 @@
     "お弁当に入れると、冷めた後の粘りと甘みが残ります。"
   ],
   "purchaseNotes": "生産は栃木県が中心で、県内の直売所や米の専門店、産地直送の通販で探せます。作付けは各地に広がりつつありますが流通量はまだ多くないので、精米日の新しいものをこまめに買うのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:41.909Z",
   "model": "editorial-curated",
   "revisedAt": "2026-12-10T02:09:00.000Z",
   "revisionSource": "yudai21-fact-align-20261210",
   "factStatus": "verified",
-  "contentHash": "35a8981ff6bbd520",
+  "contentHash": "96a68bf59cc5103c",
   "sourceIds": [
     "maff-kome",
     "naro-top",

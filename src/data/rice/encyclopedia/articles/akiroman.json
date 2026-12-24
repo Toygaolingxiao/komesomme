@@ -35,14 +35,14 @@
     "冷めても食べやすいので、お弁当の白飯にも向いています。"
   ],
   "purchaseNotes": "広島県内のスーパーやJAの直売所を中心に流通します。県外の店頭ではほとんど見かけず、手に入れるなら広島県産米を扱う通販が確実です。県の育成品種として県内だけで作られるため、出回る量には限りがあります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:00:43.583Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "e3bc99bd4e4b2e89",
+  "contentHash": "6f4cf606cad4c680",
   "sourceIds": [
     "maff-kome",
     "naro-top"

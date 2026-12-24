@@ -35,14 +35,14 @@
     "毎日の味噌汁と白ごはんの組み合わせで、食べ飽きない素直さが出ます。"
   ],
   "purchaseNotes": "青森県内、とくに津軽地方を中心に流通します。県外では青森の米を扱う米店や産地直送の通販で探してください。長く作られてきた品種なので、産地の農家から直接届く返礼品などでも出会えます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:36:58.796Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T09:00:00.000Z",
   "revisionSource": "gate2-batch11-20261112",
   "factStatus": "verified",
-  "contentHash": "5faf14e4d559f319",
+  "contentHash": "2bfc98f9950513ac",
   "sourceIds": [
     "brand-aomori-seiten",
     "maff-kome",

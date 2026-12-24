@@ -35,14 +35,14 @@
     "青菜と漬物を添えた朝食にも、澄んだ味が合います。"
   ],
   "purchaseNotes": "滋賀県内と関西圏のスーパーや米穀店で見つけやすい品種です。「環境こだわり農産物」の表示で並ぶことが多く、産地直送の通販でも扱われます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:11.292Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "8f6d0ed82fcfeaa6",
+  "contentHash": "699e89a02c52a0e1",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

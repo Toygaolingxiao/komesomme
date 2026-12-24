@@ -35,14 +35,14 @@
     "卵かけご飯にすると、さらっとした粒の食感がわかります。"
   ],
   "purchaseNotes": "宮城県産を中心に、東北各地で流通します。業務用として使われる量も多い品種で、家庭用は県内のスーパーや産地直送の通販で探してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:13.012Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "19e019a029e08512",
+  "contentHash": "52a804111a744b87",
   "sourceIds": [
     "maff-kome",
     "naro-top",

@@ -35,14 +35,14 @@
     "焼き魚の定食では、香りの立つご飯が献立を引き締めます。"
   ],
   "purchaseNotes": "愛知県産の袋で出回り、県内の量販店では通年見つけやすい米です。表示が「あいちのかおりSBL」のものも、同じ系統の味として選べます。初めてなら県内産の新米の時期に、大粒の粒感と香りを確かめるのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T04:58:17.737Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "68dc8232a740a43f",
+  "contentHash": "8272ed28a67a527f",
   "sourceIds": [
     "maff-kome",
     "naro-top"

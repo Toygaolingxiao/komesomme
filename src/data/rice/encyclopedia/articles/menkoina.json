@@ -35,14 +35,14 @@
     "揚げ物の定食に合わせると、後味が軽く収まります。"
   ],
   "purchaseNotes": "秋田県内を中心に流通します。外食や加工にも使われる品種のため、家庭用は県内のスーパーや米穀店、産地直送の通販で探してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:36.569Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "5583f64d5802d780",
+  "contentHash": "9058354a94e124a6",
   "sourceIds": [
     "brand-akitamai-hinsyu",
     "maff-kome",

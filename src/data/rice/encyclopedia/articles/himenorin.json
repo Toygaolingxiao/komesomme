@@ -35,14 +35,14 @@
     "野菜の煮物を添えた晩の食事にも合わせやすいです。"
   ],
   "purchaseNotes": "愛媛県内を中心に流通する銘柄で、県が認めた栽培者が作っています。県外では、愛媛の特産品を扱う店や産地直送の通販で見かけます。新米は10月下旬ごろから店頭に並びます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:12.080Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "2814fa4c4611455b",
+  "contentHash": "c1661613680f117b",
   "sourceIds": [
     "maff-kome",
     "naro-top"

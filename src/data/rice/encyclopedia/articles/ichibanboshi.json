@@ -35,14 +35,14 @@
     "汁気のある丼ものにも使いやすいです。"
   ],
   "purchaseNotes": "主産地の茨城県鹿行・県南を中心に出荷され、地元のスーパーや直売所で見かけます。県外では産地直送の通販が主な入手先です。極早生なので、新米の時期は8月からと早めです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:17.990Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "db4638ecec09fe18",
+  "contentHash": "007bbf4f07392a2d",
   "sourceIds": [
     "maff-kome",
     "naro-top"

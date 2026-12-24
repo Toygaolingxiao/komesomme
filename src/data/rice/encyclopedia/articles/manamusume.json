@@ -35,14 +35,14 @@
     "焼き魚と青菜のおひたしの献立でも、米が前に出ません。"
   ],
   "purchaseNotes": "宮城県内を中心に流通する日常米です。県内のスーパーや米穀店のほか、産地直送の通販でも見かけます。種を直接まく作り方でも育てられる品種で、地元では大袋の家庭用としても並びます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:01.883Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "4c64e0504e19078b",
+  "contentHash": "7a5ea9a757609226",
   "sourceIds": [
     "maff-kome",
     "naro-top",

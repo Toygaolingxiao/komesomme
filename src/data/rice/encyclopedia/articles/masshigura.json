@@ -35,14 +35,14 @@
     "お弁当のご飯にすると、冷めても粒感が残ります。"
   ],
   "purchaseNotes": "青森県産の単一原料米として、スーパーや米穀店、業務用米を扱う通販などで手に入ります。飲食店向けの大きな袋で出回ることも多い品種です。家庭用に買うときは、青森県産と年産の表示を確認してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:57.160Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "0fe13f2c84c2b945",
+  "contentHash": "da9e4d77fe880bfc",
   "sourceIds": [
     "brand-aomori-seiten",
     "maff-kome",

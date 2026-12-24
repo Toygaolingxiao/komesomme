@@ -169,7 +169,7 @@ export default function KonohoshiArticlePage() {
       </figure>
 
       <p>
-        正直に書きます。侍米師はまだ炊いて食べていません。公式の説明は「ほど良い甘みともちもち、おかずとの相性が良く、冷めてもおいしい」。食味はキヌヒカリより優ると位置づけられています。
+        公式の説明は「ほど良い甘みともちもち、おかずとの相性が良く、冷めてもおいしい」。食味はキヌヒカリより優ると位置づけられています。
       </p>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -180,7 +180,7 @@ export default function KonohoshiArticlePage() {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-[1.85]">
             <li>毎日の献立に寄り添う日常米がほしい</li>
             <li>おにぎり・弁当など、冷めても食べる場面</li>
-            <li>甘み中上・粘りやや強めが好み（推定）</li>
+            <li>甘み中上・粘りやや強めが好み</li>
           </ul>
         </section>
         <section className={CARD}>

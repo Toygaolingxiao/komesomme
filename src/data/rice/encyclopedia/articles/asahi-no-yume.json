@@ -35,14 +35,14 @@
     "汁気のあるおかずを入れたお弁当にも使いやすいです。"
   ],
   "purchaseNotes": "関東のスーパーのほか、業務用のルートで広く流通します。家庭用は栃木県産などの単一原料米で出回ります。大容量の取り扱いも多いので、消費量の多い家庭は大袋から探すと見つけやすいです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:01:57.350Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "347266a98d82e281",
+  "contentHash": "a2043ad091173971",
   "sourceIds": [
     "maff-kome",
     "naro-top",

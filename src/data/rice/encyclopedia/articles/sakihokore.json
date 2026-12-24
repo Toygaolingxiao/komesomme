@@ -35,14 +35,14 @@
     "鶏の照り焼きなど、味のある主菜でも米の香りが残ります。"
   ],
   "purchaseNotes": "秋田県のフラッグシップとして、百貨店や米穀店、産地直送の通販で扱われています。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:36:28.019Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T15:30:00.000Z",
   "revisionSource": "gate2-batch2-20261112",
   "factStatus": "verified",
-  "contentHash": "d465b2f196db59d3",
+  "contentHash": "19a11be164907925",
   "sourceIds": [
     "brand-akitamai-hinsyu",
     "kokken-r7-pdf",

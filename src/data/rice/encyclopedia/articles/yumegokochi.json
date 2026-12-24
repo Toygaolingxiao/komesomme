@@ -35,14 +35,14 @@
     "お弁当に入れると、時間が経っても硬くなりません。"
   ],
   "purchaseNotes": "滋賀県産のものを中心に、こだわり米を扱う米店や産地直送の通販で探せます。もちっとした食感が持ち味なので、精米日の新しいものを選び、水加減を控えめにして炊いてみてください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:18.461Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch12-20261112",
   "factStatus": "verified",
-  "contentHash": "678f16ada744b244",
+  "contentHash": "d54cf9c5daea2cf2",
   "sourceIds": [
     "maff-kome",
     "naro-top"

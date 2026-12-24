@@ -35,14 +35,14 @@
     "卵かけご飯では、粘りが強すぎず黄身とさらりと混ざります。"
   ],
   "purchaseNotes": "千葉県産の袋で出回り、新米は8月下旬から店頭に並び始めます。早場米なので、秋の深い時期より出始めの新鮮な時期に買うのがこの品種らしく、県内のJA直売所や産地直送の通販が確実です。業務用に回る量も多い品種です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:32.745Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "81b2b67456070f82",
+  "contentHash": "1f98a809cb8ff97d",
   "sourceIds": [
     "maff-kome",
     "naro-top"

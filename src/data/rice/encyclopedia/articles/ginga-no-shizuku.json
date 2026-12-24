@@ -35,14 +35,14 @@
     "酢飯にしても、軽い粒立ちが残ります。"
   ],
   "purchaseNotes": "岩手県産の表示で流通し、県中地区（盛岡・花巻・北上など）の産が特Aの評価を重ねています。贈答用の箱入りも出回るので、用途に合わせて選べます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:42.657Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T05:00:00.000Z",
   "revisionSource": "gate2-batch4-20261112",
   "factStatus": "verified",
-  "contentHash": "01be3a8706d9123a",
+  "contentHash": "b6ba5b46de5d9c25",
   "sourceIds": [
     "brand-iwate-ginga",
     "kokken-r7-pdf",

@@ -35,14 +35,14 @@
     "おにぎりにすると、冷めてもしっとり食べられます。"
   ],
   "purchaseNotes": "福岡県産の単一原料米として、県内を中心にスーパーや米穀店、産地の通販で扱われます。福岡県でしか栽培されていない品種なので、産地表示が福岡県産になっているかを確認して選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:29.012Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "dbed300381bd1ccf",
+  "contentHash": "f3befbb04749d545",
   "sourceIds": [
     "maff-kome",
     "naro-top"

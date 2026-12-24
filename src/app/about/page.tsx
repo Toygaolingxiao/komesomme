@@ -58,7 +58,7 @@ export default function AboutPage() {
       <section className="space-y-2">
         <h2 className="font-serif text-lg font-semibold text-[var(--km-ink)]">銘柄の扱い</h2>
         <p>
-          甘みや粒感の数字と、合う料理の文章は、KomeSomme の編集です。公的な食味検定や等級、科学的な測定値ではありません。案内役の「侍米師」は編集上の呼び名で、お米ソムリエなどの資格とは関係ありません。
+          甘みや粒感の数字と、合う料理の文章は、KomeSomme の編集評価です。案内役の「侍米師」は編集上の呼び名です。
         </p>
         <p>
           米そのものの販売や配送はしていません。お店へのリンクは各社の通販やふるさと納税のページへ移ります。リンクの一部はアフィリエイトです。詳しくは

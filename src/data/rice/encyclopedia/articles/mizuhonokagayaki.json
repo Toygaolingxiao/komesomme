@@ -35,14 +35,14 @@
     "日常の白ご飯として、和食全般に合わせやすいです。"
   ],
   "purchaseNotes": "新潟県内を中心に、業務用から家庭用まで流通します。上越産の産地直送や、県産米を扱う通販で探せます。大粒の米を日常使いしたい人に向く品種です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:16.090Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "a8831a5cc4f8adf3",
+  "contentHash": "057e7dd6dbb7affc",
   "sourceIds": [
     "maff-kome",
     "naro-top",

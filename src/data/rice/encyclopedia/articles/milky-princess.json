@@ -35,14 +35,14 @@
     "梅干しと海苔だけの朝ご飯でも、米の甘みで成立します。"
   ],
   "purchaseNotes": "各地の産地で作られ、米穀店や産地直送の通販で見かけます。ミルキークイーンほど流通量は多くないため、見つけたら少量から試すのがおすすめです。産地は袋の表示で確かめてください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:31.857Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "b7db21e3e716362b",
+  "contentHash": "e369d1596434cbbb",
   "sourceIds": [
     "maff-kome",
     "naro-top"
