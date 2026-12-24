@@ -7,6 +7,8 @@ import { track } from "@/lib/analytics";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import {
   AFFILIATE_LINK_REL,
+  AFFILIATE_PR_LABEL,
+  AFFILIATE_PR_NOTICE,
   amazonFurusatoCategoryUrl,
   amazonSearchUrl,
   furusatoHonpoSearchUrl,
@@ -252,10 +254,11 @@ type ShopLinksStripProps = {
   /** Heading above the buttons (always-open surfaces). */
   title?: string;
   /**
-   * `pr` — legacy value; renders nothing. Disclosure lives only in
-   * SiteFooter and /terms (owner ruling 2026-11-12; see docs/15).
-   * `full` — do not use on cards; reserved if a surface has no footer.
-   * `none` — disclosure lives elsewhere on the same view.
+   * `pr` (default) — near-CTA PR notice above the link block
+   * (ステマ規制 review 2026-12-24; see docs/15).
+   * `full` — PR notice plus the footer disclosure block under the strip.
+   * `none` — only when the same view already shows the PR notice
+   * immediately above this strip.
    */
   disclosure?: "none" | "pr" | "full";
   className?: string;
@@ -277,6 +280,20 @@ const MALL_TONES = {
   honpo: { bar: "#a2482f" },
   labo: { bar: "#2f6db3" },
 } as const satisfies Record<string, MallTone>;
+
+/** Near-CTA PR notice: readable size/contrast, above the links (docs/15). */
+function PrNotice({ className = "" }: { className?: string }) {
+  return (
+    <p
+      data-affiliate-pr-notice
+      className={`text-[12px] leading-snug text-[var(--km-brown)] ${className}`}
+    >
+      <span className="font-semibold">{AFFILIATE_PR_LABEL}</span>
+      <span aria-hidden>｜</span>
+      {AFFILIATE_PR_NOTICE}
+    </p>
+  );
+}
 
 /**
  * Mall CTAs + optional affiliate disclosure.
@@ -446,6 +463,7 @@ export function ShopLinksStrip({
             <span className="mt-0.5 block text-[12px] leading-snug text-[var(--km-muted)]">
               {open ? "とじる" : `${rice.name}を探す`}
             </span>
+            {mode !== "none" ? <PrNotice className="mt-1" /> : null}
           </span>
           <CaretDown
             size={16}
@@ -481,11 +499,15 @@ export function ShopLinksStrip({
         </div>
       ) : null}
 
+      {mode !== "none" ? (
+        <PrNotice className={title ? "mt-1" : ""} />
+      ) : null}
+
       <ShopModePanel
         mode={shopMode}
         tabs={tabs}
         mallGrid={mallGrid}
-        className={title ? (compact ? "mt-2" : "mt-3") : ""}
+        className={compact ? "mt-2" : "mt-3"}
       />
 
       {mode === "full" ? <AffiliateDisclosure className="mt-4" /> : null}

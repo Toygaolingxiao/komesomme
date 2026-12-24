@@ -10,7 +10,8 @@ import { RAKUTEN_WEB_SERVICE_CREDIT_HTML } from "@/lib/rakuten/credit";
  * The site's single in-page affiliate disclosure block: Amazon Art.5 +
  * short PR notice + Rakuten Developers credit. Rendered by SiteFooter
  * (and, for footer-less surfaces that opt in, under a shop strip).
- * No per-CTA ※PR labels anywhere (owner ruling 2026-11-12; docs/15).
+ * Near-CTA PR notice lives in ShopLinksStrip / DoguAmazonLink (2026-12-24
+ * ステマ規制 review; docs/15). This block stays footer / full only.
  * Copy lives in `src/lib/affiliate.ts`.
  */
 export function AffiliateDisclosure({

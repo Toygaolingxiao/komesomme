@@ -10,7 +10,7 @@
 
 | 层 | 显示什么 | 为什么 |
 | --- | --- | --- |
-| CTA 旁 | **なし**（2026-11-12 オーナー決定で全廃） | 購買リンクであることは見れば分かる、という判断。開示は `SiteFooter` の `full` と `/terms` に一本化し、画面ごとに繰り返さない |
+| CTA 旁 | 「PR｜外部リンクにはアフィリエイト広告を含みます。」（12px・茶色、リンク区の直上） | ステマ規制（景表法5条3号指定告示、2023-10-01施行）運用基準：広告であることが最初に目に入る位置・リンク近傍で、平均的な大きさ・背景と区別できる色で判別できること。2026-12-24 合規复核で页脚のみ開示を改めた（2026-11-12 の全廃決定は撤回） |
 | `SiteFooter`（全站唯一 `full`） | Amazon 第 5 条 + `AFFILIATE_PR_NOTICE`（含「アフィリエイト広告」）+ 乐天官方クレジット + `TASTE_DISCLAIMER` | Amazon 目立つ位置；乐天クレジットガイド；产品诚实 |
 | `/terms` | `AFFILIATE_PR_NOTICE_DETAIL`（列 ASP）+ Amazon 定型 + 不赞助声明 | 名单只放法务页 |
 | `/privacy` `/tokushoho` | privacy=计量与 Cookie；tokushoho=特商法表。味わい长说明互链 `/terms` §3，勿三页复读 | 不是 chrome 定型，勿与 CTA 文案混用 |
@@ -26,7 +26,7 @@
 | 常量 | 用途 |
 | --- | --- |
 | `AMAZON_ASSOCIATE_DISCLOSURE` | Amazon 运营规约第 5 条。只进 `AffiliateDisclosure` `full` 与 `/terms` |
-| `AFFILIATE_PR_LABEL` | 現在は未使用（2026-11-12 全廃。定数は残置） |
+| `AFFILIATE_PR_LABEL` | 「PR」。CTA 旁開示の冒頭ラベル（`ShopLinksStrip` / `DoguAmazonLink`） |
 | `AFFILIATE_PR_NOTICE` | 页脚 `full` 内の短句。必须含「アフィリエイト広告」 |
 | `AFFILIATE_PR_NOTICE_DETAIL` | `/terms` 专用，列 ASP |
 | `TASTE_DISCLAIMER` | 页脚 |
@@ -36,7 +36,7 @@
 
 组件：[`src/components/AffiliateDisclosure.tsx`](../src/components/AffiliateDisclosure.tsx)
 
-- 単一形のみ（Amazon + 短 PR + 乐天クレジット）。`variant="pr"` は 2026-11-12 に画面から全廃され、v1.59.1 でコンポーネント自体からも削除済み
+- 単一形のみ（Amazon + 短 PR + 乐天クレジット）。CTA 旁の PR 明示は `ShopLinksStrip` の `PrNotice` と `DoguAmazonLink` が担う（2026-12-24〜）
 
 页脚：[`src/components/SiteFooter.tsx`](../src/components/SiteFooter.tsx)（唯一默认 `full`）。
 
@@ -46,15 +46,15 @@
 
 | 表面 | 文件 | 披露 |
 | --- | --- | --- |
-| 首页 Desktop 右栏「お店で探す」 | `FlavorMatrix.tsx` + `RecommendationRail.tsx` → `ShopLinksStrip` `expandMode="disclosure"` | 開示なし（2026-11-12〜）。首页には `SiteFooter` が無く、開示は頂栏リンク先 `/terms` に置く |
+| 首页 Desktop 右栏「お店で探す」 | `FlavorMatrix.tsx` + `RecommendationRail.tsx` → `ShopLinksStrip` `expandMode="disclosure"` | CTA 旁 PR 明示（展開前から見える）。首页には `SiteFooter` が無いため Amazon 定型は `/terms` |
 | 首页 Mobile 地图下商店条 | `FlavorMatrix.tsx` 同上 | 同上 |
-| 品鉴 overlay 顶部条 | `PurchaseLead` → `ShopLinksStrip` | 開示なし（2026-11-12〜） |
-| 品鉴 overlay / ライブラリ `#km-purchase` | `PurchaseLinks` → `RiceProductCard` → `ShopLinksStrip` | 開示なし（2026-11-12〜）。Amazon 定型は同页 `SiteFooter`（overlay 无页脚，靠 `/terms` 与ライブラリ页脚） |
+| 品鉴 overlay 顶部条 | `PurchaseLead` → `ShopLinksStrip` | CTA 旁 PR 明示 |
+| 品鉴 overlay / ライブラリ `#km-purchase` | `PurchaseLinks` → `RiceProductCard` → `ShopLinksStrip` | CTA 旁 PR 明示。Amazon 定型は同页 `SiteFooter`（overlay 无页脚，靠 `/terms` 与ライブラリ页脚） |
 | ライブラリ一覧・記事 | `src/app/library/page.tsx`、`library/[id]/page.tsx` | `SiteFooter` = `full` |
 | 法务三页 | `LegalPage.tsx` | 同上 |
 | 首页整体 | `src/app/page.tsx` | **没有** `SiteFooter`（Desktop `100dvh`）。顶栏 `SiteLegalNav` 链到规约。Amazon 第 5 条不出现在首页（有意） |
 
-`ShopLinksStrip` の `disclosure` 既定値は `pr` だが、v1.59.1 以降は何も描画しない（開示は页脚と `/terms` のみ）。不要再给购买卡传 `disclosure="full"`。
+`ShopLinksStrip` の `disclosure` 既定値は `pr` で、リンク区直上に PR 明示を描画する（2026-12-24〜）。`none` は同一画面の直上に既に PR 明示がある場合のみ。道具页・記事の単独 Amazon リンクは `DoguAmazonLink` が同じ明示を持つ。
 
 ---
 
@@ -76,7 +76,7 @@
 
 | 位置 | 约定 |
 | --- | --- |
-| `e2e/home.spec.ts` | 商店条に PR 表記なし（2026-11-12〜）；展开后 Amazon 定型 **0 条** |
+| `e2e/home.spec.ts` | 商店条に PR 明示あり（2026-12-24〜）；展开后 Amazon 定型 **0 条**（定型は页脚/`/terms`） |
 | `e2e/brand.spec.ts` | `#km-purchase`：通販 tab 4 CTA → ふるさと tab 4 CTA；**页面上**（页脚即可）有 Amazon 定型、「アフィリエイト広告」、`Supported by Rakuten Developers` |
 | `docs/test-specification.md` TS-BRAND-02 | 完整披露在页脚，不要求印在购买卡内 |
 
@@ -86,6 +86,6 @@
 
 1. 只改 `affiliate.ts`（和必要时的 `credit.ts`）。
 2. `/terms` 应继续从同一常量引入，避免再手写第 5 条。
-3. 首页不要加回 Amazon 墙（布局 + e2e）。
-4. 新 CTA 面：PR 表記は付けない（2026-11-12 オーナー決定）。開示は页脚 `full` と `/terms` のみ。
+3. 首页不要加回 Amazon 墙（布局 + e2e）。CTA 旁 PR 明示は付ける。
+4. 新 CTA 面：リンク区直上に PR 明示を必ず付ける（`ShopLinksStrip` 経由なら自動）。页脚 `full` と `/terms` は併存。
 5. 更新本节表格，而不是让下一次再全仓搜索。
