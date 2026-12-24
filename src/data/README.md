@@ -1,6 +1,7 @@
 # 銘柄データ
 
 実行時カタログと手書きソースの置き場。ロジック（derive / dedup / matrix）は `src/lib/rice/`。
+全体の实体と関係は `docs/28-data-model.md` を参照。
 
 ```text
 src/data/
@@ -8,16 +9,16 @@ src/data/
 └── rice/
     ├── index.ts               # RiceSource 集約（@/data/rice）
     ├── sources/               # 地域別手書き RiceSource（打分・文案の正本）
-    ├── overlay.ts             # ソースに無い商標・残余行だけを足す
-    └── catalog.ts             # derive → overlay → dedup の実行時カタログ
+    ├── registry.ts            # 銘柄ごとの类型・证据等级・推广主体・日期
+    ├── promotionBodies.ts     # 推广主体（協議会・JA・県）と公式渠道
+    ├── overlay.ts             # 廃止済み（2026-12-24 空に）。新規追加禁止
+    ├── encyclopedia/          # 百科記事・claims・出典 registry
+    └── catalog.ts             # derive → dedup → registry 合并の実行時カタログ
 ```
 
 | ファイル | 役割 | seed / マップ |
 | --- | --- | --- |
 | `rice/sources/*.ts` | 地域別 `RiceSource`。打分と文案の正本 | 使う（derive 入力） |
-| `rice/overlay.ts` | ソースに無い商標・残余行だけを足す。打分は上書きしない | 使う |
-| `rice/catalog.ts` | derive → overlay（ソースに無い行だけ追加）→ `cultivarDedup` | 使う |
-
-魚沼・佐渡・仁多・龍の瞳に加え、雪ほたか・銀の朏・結びの神は商標として独立 ID を保つ。
-
-ドキュメント索引は [docs/README.md](../../docs/README.md)。
+| `rice/registry.ts` | 类型・母品种・证据等级・推广主体・创建/更新日期。新銘柄は行追加必須（validate が落とす） | カタログに合并 |
+| `rice/promotionBodies.ts` | 推广主体と公式渠道。公式ページで確認できたものだけ、確認日付き | 品牌页の小字リンク |
+| `rice/catalog.ts` | derive → `cultivarDedup`（正規名化のみ）→ registry 合并 | 使う |

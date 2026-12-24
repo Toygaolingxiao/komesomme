@@ -33,6 +33,7 @@ import {
 } from "@/components/matrix/shared";
 import { distinctReading, dossierExtraTags, resolveBrandArt } from "@/lib/editorial/art";
 import { BRAND_ARTICLES } from "@/data/editorial/brandArticles";
+import { findPromotionBody } from "@/data/rice/promotionBodies";
 import { prefecturePageByLabel } from "@/lib/editorial/prefectures";
 import { jstDateKey } from "@/lib/editorial/jst";
 import { artViewTransitionName } from "@/lib/editorial/artTransition";
@@ -44,6 +45,40 @@ import type { RiceEncyclopediaArticle } from "@/types/riceEncyclopedia";
 
 const H2 =
   "font-serif text-[1.25rem] font-semibold tracking-tight text-[var(--km-ink)]";
+
+
+/**
+ * One quiet line stating how the taste scores are grounded, plus the
+ * official promotion body when verified. No badges — trust copy stays small.
+ */
+function evidenceLine(rice: RiceProfileV2) {
+  const body = rice.promotion_body_id
+    ? findPromotionBody(rice.promotion_body_id)
+    : undefined;
+  const basis =
+    rice.evidence_level === "tasted_home"
+      ? `味わいの指標は、侍米師が自宅で炊いて確かめた実食（${rice.tasted_at}）にもとづく編集評価です。`
+      : rice.evidence_level === "tasted_out"
+        ? "味わいの指標は公式情報にもとづく編集評価です。外食では確かめていますが、自宅で炊いた実食はまだです。"
+        : rice.evidence_level === "unverified"
+          ? "味わいの指標は編集評価です。公式情報が薄く、まだ実食もしていません。"
+          : "味わいの指標は公式情報にもとづく編集評価で、まだ実食していません。";
+  if (!body?.website) return basis;
+  return (
+    <>
+      {basis}公式情報は
+      <a
+        href={body.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`}
+      >
+        {body.name}
+      </a>
+      を参照しています。
+    </>
+  );
+}
 
 function PairingLine({ label, items }: { label: string; items: string[] }) {
   if (items.length === 0) return null;
@@ -369,6 +404,7 @@ export function LibraryRiceDossier({
       </Section>
 
       <aside className="mt-10 space-y-3 border-t border-[var(--km-border)] pt-8 text-[12px] leading-relaxed text-[var(--km-muted)]">
+        <p>{evidenceLine(rice)}</p>
         <p>{article.caveats}</p>
         <p>{DISCLAIMER}</p>
       </aside>

@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.68.0 — 2026-12-24
+
+- 数据库整理（小修＋类型字段＋官方渠道＋日期）。删除 overlay 草稿 78 条与梨北米コシヒカリ 1 条影子条目，生效 110 条逐条不变（脚本对比零差异）。新增銘柄登记 `registry.ts`：类型（品种102/品牌4/产地分支4）・母品种・证据等级（全110条公式情報推定・未実食）・创建/更新日期，validate 强制新銘柄登记。新增推广主体实体 `promotionBodies.ts`（協議会/JA/県/育成机构的公式渠道，确认日与出处付き，核不到的留空），品牌页底部一行小字说明指标依据并链到公式情報。なつひめ补 sourceIds，manifest 时间戳刷新。数据模型说明 `docs/28-data-model.md`。
+
 ## 1.67.10 — 2026-12-20
 
 - seed:encyclopedia の source_kind 修正。registry の2件（兵庫コ・ノ・ホ・シ、山形ゆきまんてん）が DB 制約にない `prefecture` で、seed が check constraint 違反で落ちていた。許可値 `pref_gov` に統一。seed 再実行で articles 110 件同期済み。

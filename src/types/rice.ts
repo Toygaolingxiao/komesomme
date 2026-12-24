@@ -19,6 +19,26 @@ export type RiceRegion =
 export type DataSource = "editorial" | "official" | "producer" | "user";
 export type DataConfidence = "high" | "medium" | "low";
 
+/**
+ * What kind of thing a catalogue row is (docs/28-data-model.md).
+ * cultivar = the variety itself; brand = a trademark / brand name whose
+ * cultivar differs; origin_branch = same cultivar kept as its own row for
+ * a producing area (魚沼・佐渡・長崎産ヒノヒカリ).
+ */
+export type RiceEntityType = "cultivar" | "brand" | "origin_branch";
+
+/**
+ * How the taste scores are grounded. tasted_home = bought and cooked at
+ * home (tasted_at records when); tasted_out = eaten out only, scores not
+ * adjusted from it; official_estimate = derived from official descriptions,
+ * not yet tasted; unverified = even official wording is thin.
+ */
+export type EvidenceLevel =
+  | "tasted_home"
+  | "tasted_out"
+  | "official_estimate"
+  | "unverified";
+
 export type RiceProfileV2 = {
   id: string;
   name: string;
@@ -88,6 +108,22 @@ export type RiceProfileV2 = {
 
   data_source: DataSource;
   data_confidence: DataConfidence;
+
+  // Registry metadata (src/data/rice/registry.ts). Optional on the type
+  // because DB rows do not carry these columns yet; validate:rice enforces
+  // them on every catalogue row.
+  entity_type?: RiceEntityType;
+  /** Parent cultivar name when it differs from this row's name. */
+  parent_cultivar?: string;
+  evidence_level?: EvidenceLevel;
+  /** ISO date the rice was cooked at home; only with tasted_home. */
+  tasted_at?: string;
+  /** Promotion body id (src/data/rice/promotionBodies.ts), if verified. */
+  promotion_body_id?: string;
+  /** ISO date the row entered the catalogue (earliest verifiable date). */
+  created_at?: string;
+  /** ISO date of the last registry review of this row. */
+  updated_at?: string;
 };
 
 /**
