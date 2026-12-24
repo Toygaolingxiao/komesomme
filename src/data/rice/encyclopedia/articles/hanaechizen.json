@@ -35,14 +35,14 @@
     "丼ものにすると、タレがかかっても粒がへたりません。"
   ],
   "purchaseNotes": "新米の時期には、北陸と関西の店頭に早くから並びます。福井県産米を扱うスーパーや米穀店、産地直送の通販で手に入ります。県が後継品種への切り替えを進めているため、今の形で食べられるうちに試しておきたい銘柄です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:42.405Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "c625c201bcde68b9",
+  "contentHash": "e9c2be90fd1ac6d2",
   "sourceIds": [
     "brand-fukui-ichihomare",
     "maff-kome",

@@ -336,7 +336,7 @@ export function CompareView({ resolved }: { resolved: ResolvedComparison }) {
 
       <p className="mt-12 border-t border-[var(--km-border)] pt-4 text-[12px] leading-[1.8] text-[var(--km-muted)]">
         味わいの数値は KomeSomme
-        の編集評価（1〜5）で、公的な測定値ではありません。特A
+        の編集評価（1〜5）です。特A
         は日本穀物検定協会の食味ランキング（令和7年産）によります。
       </p>
     </div>

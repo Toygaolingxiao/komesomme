@@ -35,14 +35,14 @@
     "出汁をかける郷土料理にも、粒がへたらず合わせやすいです。"
   ],
   "purchaseNotes": "長崎県産を中心に、県内の米店やスーパー、産地直送の通販で見かけます。同じ品種が鹿児島県産でも出回るので、長崎県産を選びたいときは産地表示を確認してください。冷めても食べやすい品種なので、お弁当用に少し多めに買う使い方も向いています。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:04.305Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T08:45:00.000Z",
   "revisionSource": "gate2-batch10-20261112",
   "factStatus": "verified",
-  "contentHash": "f71ee0262b9cc4b6",
+  "contentHash": "79d20bf4dfff8661",
   "sourceIds": [
     "maff-kome",
     "naro-top"

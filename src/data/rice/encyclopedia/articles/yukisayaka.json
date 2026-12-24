@@ -35,14 +35,14 @@
     "塩むすびにすると、澄んだ後味とやわらかな粘りがわかります。"
   ],
   "purchaseNotes": "作付けが小さいため、北海道内のこだわり米を扱う店や、生産者・産地直送の通販で探すのが確実です。道外では見かけたら買い置きより先に、精米日の新しさを見て選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:47.233Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch12-20261112",
   "factStatus": "verified",
-  "contentHash": "32a9d3be4824adfa",
+  "contentHash": "a984e4bb9ebb6677",
   "sourceIds": [
     "maff-kome",
     "naro-top",

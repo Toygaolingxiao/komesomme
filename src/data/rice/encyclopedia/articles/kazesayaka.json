@@ -35,14 +35,14 @@
     "塩おにぎりにすると、冷めたときの澄んだ味わいがわかります。"
   ],
   "purchaseNotes": "長野県内を中心に流通する県のオリジナル米です。県内のスーパーや直売所のほか、産地直送の通販でも見かけます。県外では長野県産米を扱う店で探してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:03.477Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:45:00.000Z",
   "revisionSource": "gate2-batch8-20261112",
   "factStatus": "verified",
-  "contentHash": "67915960a91b117c",
+  "contentHash": "faf37fb380a3eb24",
   "sourceIds": [
     "maff-kome",
     "naro-top"

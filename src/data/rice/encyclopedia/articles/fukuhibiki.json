@@ -35,14 +35,14 @@
     "唐揚げなどの揚げ物をのせた丼に合わせやすいです。"
   ],
   "purchaseNotes": "主食用として店頭に並ぶ機会は少なく、出回りの中心は業務用と加工用のルートです。家庭用を見かけるとすれば、業務用米を扱う専門店や通販の扱いです。酒造りの掛米や米菓の原料として、姿を変えて食卓に届くことのほうが多い品種です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:22.106Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "a2ea731da9fc7785",
+  "contentHash": "361a1fe6dea30b14",
   "sourceIds": [
     "maff-kome",
     "naro-top"

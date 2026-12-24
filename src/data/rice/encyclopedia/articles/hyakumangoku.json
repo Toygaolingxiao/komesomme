@@ -35,14 +35,14 @@
     "作り置きのお弁当やおにぎりにも使えます。"
   ],
   "purchaseNotes": "石川県内を中心に出荷され、北陸のスーパーや米穀店で見つけやすい品種です。作付は年々広がっていて、県外では産地直送の通販でも取り寄せできます。新米は9月下旬ごろから出回ります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:16.999Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "289e5369e4848f0f",
+  "contentHash": "f31171a2836a2b40",
   "sourceIds": [
     "maff-kome",
     "naro-top"

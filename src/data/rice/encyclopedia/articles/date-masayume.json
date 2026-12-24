@@ -35,14 +35,14 @@
     "おにぎりにすると、冷めてももちもち感が残ります。"
   ],
   "purchaseNotes": "宮城県産の単一原料米として、県内のスーパーや米穀店、百貨店、産地直送の通販で扱われます。「だて正夢」のロゴマークが付いた袋が目印です。購入時は宮城県産の表示と精米日を確認してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:36:43.879Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "ee92b369655acc0a",
+  "contentHash": "f4ed313fcb8f6fd9",
   "sourceIds": [
     "maff-kome",
     "naro-top",

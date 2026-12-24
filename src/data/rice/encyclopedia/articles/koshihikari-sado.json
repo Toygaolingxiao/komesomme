@@ -35,14 +35,14 @@
     "焼き魚と味噌汁の定食に、静かに収まります。"
   ],
   "purchaseNotes": "佐渡産コシヒカリは、佐渡市のふるさと納税の返礼品や、島の生産者・JAの直売、産地直送の通販で手に入ります。「トキと暮らす郷づくり認証米」の認証マークが付いたものは、農薬と化学肥料を抑える認証を受けた米です。購入時は産地が佐渡産と明記されているかを確認してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:35:46.275Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "58d299528008c254",
+  "contentHash": "2e6807e03adf2a93",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

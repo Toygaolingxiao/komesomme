@@ -35,14 +35,14 @@
     "漬物と一緒に食べると、晩酌の締めにも向きます。"
   ],
   "purchaseNotes": "北海道産として、全国の米専門店やスーパー、産地直送の通販で扱われています。道内の作付面積は最盛期より減っているため、産地と品種名を確認して選んでください。冷めても持ち味が残るので、おにぎり用に少し多めに炊いて握る使い方も向いています。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:33:32.280Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T08:45:00.000Z",
   "revisionSource": "gate2-batch10-20261112",
   "factStatus": "verified",
-  "contentHash": "32847460c1cedf96",
+  "contentHash": "6a16e305a0441d09",
   "sourceIds": [
     "maff-kome",
     "naro-top",

@@ -35,14 +35,14 @@
     "焼き魚と煮物の定食に。普段の食卓にそのまま収まります。"
   ],
   "purchaseNotes": "石川県を中心に北陸のスーパーや米店で安定して探せます。早生なので新米は早めに出ます。日常のごはんなので、精米日の新しいものをこまめに買うのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:02.824Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch12-20261112",
   "factStatus": "verified",
-  "contentHash": "afd0fc24ce70e24f",
+  "contentHash": "c2a8caf677efdf49",
   "sourceIds": [
     "maff-kome",
     "naro-top"

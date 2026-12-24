@@ -28,14 +28,6 @@ export const AFFILIATE_PR_NOTICE =
 export const AFFILIATE_PR_NOTICE_DETAIL =
   "当サイトの外部リンクにはアフィリエイト広告が含まれる場合があります（Amazonアソシエイト、楽天アフィリエイト、Yahoo!ショッピング公式アフィリエイト、バリューコマース等）。";
 
-/** Footer one-liner. */
-export const TASTE_DISCLAIMER =
-  "味わい評価はKomeSomme独自基準による目安です。";
-
-/** Brand overlay / library dossier. */
-export const TASTE_DISCLAIMER_DETAIL =
-  "味わい評価はKomeSomme独自基準による目安です。公的な認定・等級を示すものではありません。";
-
 /**
  * ValueCommerce referral endpoint. VC は 2026-09 に廃止したが、2026-11-10 の
  * 媒体審査通過と Yahoo!ショッピング提携（即時提携）を機に再採用した。

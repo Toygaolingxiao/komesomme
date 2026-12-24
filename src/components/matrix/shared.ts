@@ -281,7 +281,6 @@ export function drinkStyleLabels(items: string[]): string[] {
   );
 }
 
-export { TASTE_DISCLAIMER as DISCLAIMER } from "@/lib/affiliate";
 
 export function coreTasteMetrics(rice: RiceProfileV2): Array<[string, number]> {
   return [
@@ -357,7 +356,7 @@ const CONTOUR_NOUN: Record<string, string> = {
 export function contourSummary(rice: RiceProfileV2): string {
   const ranked = [...contourAxes(rice)].sort((a, b) => b.value - a.value);
   const top = ranked[0];
-  if (!top) return "味わいの輪郭は、編集の目安です。";
+  if (!top) return "味わいの輪郭は編集評価です。";
   // Only axes at 4 or above may be called out as standing out. A flat
   // profile (every axis at 3 or below) must not claim a highlight, and a
   // single standout is named alone instead of dragging an average axis

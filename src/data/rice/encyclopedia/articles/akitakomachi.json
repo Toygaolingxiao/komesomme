@@ -35,14 +35,14 @@
     "漬物と白いご飯だけの軽い食事でも、物足りなさが残りません。"
   ],
   "purchaseNotes": "全国のスーパーや米穀店で一年を通して手に入りやすい銘柄です。産地は秋田県産が看板ですが、他県産も広く出回っています。産地と精米日を見て選ぶと、香りのよいものに当たりやすくなります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T04:59:36.648Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T15:30:00.000Z",
   "revisionSource": "gate2-batch2-20261112",
   "factStatus": "verified",
-  "contentHash": "1fd1c0ca05b01aa4",
+  "contentHash": "08d213ed2bc63e70",
   "sourceIds": [
     "brand-akitamai-hinsyu",
     "kokken-r7-pdf",

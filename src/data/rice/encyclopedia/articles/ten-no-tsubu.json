@@ -35,14 +35,14 @@
     "丼ものにしても、タレで粒が流れません。"
   ],
   "purchaseNotes": "福島県産の表示で広く流通しています。県内では日常米の位置にあり、スーパーでも見かけやすい品種です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:47.782Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T05:00:00.000Z",
   "revisionSource": "gate2-batch4-20261112",
   "factStatus": "verified",
-  "contentHash": "35019698b520f68e",
+  "contentHash": "e8063e5da20fceba",
   "sourceIds": [
     "maff-kome",
     "naro-top"

@@ -35,14 +35,14 @@
     "白身魚の煮付けに添えると、煮汁ともなじみます。"
   ],
   "purchaseNotes": "作付けが限られるため、店頭で常時見かける米ではありません。山梨県のアンテナショップや米専門店、産地直送の通販、ふるさと納税で、梨北米の表示を探してください。出回る時期が限られるので、見つけた年に買う、という付き合い方になる米です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:53.012Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T08:45:00.000Z",
   "revisionSource": "gate2-batch10-20261112",
   "factStatus": "verified",
-  "contentHash": "a84eb0ebfabf2961",
+  "contentHash": "aff577c7ebf65f7c",
   "sourceIds": [
     "maff-kome",
     "naro-top"

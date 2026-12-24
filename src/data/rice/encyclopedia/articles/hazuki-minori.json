@@ -35,14 +35,14 @@
     "青菜の塩もみや浅漬けと一緒に食べると、後味がすっきりします。"
   ],
   "purchaseNotes": "新米が出る8月から初秋にかけてが旬の銘柄です。新潟県内のスーパーや直売所、産地直送の通販で見かけます。極早生ゆえに流通の時期が限られるので、見かけたときが試しどきです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:34.575Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "6a638f270cde581b",
+  "contentHash": "5062f6e827f9f373",
   "sourceIds": [
     "maff-kome",
     "naro-top",

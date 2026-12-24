@@ -35,14 +35,14 @@
     "醤油味の丼ものにも、大粒の輪郭が残ります。"
   ],
   "purchaseNotes": "千葉県内と関東のスーパーや米穀店が中心です。8月下旬に収穫されるため、新米の出回りは早めです。県内でコシヒカリに次ぐ作付があるので、単一原料米で見つけやすい品種です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:37.558Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "b0d19a2af6874403",
+  "contentHash": "0ed81b1256337968",
   "sourceIds": [
     "maff-kome",
     "naro-top"

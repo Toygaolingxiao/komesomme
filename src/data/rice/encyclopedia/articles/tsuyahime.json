@@ -35,14 +35,14 @@
     "塩おにぎりにすると、冷めても粒と味が残ります。"
   ],
   "purchaseNotes": "山形県産は認定生産者の特別栽培米だけが「つや姫」を名乗るため、他県産の同品種とは売り場の扱いが違うことがあります。全国の百貨店や米専門店、産地直送の通販で手に入り、贈答用にもよく選ばれます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:37:19.226Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T15:30:00.000Z",
   "revisionSource": "gate2-batch2-20261112",
   "factStatus": "verified",
-  "contentHash": "8db2c766fc20e2f2",
+  "contentHash": "c0cfa8044fcf470a",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

@@ -35,14 +35,14 @@
     "晩酌の締めの一膳にも、香りと後味が向いています。"
   ],
   "purchaseNotes": "三重県内の量販店や米穀店、ブランド米を扱う通販で探せます。基準を合格した米だけが名乗るため、出回る量は限られます。同じ三重23号でも、基準に合格していないものは「結びの神」として売られません。袋の表示で確かめてください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:47.456Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T07:55:00.000Z",
   "revisionSource": "gate2-batch9-20261112",
   "factStatus": "verified",
-  "contentHash": "2339d59397e4a9bd",
+  "contentHash": "72d9886f088b6f63",
   "sourceIds": [
     "maff-kome",
     "naro-top"

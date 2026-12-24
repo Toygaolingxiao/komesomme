@@ -35,14 +35,14 @@
     "カレーライスにすると、ルーの中でも粒の輪郭が残ります。"
   ],
   "purchaseNotes": "玄米としての流通が中心で、白米に精米して食べる銘柄ではありません。健康食品を取り扱う店や米専門店、産地直送の通販で見かけます。袋の表示で「玄米」であることを確認して選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:26.760Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:45:00.000Z",
   "revisionSource": "gate2-batch8-20261112",
   "factStatus": "verified",
-  "contentHash": "af0c6feda7328a60",
+  "contentHash": "6a9e7a7991e78261",
   "sourceIds": [
     "maff-kome",
     "naro-top",

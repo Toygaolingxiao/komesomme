@@ -35,14 +35,14 @@
     "カレーライスにすると、ルーとなじみながら崩れにくいです。"
   ],
   "purchaseNotes": "岐阜県内と東海地方が流通の中心で、県外では米専門店や通販で見かける程度です。新米の出回りは10月下旬から11月と遅いので、秋の早い時期に並んでいるのは前年産の時期です。岐阜県産の単一原料米で、年産を確認して選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:37.705Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch6-20261112",
   "factStatus": "verified",
-  "contentHash": "f532703f97f16e6c",
+  "contentHash": "a5c460a3aac02a79",
   "sourceIds": [
     "maff-kome",
     "naro-top"

@@ -35,14 +35,14 @@
     "貝の味噌汁と合わせると、澄んだ味わいが重なります。"
   ],
   "purchaseNotes": "青森県産（津軽）の表示で流通します。作付けの地域が限られるため、出回る量は多くありません。新米の出荷が始まる秋口が、新しい年産に出会える時期です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:27.791Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T05:00:00.000Z",
   "revisionSource": "gate2-batch4-20261112",
   "factStatus": "verified",
-  "contentHash": "589e374108419a4b",
+  "contentHash": "6fa2788f8633f339",
   "sourceIds": [
     "brand-aomori-seiten",
     "kokken-r7-pdf",

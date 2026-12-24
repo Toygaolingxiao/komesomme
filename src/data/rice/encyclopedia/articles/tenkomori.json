@@ -35,14 +35,14 @@
     "漬物と味噌汁だけの軽い食事でも、米の側に旨みがあります。"
   ],
   "purchaseNotes": "富山県内を中心に流通し、県外では北陸の米を扱う米店や産地直送の通販で探せます。県外の奨励品種にも採られているため、他県産のてんこもりに出会うこともあります。産地の違いを比べて買うのも、この品種の楽しみ方です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:37:24.359Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T09:00:00.000Z",
   "revisionSource": "gate2-batch11-20261112",
   "factStatus": "verified",
-  "contentHash": "34f08994ac31c69b",
+  "contentHash": "9216448400f6c6ef",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

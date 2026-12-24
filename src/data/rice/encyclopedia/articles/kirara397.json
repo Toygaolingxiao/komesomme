@@ -35,14 +35,14 @@
     "カレーライスでは、ルーの味が粒の輪郭と一緒に届きます。"
   ],
   "purchaseNotes": "北海道産の袋で通年出回りますが、家庭用より業務用に回る量が多い品種です。料理用に探すなら、北海道米を扱う米穀店や産地直送の通販で。ななつぼしと並べて買うと、先代と今の主役の違いが炊き比べで分かります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:34:21.602Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "848ba1d776371ada",
+  "contentHash": "584c466cecff3354",
   "sourceIds": [
     "maff-kome",
     "naro-top",

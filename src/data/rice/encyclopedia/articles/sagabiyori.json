@@ -35,14 +35,14 @@
     "おにぎりにすると、冷めても粒の食感が残ります。"
   ],
   "purchaseNotes": "佐賀県産の単一原料米として、米穀店やスーパーのほか、産地直送の通販でも扱われます。買うときは年産と精米日の表示を確認し、佐賀県産と明記されたものを選んでください。新米は秋口から出回ります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:36:14.170Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "119390c7d227e61c",
+  "contentHash": "b3c14cd8c53a120e",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

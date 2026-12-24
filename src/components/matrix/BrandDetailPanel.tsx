@@ -13,7 +13,6 @@ import { useMediaQuery } from "@/lib/ui/useMediaQuery";
 import { artViewTransitionName } from "@/lib/editorial/artTransition";
 import type { RiceMatchResult, RiceProfileV2 } from "@/types/rice";
 import {
-  DISCLAIMER,
   FOCUS,
   ICON_WEIGHT,
   LAYER,
@@ -394,10 +393,6 @@ export function BrandDetailPanel({
                   <ArrowUpRight size={12} weight={ICON_WEIGHT} />
                 </Link>
               </div>
-
-              <p className="mt-6 text-[10px] leading-relaxed text-[var(--km-muted)]">
-                {DISCLAIMER}
-              </p>
             </div>
           </div>
         </motion.article>

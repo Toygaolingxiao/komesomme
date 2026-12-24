@@ -35,14 +35,14 @@
     "漬物と味噌汁だけの軽い献立でも、米の輪郭が支えます。"
   ],
   "purchaseNotes": "業務用が中心の品種で、茨城・栃木などで産地品種銘柄に設定されています。家庭用は、産地の米穀店や産地直送の通販で「ほしじるし」の名前を探してください。粒のしっかりした日常米を探すときの選択肢です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:46.927Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "61a17f5c7083629c",
+  "contentHash": "3a504f54d2fc2a08",
   "sourceIds": [
     "maff-kome",
     "naro-top"

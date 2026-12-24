@@ -35,14 +35,14 @@
     "バター醤油をのせると、コクの厚さがそのまま楽しめます。"
   ],
   "purchaseNotes": "北海道の銘柄として全国のスーパーや米専門店、通販で広く流通しています。道内では「ななつぼし」と並ぶ主力です。粘りの強い米が好みかどうかで選ぶと、間違いの少ない銘柄です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:31:36.597Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T15:30:00.000Z",
   "revisionSource": "gate2-batch2-20261112",
   "factStatus": "verified",
-  "contentHash": "e88037912faf84f6",
+  "contentHash": "28a9ad3c4879dfb2",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

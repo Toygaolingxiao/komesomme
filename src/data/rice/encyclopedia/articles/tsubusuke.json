@@ -35,14 +35,14 @@
     "おにぎりにしても、粒の大きさが食べごたえになります。"
   ],
   "purchaseNotes": "千葉県内を中心に流通し、県内のスーパーや米店で県産ブランド米として並びます。県外では産地直送の通販や、千葉県の自治体のふるさと納税の返礼品で探せます。令和7年産で特Aを受けた県南産は出回る量が限られるため、見かけたら早めにどうぞ。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:44.597Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T09:00:00.000Z",
   "revisionSource": "gate2-batch11-20261112",
   "factStatus": "verified",
-  "contentHash": "c19f30c2c1c79416",
+  "contentHash": "33f87f6ee6760c99",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

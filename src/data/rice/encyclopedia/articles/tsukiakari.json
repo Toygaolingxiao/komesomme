@@ -35,14 +35,14 @@
     "煮物の汁気を少し吸わせると、大粒のやわらかさが合います。"
   ],
   "purchaseNotes": "新潟県産のものを中心に、産地の米店や通販で探せます。農研機構育成の品種で作付け地域が広いため、新潟以外の産地のつきあかりに出会うこともあります。業務用として扱う店もある、流通の幅が広い米です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:37:03.579Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T09:00:00.000Z",
   "revisionSource": "gate2-batch11-20261112",
   "factStatus": "verified",
-  "contentHash": "5df9cfd26f9e05cc",
+  "contentHash": "dd560298a547614b",
   "sourceIds": [
     "maff-kome",
     "naro-top",

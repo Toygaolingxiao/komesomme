@@ -35,14 +35,14 @@
     "冷めても食感が残るので、お弁当やおにぎりにも使いやすいです。"
   ],
   "purchaseNotes": "愛知県内を中心とした流通で、登録した生産者が作る限定栽培の米です。地元のスーパーや直売所のほか、JAの産地直送通販でも扱われます。県外の店頭で見かける機会はまだ多くありません。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:12.545Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "0502c9c043905c5b",
+  "contentHash": "f453aca35c9ffdc9",
   "sourceIds": [
     "maff-kome",
     "naro-top"

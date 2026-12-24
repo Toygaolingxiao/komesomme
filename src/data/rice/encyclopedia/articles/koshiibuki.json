@@ -35,14 +35,14 @@
     "塩おにぎりにすると、つやと粘りのまとまりがわかります。"
   ],
   "purchaseNotes": "新潟県産の主要銘柄として流通量が安定しており、全国のスーパーや米穀店、産地直送の通販で購入できます。新米はコシヒカリより少し早く、9月上旬ごろから出回ります。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:35:02.899Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:45:00.000Z",
   "revisionSource": "gate2-batch8-20261112",
   "factStatus": "verified",
-  "contentHash": "bdac06b3dd6ff32a",
+  "contentHash": "f3b6e4626fe0a1d6",
   "sourceIds": [
     "maff-kome",
     "naro-top",

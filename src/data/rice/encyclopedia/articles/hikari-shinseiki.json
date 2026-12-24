@@ -35,14 +35,14 @@
     "日常の和食全般の主食として置きやすいです。"
   ],
   "purchaseNotes": "特定の産地ではなく、各地で「産地品種銘柄」として作られている品種です。スーパーや米穀店で、産地名と一緒に「ヒカリ新世紀」の名前で並ぶことがあります。コシヒカリ系の味が好みで、粒ぞろいの安定した米を探すときの選択肢です。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:57.775Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T15:00:00.000Z",
   "revisionSource": "gate2-batch7-20261112",
   "factStatus": "verified",
-  "contentHash": "e5b6bb28cbc954d4",
+  "contentHash": "33cf6551c7902e0b",
   "sourceIds": [
     "maff-kome",
     "naro-top"

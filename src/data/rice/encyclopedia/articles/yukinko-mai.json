@@ -35,14 +35,14 @@
     "お弁当に入れると、冷めても粒の輪郭が残ります。"
   ],
   "purchaseNotes": "新潟県内を中心に流通し、県内のスーパーや米店、産地直送の通販で探せます。早生なので新米の時期も早めです。大粒の持ち味は精米したてで出やすいので、使う分ずつ買うのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:40:52.685Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T10:00:00.000Z",
   "revisionSource": "gate2-batch12-20261112",
   "factStatus": "verified",
-  "contentHash": "24317bc176c9edd1",
+  "contentHash": "cf686f7882efa119",
   "sourceIds": [
     "maff-kome",
     "naro-top",

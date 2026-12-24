@@ -35,14 +35,14 @@
     "親子丼など汁気のある丼でも、粒が崩れず収まります。"
   ],
   "purchaseNotes": "西日本の量販店では産地名を付けた袋が通年並びます。熊本・大分・鹿児島など産地で味の出方が変わるので、まず地元の産地、次に隣の産地と食べ比べる買い方が向きます。ランキングの年ごとの差が大きい品種なので、新米の時期の産地表示を手がかりに選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:07.081Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "6d65d41ea3053394",
+  "contentHash": "1ac5bf94eb996d96",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

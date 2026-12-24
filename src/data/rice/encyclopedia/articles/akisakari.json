@@ -35,14 +35,14 @@
     "お弁当のご飯にすると、冷めても食感が残ります。"
   ],
   "purchaseNotes": "福井県産の単一原料米として、県内や北陸のスーパー、米穀店、産地の通販で扱われます。コシヒカリと並んで店頭に置かれることが多い品種です。購入時は福井県産の表示と精米日を確認してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T04:58:35.388Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "7b6d7d6a2195e747",
+  "contentHash": "1fdeca429d3e0e5f",
   "sourceIds": [
     "brand-fukui-ichihomare",
     "maff-kome",

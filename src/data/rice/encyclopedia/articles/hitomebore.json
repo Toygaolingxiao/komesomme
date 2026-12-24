@@ -35,14 +35,14 @@
     "ハンバーグなど洋風のおかずの日にも回せます。"
   ],
   "purchaseNotes": "宮城県産のほか、岩手・福島など東北各地の産地表示で広く流通しています。産地ごとに味の寄り方が少しずつ違うので、食べ比べの起点にもなる品種です。新米は秋、県産の出荷がそろう時期が選びどころです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:39:02.894Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T05:00:00.000Z",
   "revisionSource": "gate2-batch4-20261112",
   "factStatus": "verified",
-  "contentHash": "4610b3e658186082",
+  "contentHash": "2f5280b686f2f2bb",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

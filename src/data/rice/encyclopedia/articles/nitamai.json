@@ -35,14 +35,14 @@
     "山菜など香りのよい素材と合わせると、風味がまとまります。"
   ],
   "purchaseNotes": "扱いは産地直送の通販とふるさと納税、百貨店や米専門店が中心です。「仁多米」を名乗るのは仁多地域産のコシヒカリなので、袋の表示で地域と品種を確認してください。もみのまま低温で保管し、注文に応じて精米する売り方をしている事業者もあり、精米日の新しいものを選ぶと持ち味が出ます。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:16.744Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T08:45:00.000Z",
   "revisionSource": "gate2-batch10-20261112",
   "factStatus": "verified",
-  "contentHash": "fbe2fbcd6c8a99bb",
+  "contentHash": "afc1e2deb9e8ab21",
   "sourceIds": [
     "maff-kome",
     "naro-top"

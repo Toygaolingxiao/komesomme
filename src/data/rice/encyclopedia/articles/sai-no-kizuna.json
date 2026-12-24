@@ -35,14 +35,14 @@
     "おにぎりにしても、時間が経ってから崩れにくい米です。"
   ],
   "purchaseNotes": "埼玉県内を中心に、スーパーや米店で県産米として並びます。県外では埼玉の米を扱う米店や、産地直送の通販で探してください。冷めても持ち味が出る品種なので、お弁当用に小分けで買う使い方も合います。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:42:02.000Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T09:00:00.000Z",
   "revisionSource": "gate2-batch11-20261112",
   "factStatus": "verified",
-  "contentHash": "3741e7902cd2a116",
+  "contentHash": "ca07adbdf920e42c",
   "sourceIds": [
     "maff-kome",
     "naro-top"

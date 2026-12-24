@@ -96,7 +96,7 @@ export function shareCaption(rice: RiceProfileV2, pageUrl: string): string {
   return [
     `${name}（${pref}）— KomeSomme ${GUIDE_ROLE}`,
     scrubShareCopy(shareCardBlurb(rice, 72)),
-    "味わいは編集の目安です",
+    "味わいはKomeSommeの編集評価です",
     pageUrl,
   ].join("\n");
 }

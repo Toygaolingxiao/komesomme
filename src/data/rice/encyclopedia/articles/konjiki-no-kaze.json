@@ -35,14 +35,14 @@
     "きのこの炊き込みご飯にすると、旨みが重なります。"
   ],
   "purchaseNotes": "岩手県産の単一原料米として、県内のJA直売所や米穀店、百貨店、産地直送の通販で扱われます。出荷基準を満たした一等米だけが「金色の風」として出回ります。購入時は岩手県産の表示と精米日を確認してください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:41:31.681Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T06:00:00.000Z",
   "revisionSource": "gate2-batch5-20261112",
   "factStatus": "verified",
-  "contentHash": "01fd1ee35b41a49e",
+  "contentHash": "92381a707f102414",
   "sourceIds": [
     "brand-iwate-ginga",
     "maff-kome",

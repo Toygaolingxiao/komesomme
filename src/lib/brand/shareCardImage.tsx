@@ -820,7 +820,7 @@ export function ShareCardImage({
               letterSpacing: "0.04em",
             }}
           >
-            味わいは編集の目安です
+            味わいはKomeSommeの編集評価です
           </div>
         </div>
         {qrDataUrl ? (

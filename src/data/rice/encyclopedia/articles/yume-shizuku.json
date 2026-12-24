@@ -35,14 +35,14 @@
     "親子丼など、やわらかい味付けの丼ものにも合います。"
   ],
   "purchaseNotes": "佐賀県産の袋で出回り、県内ではさがびよりと並ぶ店頭の主力です。県外では産地直送の通販が確実です。令和7年産まで特Aが続いているので、新米の時期に年産表示を見て選ぶのがおすすめです。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:43:23.790Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-11T22:30:00.000Z",
   "revisionSource": "gate2-batch3-20261112",
   "factStatus": "verified",
-  "contentHash": "f72e97144a16a252",
+  "contentHash": "479a26c71c20d382",
   "sourceIds": [
     "kokken-r7-pdf",
     "kokken-ranking",

@@ -35,14 +35,14 @@
     "お弁当に入れると、冷めても食べやすいです。"
   ],
   "purchaseNotes": "福岡県を中心に、生産者団体の直売や地元の米店、ふるさと納税で見かけます。全国のスーパーに常時並ぶ品種ではないので、産地直送の通販が探しやすいです。ブレンド用にも使われる品種なので、単品で買うときは品種名が明記されたものを選んでください。",
-  "caveats": "掲載している味わい等の評価はKomeSommeによる独自の分析であり、公的な測定結果ではありません。品種の産地・育成・受賞に関する記述は公式情報を優先し、年次で変わる評価は断定しすぎないよう書いています。",
+  "caveats": "味わいの評価は公式情報にもとづくKomeSommeの編集評価です。産地・育成・受賞は公式情報をもとに記録しています。",
   "confidence": "high",
   "generatedAt": "2026-08-30T05:38:52.766Z",
   "model": "editorial-curated",
   "revisedAt": "2026-11-12T08:45:00.000Z",
   "revisionSource": "gate2-batch10-20261112",
   "factStatus": "verified",
-  "contentHash": "fb60fd830ea5efc8",
+  "contentHash": "62dc7dd61f243189",
   "sourceIds": [
     "maff-kome",
     "naro-top"
