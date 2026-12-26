@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.68.8 — 2026-12-27
+
+- 米站の内部観測台 `/ops` を退役。匿名イベントは引き続き本站 `access_events` に書き、somme-commons へ双写する。看板は `ops.sommeatlas.com`。ページ種類の漏斗・渠道・QPIS・診断は独立台側へ吸収。`OPS_DASHBOARD_SECRET` と Sprout 統計トークンは本站から外す。
+
 ## 1.68.7 — 2026-12-26
 
 - 未上市銘柄に購入リンクを付けない仕組みを追加。registry に market_status（on_sale／pre_debut）を新設し、ゆきまんてん（2027年秋正式デビュー、2026年産はプレデビューの少量のみ）を pre_debut に設定。ShopLinksStrip は pre_debut 銘柄で購入リンクの代わりにデビュー予定の一文を表示し、銘柄ページ・記事・カード全表面に一括適用。ゆきまんてん記事の Amazon リンクも削除。全110銘柄の流通状態を点検し、未来デビューはゆきまんてんのみ（なつひめ・えみほころは2026年産販売中、コ・ノ・ホ・シは2025年9月デビュー済みで2026年産の出品あり）。validate:rice に market_status の門禁を追加。

@@ -3,7 +3,6 @@ import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { GaSnippet } from "@/components/analytics/GaSnippet";
 import { GtmSnippet } from "@/components/analytics/GtmSnippet";
-import { SkipOnOps } from "@/components/analytics/SkipOnOps";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GUIDE_ROLE } from "@/lib/brand/guideRole";
 import { websiteLd } from "@/lib/seo/jsonLd";
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | KomeSomme",
   },
   description: SITE_DESCRIPTION,
-  // Large previews are a precondition for Discover image cards. /ops overrides this.
+  // Large previews are a precondition for Discover image cards.
   robots: {
     index: true,
     follow: true,
@@ -62,10 +61,8 @@ export default function RootLayout({
     <html lang="ja">
       <body>
         <JsonLd data={websiteLd(SITE_DESCRIPTION)} />
-        <SkipOnOps>
-          <GtmSnippet />
-          <GaSnippet />
-        </SkipOnOps>
+        <GtmSnippet />
+        <GaSnippet />
         <AnalyticsProvider>{children}</AnalyticsProvider>
         <MobileTabBar />
       </body>

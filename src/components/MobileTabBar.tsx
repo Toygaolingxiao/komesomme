@@ -24,7 +24,7 @@ const TABS = [
 /** Phone-only primary nav. Desktop keeps the header row. */
 export function MobileTabBar() {
   const path = usePathname() ?? "/";
-  if (path.startsWith("/ops") || path.startsWith("/prototypes")) return null;
+  if (path.startsWith("/prototypes")) return null;
 
   return (
     <nav

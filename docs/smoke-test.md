@@ -60,12 +60,11 @@
 
 
 
-## F. 内部观测台（任意・P1。`OPS_DASHBOARD_SECRET` 設定後）
+## F. 观测（独立台。米站 `/ops` 已撤）
 
-- [x] 未登录访问 `/ops` 会到 `/ops/login`（或未配密钥时 404）
-- [x] 登录后能看到漏斗 / 渠道 / 日趋势，页脚无公开导航
-- [x] ふるさとタブの Yahoo は普通搜索（寄附は公式アフィ成果対象外）
-- [x] 公开页 HTML / 客户端 bundle 不含该密钥与 `service_role`
+- [ ] 未登录访问 `https://komesomme.jp/ops` 为 404
+- [ ] `https://ops.sommeatlas.com` 能登录，侍米師详情能看到页型漏斗 / 渠道 / 日趋势
+- [ ] 公开页 HTML / 客户端 bundle 不含 `service_role` 与 commons publishable key
 
 
 

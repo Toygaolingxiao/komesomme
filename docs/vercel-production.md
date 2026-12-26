@@ -23,9 +23,8 @@ Vercel → Project → **Settings → Environment Variables**。
 | `NEXT_PUBLIC_SENTRY_DSN` | `https://…@….ingest.sentry.io/…`（任意） | 任意 | 未設定なら SDK は無効。DSN は公開情報。相談文は送らない |
 | `SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT` | source map 用（任意） | 任意 | 無くてもエラーは届く。スタックを読みやすくするときだけ |
 | `ACCESS_LOG_ENABLED` | `true` | `true` | `false` で Supabase `access_events` 書き込みを止める |
-| `SOMME_COMMONS_SUPABASE_URL` | somme-commons プロジェクト URL | 置かない | 観測台双写（P2）。未設定なら双写だけ止まる |
+| `SOMME_COMMONS_SUPABASE_URL` | somme-commons プロジェクト URL | 置かない | 独立観測台への双写。未設定なら本站控えだけ残る |
 | `SOMME_COMMONS_PUBLISHABLE_KEY` | publishable key | 置かない | insert-only。**service_role は絶対に置かない** |
-| `OPS_DASHBOARD_SECRET` | 16 文字以上の乱数 | **置かない**（または別秘密） | 内部 `/ops` 观测台。未設定なら 404。`NEXT_PUBLIC_` 禁止。cookie のみブラウザへ |
 | `RAKUTEN_APPLICATION_ID` | 楽天アプリ ID | 同左 | Item Search 用。未設定ならキーワード検索にフォールバック |
 | `RAKUTEN_ACCESS_KEY` | 楽天 accessKey | 同左 | **Server only**。2026-07-01 API 必須 |
 | `RAKUTEN_AFFILIATE_ID` | アフィリエイト ID | 同左 | API 応答の `affiliateUrl` 用。未設定なら `NEXT_PUBLIC_` 側を使う |
@@ -41,13 +40,12 @@ Vercel → Project → **Settings → Environment Variables**。
 
 変更後は **Redeploy** する。
 
-### 1.1 内部观测台 `/ops`
+### 1.1 观测（独立台）
 
-1. Production に `OPS_DASHBOARD_SECRET`（16〜256 文字の乱数）を入れる。Preview には置かないか**別秘密**にする  
-2. Redeploy 後 `https://komesomme.jp/ops/login` で密钥登录（未設定時は 404，不宣传该路径）  
-3. 看板只读 `access_events`（service_role）。anon SELECT 依然不可。Yahoo 短鎖表 `yahoo_shopping_affiliate_links` は残置・未使用で anon 不可（0006）  
-4. 公开导航・sitemap 不出。`robots.txt` Disallow `/ops`。响应 `Cache-Control: private, no-store`  
-5. 密钥禁止 `NEXT_PUBLIC_`。浏览器只持有 12h HttpOnly 签名 cookie。门禁在 Node（layout / Route Handler），不依赖 Edge middleware  
+1. 看板は `https://ops.sommeatlas.com`。本站に `OPS_DASHBOARD_SECRET` / `OBSERVATORY_TOKEN` / `SPROUT_STATS_URL` は置かない。残っていてもコードは読まない  
+2. Production に `SOMME_COMMONS_SUPABASE_URL` と `SOMME_COMMONS_PUBLISHABLE_KEY` を置く。未設定だと独立台に新しい米站イベントが届かない  
+3. 本站 `/ops` と `/api/ops/*` は 404。`robots.txt` は旧 URL 向けに `/ops` を Disallow したまま  
+4. commons の **service_role は観測台プロジェクトだけ**。本站・ブラウザ・チャットに出さない
 
 ### 1.2 GA4（直连 gtag）
 
@@ -219,7 +217,7 @@ Domains で追加 → DNS 指示どおり → HTTPS 自動。証明書エラー�
 | `POST /api/rice/semantic-recommend` | **Gemini + Supabase RPC（高）** | IP 8/min・80/day、`SEMANTIC_RECOMMEND_ENABLED` kill switch |
 | `GET /api/rice/shop-links`・`rakuten-item` | 楽天 API | 40/min/IP。超過時は検索 URL フォールバック |
 | `POST /api/analytics/event` | 低 | 60/min/IP |
-| `/ops`・`/api/ops/*` | 低（読取） | 未設定は 404。設定時は署名 cookie。login 10/min/IP、summary 30/min/IP |
+| `/ops`・`/api/ops/*` | — | 退役。常に 404 |
 | 実装 | — | `src/lib/security/rateLimit.ts`（**isolate 内メモリ**。複数インスタンス間は非共有） |
 
 `.jp` は Cloudflare **活动**（NS 変更済み想定）。以下 §7.5 でエッジ設定手順。

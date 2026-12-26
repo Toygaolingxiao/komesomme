@@ -99,7 +99,7 @@
 | `/library` | 銘柄ライブラリ |
 | `/discover` | ピックアップ / 特集 |
 | `/about` | サイトについて |
-| `/ops` | 内部观测台（`OPS_DASHBOARD_SECRET`。公開ナビに出さない） |
+| 観測 | 独立台 `ops.sommeatlas.com`。本站 `/ops` は置かない |
 
 作業リズムは `.cursor/rules/project-workflow.mdc`。WBS/甘特は兄弟倉 `pmo-kit`。
 

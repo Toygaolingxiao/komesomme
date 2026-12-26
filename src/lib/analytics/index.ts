@@ -1,7 +1,6 @@
 import { recordAccess } from "@/lib/analytics/accessClient";
 import { readLandingAttribution } from "@/lib/analytics/attribution";
 import { analyticsLayerEntry, gtagEventParams } from "@/lib/analytics/layer";
-import { isOpsPath } from "@/lib/ops/paths";
 
 export type AnalyticsEvent =
   | "page_view"
@@ -60,7 +59,6 @@ declare global {
  */
 export function track(event: AnalyticsEvent, payload: AnalyticsPayload = {}) {
   if (typeof window === "undefined") return;
-  if (isOpsPath(window.location.pathname)) return;
 
   // Slider input fires many times per drag — skip GTM and access log.
   if (event === "slider_change") {

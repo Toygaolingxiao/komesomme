@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { mirrorToCommons } from "@/lib/analytics/commonsMirror";
 import { isLocalAnalyticsHost, requestHost } from "@/lib/analytics/recordPolicy";
-import { hasValidOpsSession } from "@/lib/ops/session";
 import { clientIpFromRequest } from "@/lib/security/clientIp";
 import { sweepStaleBuckets, takeToken } from "@/lib/security/rateLimit";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -38,9 +37,9 @@ function sanitizeMeta(input: unknown): Record<string, string | number | boolean 
 /**
  * Accepts anonymous product events from the browser.
  * Stores via service role; never returns stored rows.
- * Dual-writes the same row (same id) to somme-commons for the
- * independent observatory; the mirror is secondary and never
- * fails the request (see commonsMirror.ts).
+ * Dual-writes the same row to somme-commons for the independent
+ * observatory at ops.sommeatlas.com. The site table remains a
+ * backup; the mirror never fails the visitor-facing request.
  */
 export async function POST(request: Request) {
   if (!analyticsEnabled()) {
@@ -52,10 +51,6 @@ export async function POST(request: Request) {
   }
 
   if (process.env.VERCEL_ENV === "preview") {
-    return NextResponse.json({ ok: true, skipped: true });
-  }
-
-  if (await hasValidOpsSession()) {
     return NextResponse.json({ ok: true, skipped: true });
   }
 
