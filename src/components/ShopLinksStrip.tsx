@@ -339,6 +339,19 @@ export function ShopLinksStrip({
 
   if (!enabled) return null;
 
+  // Pre-debut rice is not in general circulation: no shop links, show
+  // the debut note instead (registry market_status, 2026-12-26).
+  if (rice.market_status === "pre_debut") {
+    return (
+      <div className={`mt-2 ${className}`}>
+        <p className="text-[13px] leading-[1.9] text-[var(--km-muted)]">
+          {rice.market_note ??
+            "正式デビュー前の銘柄です。一般販売はこれからです。"}
+        </p>
+      </div>
+    );
+  }
+
   const short = compact || expandMode === "disclosure";
 
   // Home rail is tight: a 4-high stack clips メルカリ. Compact retail uses 2×2.

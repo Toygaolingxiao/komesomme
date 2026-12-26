@@ -221,7 +221,7 @@ export default function FurusatoErabikataArticlePage() {
         。銘柄ページは
         <Link href="/library/konohoshi?shop=furusato" className={LINK}>コ・ノ・ホ・シ</Link>
         と
-        <Link href="/library/yukimanten?shop=furusato" className={LINK}>ゆきまんてん</Link>
+        <Link href="/library/yukimanten" className={LINK}>ゆきまんてん</Link>
         へ。
       </p>
       {konohoshi ? (

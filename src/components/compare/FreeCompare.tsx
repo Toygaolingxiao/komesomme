@@ -16,6 +16,7 @@ import {
   type FreeCompareDataset,
 } from "@/lib/editorial/freeCompare";
 import { RICE_REGIONS, regionColor } from "@/lib/rice/regions";
+import { riceRegistry } from "@/data/rice/registry";
 
 const DEFAULT_A = "yumepirika";
 const DEFAULT_B = "milky-queen";
@@ -375,7 +376,7 @@ export function FreeCompare({ dataset }: { dataset: FreeCompareDataset }) {
             <>
               <p className="mt-3 text-[13.5px]">
                 <span className="text-[var(--km-muted)]">お店で探す：</span>
-                {[a, b].map((brand, index) => (
+                {[a, b].filter((brand) => riceRegistry[brand.id]?.market_status !== "pre_debut").map((brand, index) => (
                   <span key={brand.id}>
                     {index > 0 ? (
                       <span className="mx-1.5 text-[var(--km-muted)]">・</span>

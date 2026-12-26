@@ -14,7 +14,7 @@
  * addition date for later rows), not necessarily the day scoring began.
  * updated_at is the last registry review date for the row.
  */
-import type { EvidenceLevel, RiceEntityType } from "@/types/rice";
+import type { EvidenceLevel, MarketStatus, RiceEntityType } from "@/types/rice";
 
 export type RiceRegistryRow = {
   entity_type: RiceEntityType;
@@ -22,6 +22,8 @@ export type RiceRegistryRow = {
   evidence_level: EvidenceLevel;
   tasted_at?: string;
   promotion_body_id?: string;
+  market_status: MarketStatus;
+  market_note?: string;
   created_at: string;
   updated_at: string;
 };
@@ -151,6 +153,19 @@ const ROWS: Tuple[] = [
   ["koi-no-yokan", "cultivar", null, "yamaguchi-okome-ryutsu-council", "2026-08-30"],
 ];
 
+/**
+ * Rows not yet in general retail circulation (verified 2026-12-26).
+ * ゆきまんてん: 2026-10-10 pre-debut limited sale only, formal debut
+ * autumn 2027; no general retail yet, so no shop links anywhere.
+ * Everything else in the catalogue is on sale (incl. なつひめ and
+ * えみほころ, both selling 2026 crop; コ・ノ・ホ・シ debuted
+ * 2025-09 and 2026 crop is listed on JA Town / Rakuten).
+ */
+const PRE_DEBUT: Record<string, string> = {
+  yukimanten:
+    "2027年秋に正式デビュー予定です。2026年産はプレデビューの少量のみで、一般販売はこれからです。",
+};
+
 export const riceRegistry: Record<string, RiceRegistryRow> = Object.fromEntries(
   ROWS.map(([id, entity_type, parent, body, created_at]) => [
     id,
@@ -159,6 +174,8 @@ export const riceRegistry: Record<string, RiceRegistryRow> = Object.fromEntries(
       ...(parent ? { parent_cultivar: parent } : {}),
       evidence_level: ESTIMATE,
       ...(body ? { promotion_body_id: body } : {}),
+      market_status: PRE_DEBUT[id] ? ("pre_debut" as const) : ("on_sale" as const),
+      ...(PRE_DEBUT[id] ? { market_note: PRE_DEBUT[id] } : {}),
       created_at,
       updated_at: UPDATED,
     },
