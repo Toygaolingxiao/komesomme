@@ -22,8 +22,8 @@ Vercel → Project → **Settings → Environment Variables**。
 | `NEXT_PUBLIC_GTM_ID` | `GTM-…`（任意） | 任意 | 直连 GA4 を使うなら空。容器で GA4 を繋ぐときだけ |
 | `NEXT_PUBLIC_SENTRY_DSN` | `https://…@….ingest.sentry.io/…`（任意） | 任意 | 未設定なら SDK は無効。DSN は公開情報。相談文は送らない |
 | `SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT` | source map 用（任意） | 任意 | 無くてもエラーは届く。スタックを読みやすくするときだけ |
-| `ACCESS_LOG_ENABLED` | `true` | `true` | `false` で Supabase `access_events` 書き込みを止める |
-| `SOMME_COMMONS_SUPABASE_URL` | somme-commons プロジェクト URL | 置かない | 独立観測台への双写。未設定なら本站控えだけ残る |
+| `ACCESS_LOG_ENABLED` | `true` | `true` | `false` で somme-commons へのイベント書き込みを止める |
+| `SOMME_COMMONS_SUPABASE_URL` | somme-commons プロジェクト URL | 置かない | 米站采集の書き込み先。未設定だと独立台に新しい米站イベントが届かない |
 | `SOMME_COMMONS_PUBLISHABLE_KEY` | publishable key | 置かない | insert-only。**service_role は絶対に置かない** |
 | `RAKUTEN_APPLICATION_ID` | 楽天アプリ ID | 同左 | Item Search 用。未設定ならキーワード検索にフォールバック |
 | `RAKUTEN_ACCESS_KEY` | 楽天 accessKey | 同左 | **Server only**。2026-07-01 API 必須 |
@@ -43,7 +43,7 @@ Vercel → Project → **Settings → Environment Variables**。
 ### 1.1 观测（独立台）
 
 1. 看板は `https://ops.sommeatlas.com`。本站に `OPS_DASHBOARD_SECRET` / `OBSERVATORY_TOKEN` / `SPROUT_STATS_URL` は置かない。残っていてもコードは読まない  
-2. Production に `SOMME_COMMONS_SUPABASE_URL` と `SOMME_COMMONS_PUBLISHABLE_KEY` を置く。未設定だと独立台に新しい米站イベントが届かない  
+2. Production に `SOMME_COMMONS_SUPABASE_URL` と `SOMME_COMMONS_PUBLISHABLE_KEY` を置く。本站はここへだけ書く。未設定だと独立台に新しい米站イベントが届かない  
 3. 本站 `/ops` と `/api/ops/*` は 404。`robots.txt` は旧 URL 向けに `/ops` を Disallow したまま  
 4. commons の **service_role は観測台プロジェクトだけ**。本站・ブラウザ・チャットに出さない
 

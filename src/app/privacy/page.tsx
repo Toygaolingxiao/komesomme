@@ -91,7 +91,7 @@ export default function PrivacyPage() {
           <li>埋め込み・文章生成 API（例: Google Gemini / OpenAI）</li>
           <li>アクセス解析（Google アナリティクス。設定時は Google タグマネージャ）</li>
           <li>障害監視（Sentry。導入時）</li>
-          <li>利用イベントの保管（Supabase 上の access_events。匿名）</li>
+          <li>利用イベントの保管（匿名。SommeAtlas の共用データベース）</li>
           <li>
             アフィリエイト計測（Amazon アソシエイト、楽天、Yahoo!ショッピング公式アフィリエイト等）。特別リンクのクリックにより各社が参照元を記録することがあります。Amazon
             の取扱いは

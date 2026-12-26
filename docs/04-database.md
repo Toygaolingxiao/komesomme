@@ -117,7 +117,7 @@ Migration [`0005_access_events.sql`](../supabase/migrations/0005_access_events.s
 | `session_id` | text | ブラウザ sessionStorage の匿名 ID |
 | `meta` | jsonb | 短い属性（銘柄 id 等） |
 
-anon / authenticated は権限なし。INSERT は Next.js `POST /api/analytics/event` が service role で行う。同じ行を somme-commons の `access_events` へ `project='komesomme'`・`source_id`＝本站 uuid で双写する。看板は独立観測台が commons を読む。本站の表は控え。
+anon / authenticated は権限なし。本站の表は歴史行の残置で、新しいイベントは書かない。`POST /api/analytics/event` は somme-commons の `access_events` へ `project='komesomme'`・`source_id`＝その場で作る uuid で insert-only 書き込みする。看板は独立観測台が commons を読む。
 
 ## `yahoo_shopping_affiliate_links`（残置・未使用）
 

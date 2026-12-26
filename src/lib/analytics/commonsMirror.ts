@@ -1,19 +1,14 @@
 /**
- * Mirror one access event into somme-commons (the shared SommeAtlas
+ * Write one access event into somme-commons (the shared SommeAtlas
  * analytics table read by the independent observatory, ops.sommeatlas.com).
  *
- * Dual-write after the observatory moved to ops.sommeatlas.com (#283):
- * the site's own Supabase stays as a local backup; commons is what
- * the independent observatory reads.
+ * The rice site only collects. It does not keep a local access_events copy.
  * - Uses only the publishable key: RLS on somme-commons access_events is
  *   anon insert-only with a project whitelist, so this key cannot read.
- * - The primary row's id travels as source_id (commons id is an
- *   identity column and cannot take the site's uuid), so the one-off
- *   history import can upsert on source_id with ignore-duplicates
- *   and never double count the overlap window.
- * - Never throws: a mirror failure is logged and reported as false,
- *   the visitor-facing request still succeeds on the primary write.
- *   The observatory's freshness indicator exposes a broken mirror.
+ * - Each row gets a site-generated uuid as source_id (commons id is an
+ *   identity column and cannot take that uuid).
+ * - Never throws: a write failure is logged and reported as false.
+ *   The route then returns 502; the browser beacon ignores that.
  */
 
 export interface MirrorRow {

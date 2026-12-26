@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import { mirrorToCommons } from "@/lib/analytics/commonsMirror";
+import { persistAccessEvent } from "@/lib/analytics/persistAccessEvent";
 import { isLocalAnalyticsHost, requestHost } from "@/lib/analytics/recordPolicy";
 import { clientIpFromRequest } from "@/lib/security/clientIp";
 import { sweepStaleBuckets, takeToken } from "@/lib/security/rateLimit";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
@@ -36,10 +35,9 @@ function sanitizeMeta(input: unknown): Record<string, string | number | boolean 
 
 /**
  * Accepts anonymous product events from the browser.
- * Stores via service role; never returns stored rows.
- * Dual-writes the same row to somme-commons for the independent
- * observatory at ops.sommeatlas.com. The site table remains a
- * backup; the mirror never fails the visitor-facing request.
+ * Writes only to somme-commons (publishable insert-only).
+ * Never returns stored rows. The independent observatory at
+ * ops.sommeatlas.com reads that table.
  */
 export async function POST(request: Request) {
   if (!analyticsEnabled()) {
@@ -96,19 +94,10 @@ export async function POST(request: Request) {
     session_id: sessionId,
     meta,
   };
-  try {
-    const supabase = createAdminClient();
-    const { error } = await supabase.from("access_events").insert(row as never);
-    if (error) {
-      console.error("access_events insert failed:", error.message);
-      return NextResponse.json({ message: "store failed" }, { status: 502 });
-    }
-  } catch (cause) {
-    console.error("access_events unavailable:", cause);
+  const stored = await persistAccessEvent(row);
+  if (!stored.ok) {
     return NextResponse.json({ message: "store failed" }, { status: 502 });
   }
-
-  await mirrorToCommons(row);
 
   return NextResponse.json({ ok: true });
 }

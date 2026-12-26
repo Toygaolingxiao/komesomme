@@ -240,6 +240,7 @@
 | TS-UNIT-04 | `shopQuery` / `amazonSearchUrl` / `mercariSearchUrl` | クエリ結合・URL |
 | TS-UNIT-05 | `ops/auth` · `ops/aggregate` | 署名 cookie・JST 日次・ふるさとチャネル |
 | TS-UNIT-06 | `writeBrandQuery` | 同じ URL では history を触らない。WebKit 回数制限でも throw しない |
+| TS-UNIT-07 | `persistAccessEvent` | 匿名イベントは somme-commons にだけ書く |
 
 ---
 

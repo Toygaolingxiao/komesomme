@@ -54,7 +54,7 @@ declare global {
  * Lightweight event bus.
  * - Pushes to dataLayer for GTM/GA4 when present
  * - Mirrors custom events to gtag.js when NEXT_PUBLIC_GA_MEASUREMENT_ID is set
- * - Mirrors to Supabase access_events via /api/analytics/event
+ * - Posts to /api/analytics/event, which writes somme-commons only
  * Never blocks UI.
  */
 export function track(event: AnalyticsEvent, payload: AnalyticsPayload = {}) {

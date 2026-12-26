@@ -4,6 +4,10 @@
 
 見出し日付は発版日（`YYYY-MM-DD`）。旧版は VERSION を上げた commit 日で遡及記入。
 
+## 1.68.9 — 2026-12-27
+
+- 米站の匿名イベントは somme-commons にだけ書く。本站 `access_events` への双写はやめる。看板は引き続き `ops.sommeatlas.com`。
+
 ## 1.68.8 — 2026-12-27
 
 - 米站の内部観測台 `/ops` を退役。匿名イベントは引き続き本站 `access_events` に書き、somme-commons へ双写する。看板は `ops.sommeatlas.com`。ページ種類の漏斗・渠道・QPIS・診断は独立台側へ吸収。`OPS_DASHBOARD_SECRET` と Sprout 統計トークンは本站から外す。

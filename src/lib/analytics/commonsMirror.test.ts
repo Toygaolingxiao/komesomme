@@ -15,7 +15,7 @@ const env = {
 };
 
 describe("mirrorToCommons", () => {
-  it("posts the row with project=komesomme and source_id = primary id", async () => {
+  it("posts the row with project=komesomme and source_id = site uuid", async () => {
     const fetchImpl = vi.fn(async () => new Response(null, { status: 201 }));
     await expect(mirrorToCommons(row, env, fetchImpl as never)).resolves.toBe(true);
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];

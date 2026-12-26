@@ -83,7 +83,7 @@ KomeSomme 不是「米的数据库网站」，也不是「用 LLM 聊天荐米�
 
 **RAG 只做到检索 + 规则说明。** Corpus 是自然日语 `search_text`，不是 JSON 键名；Index 是 pgvector；Generator 极轻。这比「聊天机器人套一层米」容易测、容易回滚。
 
-**匿名面尽量小。** 0004 之后 embedding / RPC 对 anon 不可见；`access_events` 只能由 service role 写入。浏览器只拿 catalog 行。
+**匿名面尽量小。** 0004 之后 embedding / RPC 对 anon 不可见。匿名事件由本站 API 写入 somme-commons，publishable key 只能 insert。浏览器只拿 catalog 行。
 
 ### 4.2 踩过的坑
 

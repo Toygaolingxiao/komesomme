@@ -52,7 +52,7 @@ KomeSomme を一から組み立てたときの技術選定、システム設計�
 | 層 | 选型 |
 | --- | --- |
 | 托管 | Vercel Production（`komesomme.jp`） |
-| 观测 | `access_events` 双写 somme-commons；看板 `ops.sommeatlas.com`；GA4 gtag（任意）；Sentry（DSN 未设则关） |
+| 观测 | 米站只采集，事件只写 somme-commons；看板 `ops.sommeatlas.com`；GA4 gtag（任意）；Sentry（DSN 未设则关） |
 | 联盟 | 搜索 CTA + wrap；楽天隔离见 [13](./13-affiliate-compliance.md)；披露见 [15](./15-disclosure-surfaces.md) |
 | 试验 | Vitest · Playwright · `validate:rice` · CI |
 
