@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dogu",
     "/articles/furusato-december",
     "/articles/furusato-erabikata",
+    "/articles/top10-rice",
     "/articles/konohoshi",
     "/articles/yukimanten",
     "/privacy",

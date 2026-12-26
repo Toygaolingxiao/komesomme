@@ -31,6 +31,14 @@ export const READINGS: {
   category: ReadingCategoryId;
 }[] = [
   {
+    href: "/articles/top10-rice",
+    art: "/brand-art/articles/top10-rice.webp",
+    date: "2026年12月26日",
+    title: "今いちばん売れている米ランキング",
+    dek: "作付・販売・話題で見る、侍米師の10銘柄。1位はやっぱりあの米です。",
+    category: "kisetsu",
+  },
+  {
     href: "/articles/yukimanten",
     art: "/brand-art/articles/yukimanten.webp",
     date: "2026年12月18日",
