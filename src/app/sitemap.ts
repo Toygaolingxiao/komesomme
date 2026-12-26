@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles/yudai21-contest",
     "/dogu",
     "/articles/furusato-december",
+    "/articles/furusato-erabikata",
     "/articles/konohoshi",
     "/articles/yukimanten",
     "/privacy",

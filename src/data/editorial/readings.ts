@@ -55,6 +55,14 @@ export const READINGS: {
     category: "shin-hinshu",
   },
   {
+    href: "/articles/furusato-erabikata",
+    art: "/brand-art/articles/furusato-erabikata.webp",
+    date: "2026年12月26日",
+    title: "枠の残りで決める、米の返礼品の選び方",
+    dek: "大袋・定期便・産地応援。買い方の型で決める、年末の米の返礼品。",
+    category: "kisetsu",
+  },
+  {
     href: "/articles/furusato-december",
     art: "/brand-art/articles/furusato-december.webp",
     date: "2026年12月11日",
