@@ -11,6 +11,7 @@ import { wrapRakutenAffiliateUrl, rakutenSearchUrl } from "@/lib/rakuten/affilia
 import { brandI18nSearchBlob } from "@/data/rice/brandI18n";
 import { distinctReading } from "@/lib/editorial/art";
 import { isTokuA } from "@/data/rice/tokuA";
+import { riceRegistry } from "@/data/rice/registry";
 import { TokuABadge } from "@/components/rice/TokuABadge";
 import { SITE_COLUMN } from "@/components/siteChrome";
 
@@ -311,7 +312,7 @@ export function LibraryBrowser({
                   <MetricPips label="粘り" value={entry.stickiness} />
                 </div>
 
-                {shopEnabled ? (
+                {shopEnabled && riceRegistry[entry.id]?.market_status !== "pre_debut" ? (
                   <span className="relative text-left sm:text-center">
                     <a
                       href={rakutenHref(entry)}

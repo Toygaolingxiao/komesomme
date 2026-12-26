@@ -163,7 +163,8 @@ export function LibraryRiceDossier({
     prefecture: rice.prefecture,
     brand: rice.name,
   });
-  const headerShops = isShopLinksEnabled()
+  const headerShops =
+    isShopLinksEnabled() && rice.market_status !== "pre_debut"
     ? [
         { label: "Amazon", href: amazonSearchUrl(shopKeyword) },
         {

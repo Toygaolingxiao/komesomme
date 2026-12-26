@@ -203,6 +203,12 @@ for (const rice of riceProfiles) {
   if (rice.tasted_at && rice.evidence_level !== "tasted_home") {
     fail(`${label}: tasted_at set but evidence_level is ${rice.evidence_level}`);
   }
+  if (!["on_sale", "pre_debut"].includes(rice.market_status ?? "")) {
+    fail(`${label}: market_status missing/invalid (${rice.market_status})`);
+  }
+  if (rice.market_status === "pre_debut" && !rice.market_note?.trim()) {
+    fail(`${label}: pre_debut rows must carry market_note`);
+  }
   if (rice.promotion_body_id && !bodyIds.has(rice.promotion_body_id)) {
     fail(`${label}: unknown promotion_body_id ${rice.promotion_body_id}`);
   }
