@@ -2,8 +2,9 @@
  * Mirror one access event into somme-commons (the shared SommeAtlas
  * analytics table read by the independent observatory, ops.sommeatlas.com).
  *
- * Dual-write during the observatory migration (komesomme#283 P2):
- * the site's own Supabase stays primary; this copy is secondary.
+ * Dual-write after the observatory moved to ops.sommeatlas.com (#283):
+ * the site's own Supabase stays as a local backup; commons is what
+ * the independent observatory reads.
  * - Uses only the publishable key: RLS on somme-commons access_events is
  *   anon insert-only with a project whitelist, so this key cannot read.
  * - The primary row's id travels as source_id (commons id is an

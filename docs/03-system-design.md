@@ -11,7 +11,7 @@
 - **ホスティング:** Vercel（旗艦 `komesomme.jp`）
 - **データ:** Supabase（PostgreSQL、pgvector、RLS）
 - **Embedding / 返事:** Gemini（OpenAI フォールバック）。1536 次元
-- **観測:** `access_events` + `/ops`；任意で GA4 / Sentry
+- **観測:** 本站 `access_events` に書き、somme-commons へ双写。看板は独立観測台 `ops.sommeatlas.com`。任意で GA4 / Sentry
 - **試験:** Vitest + Playwright（CI）
 
 チャートは HTML/CSS と Motion。座標推薦はクライアントだけ。相談の短い返事だけ Gemini / OpenAI が書く。
@@ -33,15 +33,12 @@ src/
 │   ├── api/rice/semantic-recommend/  # 意味検索
 │   ├── api/rice/shop-links/          # 購入 URL 解決（楽天 item 等）
 │   ├── api/rice/rakuten-item/        # 楽天商品（RakutenOffer 専用）
-│   ├── ops/                          # 内部观测台（密钥门禁・noindex）
-│   ├── api/analytics/event/          # 匿名 access_events
-│   └── api/ops/                      # login / logout / summary
+│   └── api/analytics/event/          # 匿名 access_events（commons 双写）
 ├── components/
 │   ├── SiteHeader.tsx                # 共通頂栏（副題は常に「侍米師」／読み じべいし）
 │   ├── ShopLinksStrip.tsx            # 通販 / ふるさと納税タグ＋軟色カプセル
 │   ├── FlavorMatrix.tsx
 │   ├── analytics/                    # GTM + page_view
-│   ├── ops/                          # OpsDashboard / OpsLoginForm
 │   ├── library/
 │   ├── editorial/                    # 特集・産地の誌面（CollectionView / PrefectureView / PrefectureMap）
 │   └── matrix/
@@ -101,7 +98,7 @@ Browser → fetchRiceCatalog → calculateMatrixDisplayPoint
 - ベクトル比較は必ず `embedding_model` で絞る
 - 公開 URL の相談 API は `guardSemanticRecommend`（kill switch + レート制限）
 - 匿名 UI イベントは `POST /api/analytics/event` → `access_events`（anon は SELECT 不可）
-- 内部观测台 `/ops` のみ service_role で `access_events` を集計。`OPS_DASHBOARD_SECRET` 未設定なら 404
+- 本站に観測台 UI は置かない。`/ops` は 404。集計は `ops.sommeatlas.com` が somme-commons を読む
 
 ## 6. 旧 URL（1 ホップ）
 

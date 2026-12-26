@@ -59,11 +59,11 @@
 
 **1.0 前に入ったもの:** 相談 API のレート制限と kill switch、本番デプロイ（Vercel / `komesomme.jp`）、RLS 0004、匿名 `access_events`、GA4 gtag（測定 ID は env）、Sentry SDK（DSN は env）、法務草案、Vitest / Playwright / CI、購入タグ UI、編集発見。
 
-**1.x で入ったもの:** `/pair` 十面、百科の合稿と公式 URL（0013）、旧 URL の 1 ホップ 308、共有カード、`/about`、地図の短い強調。
+**1.x で入ったもの:** `/pair` 十面、百科の合稿と公式 URL（0013）、旧 URL の 1 ホップ 308、共有カード、`/about`、地図の短い強調。観測は独立台へ移し、本站 `/ops` は置かない。
 
 **運用で見る（チケットにしない。週 30 分は 20 §6.3）:** Affiliate 成果突合、GSC インデックス、Sentry に新しい issue があれば当週処理。
 
-**まだ作っていない（20 §4.0）:** `/compare`、`/ops` の page_type 漏斗。
+比較页と页型漏斗はすでに入っている。页型は独立観測台で見る。次に何をするかは 20 §4.0。
 
 **近端やらない:** お気に入り・履歴・Auth、PWA、PA-API を主線にする、第二条 Somme。
 

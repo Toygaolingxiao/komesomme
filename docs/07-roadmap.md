@@ -8,7 +8,7 @@
 | 1.0 門禁の記録 | [11-launch-checklist.md](./11-launch-checklist.md) |
 | **1.x で次に作るもの** | [20-growth-plan.md](./20-growth-plan.md) §4.0 |
 | 進め方 | [25-dev-playbook.md](./25-dev-playbook.md) |
-| 計測イベント | `src/lib/analytics/` · 内部 `/ops` · GA4（`NEXT_PUBLIC_GA_MEASUREMENT_ID`） |
+| 計測イベント | `src/lib/analytics/` · 独立観測台 `ops.sommeatlas.com` · GA4（`NEXT_PUBLIC_GA_MEASUREMENT_ID`） |
 
 ## 完了したフェーズ（要約）
 

@@ -1,5 +1,4 @@
 import { readLandingAttribution } from "@/lib/analytics/attribution";
-import { isOpsPath } from "@/lib/ops/paths";
 
 const SESSION_KEY = "km_sid";
 
@@ -31,7 +30,6 @@ export function recordAccess(
 ) {
   if (typeof window === "undefined") return;
   const resolved = cleanPath(path ?? window.location.pathname);
-  if (isOpsPath(resolved)) return;
 
   const body = JSON.stringify({
     event: event.slice(0, 64),

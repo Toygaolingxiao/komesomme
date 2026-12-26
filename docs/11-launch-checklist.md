@@ -105,7 +105,7 @@ P0 公開ブロッカー → P1 公開直後必須 → P2 成長・深化
 | P1-1a | 楽天アフィリエイト: 検索 URL にアフィパラメータ | 管理画面でクリックまたは遷移が確認できる | **コード済** `wrapRakutenAffiliateUrl` + `NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID` |
 | P1-1b | Amazon アソシエイト | タグ付き検索 URL + 第 5 条定型文。未契約なら UI から外す | **コード済** `amazonSearchUrl` + `AMAZON_ASSOCIATE_DISCLOSURE` |
 | P1-1c | Yahoo! / さとふるの ValueCommerce | — | **廃止**（2026-09）。VC 再申請しない。Yahoo は公式短鎖 / プレーン検索。記録は [17-valuecommerce-reapply.md](./17-valuecommerce-reapply.md) |
-| P1-1d | `track(rakuten_click|…)` とアフィ管理画面の突合方法を文書化 | 週次で「クリック vs 成果」を見られる | `/ops` と各社管理画面 |
+| P1-1d | `track(rakuten_click|…)` とアフィ管理画面の突合方法を文書化 | 週次で「クリック vs 成果」を見られる | 独立観測台と各社管理画面 |
 | P1-1e | 楽天 Item Search + クレジット | href のみ（商品名・価格は出さない）。公式クレジット表示 | **コード済** `shop-links` + `src/lib/rakuten/credit.ts`。隔離の次段は [13](./13-affiliate-compliance.md) §4 |
 | P1-1f | メルカリ検索アフィ | 通販 4 本目が `jp.mercari.com/search?…&afid=` | **コード済** 0.14.1。本番は `NEXT_PUBLIC_MERCARI_AFID`（[14](./14-affiliate-programs.md) §5） |
 
@@ -114,7 +114,7 @@ P0 公開ブロッカー → P1 公開直後必須 → P2 成長・深化
 | ID | タスク | Done 条件 | 主な場所 |
 | --- | --- | --- | --- |
 | P1-2a | GTM または GA4（または Vercel Analytics + 同等）を本番に埋設 | `dataLayer` イベントがレポートに出る | **コード済** `GaSnippet` + SPA `page_view`。測定 ID `G-YS0M3YF38P` を Vercel Production に入れる。GTM は使わない |
-| P1-2b | 必須イベントのダッシュボード: map / detail / purchase_* / language_search | 初週の CVR 概算が取れる | **内部完了** `/ops`（`OPS_DASHBOARD_SECRET`）。GA4 看板は P1-2a 後 |
+| P1-2b | 必須イベントのダッシュボード: map / detail / purchase_* / language_search | 初週の CVR 概算が取れる | **内部完了** 独立観測台 `ops.sommeatlas.com`。GA4 看板は P1-2a 後 |
 | P1-2c | 本番では `console.debug` に依存しない | ユーザー向けコンソールが静か | `src/lib/analytics/` |
 
 ### P1-3. エラー監視

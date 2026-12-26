@@ -207,11 +207,11 @@
 #### TS-ANALYTICS-01
 - analytics API を route mock で 500 にしてもホーム操作可能
 
-#### TS-OPS-01 `/ops` は未認証の公開ランディングにしない
-- 秘密未設定 → 404。設定時 → login へリダイレクト。ダッシュボード生 HTML を返さない
+#### TS-OPS-01 `/ops` は退役済みで 404
+- `/ops`・`/ops/login`・`/api/ops/summary` は 404
 - **自動:** `e2e/ops.spec.ts`
 
-#### TS-OPS-02 `robots.txt` が `/ops` を Disallow
+#### TS-OPS-02 `robots.txt` が旧 `/ops` を Disallow
 
 #### TS-OPS-03 `sitemap.xml` に `/ops` を含めない
 
