@@ -113,6 +113,7 @@ export function ComparisonTable({
                         <span className="ml-1.5 text-[var(--km-accent)]">いちばん近い</span>
                       ) : null}
                     </span>
+                    {row.rice.market_status === "pre_debut" ? null : (
                     <a
                       href={shopHref(row.rice)}
                       target="_blank"
@@ -121,6 +122,7 @@ export function ComparisonTable({
                     >
                       お店で価格を見る
                     </a>
+                    )}
                     <RowShopExpand rice={row.rice} />
                   </th>
                   <td className="px-2 py-4 align-top">

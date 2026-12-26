@@ -39,6 +39,13 @@ export type EvidenceLevel =
   | "official_estimate"
   | "unverified";
 
+/**
+ * Whether the rice is in general retail circulation. pre_debut rows are
+ * catalogue-only: no shop links anywhere (ShopLinksStrip renders the
+ * debut note instead). Set in src/data/rice/registry.ts.
+ */
+export type MarketStatus = "on_sale" | "pre_debut";
+
 export type RiceProfileV2 = {
   id: string;
   name: string;
@@ -120,6 +127,9 @@ export type RiceProfileV2 = {
   tasted_at?: string;
   /** Promotion body id (src/data/rice/promotionBodies.ts), if verified. */
   promotion_body_id?: string;
+  market_status?: MarketStatus;
+  /** Reader-facing debut/sales note, shown instead of shop links. */
+  market_note?: string;
   /** ISO date the row entered the catalogue (earliest verifiable date). */
   created_at?: string;
   /** ISO date of the last registry review of this row. */

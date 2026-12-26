@@ -3,7 +3,6 @@ import Link from "next/link";
 import { LegalShell } from "@/components/LegalPage";
 import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
-import { DoguAmazonLink } from "@/components/editorial/DoguAmazonLink";
 import { FOCUS } from "@/components/matrix/shared";
 
 const TITLE = "雪若丸の子、ゆきまんてん――山形の日常米が新しくなる";
@@ -205,9 +204,6 @@ export default function YukimantenArticlePage() {
       <h2 className={H2}>どこで買えるか</h2>
       <p>
         2026年産は約130トンと少なく、県内の一部店舗が中心です。2027年秋の正式デビューで作付が約700haまで広がれば、手に取る機会も増えるはずです。
-      </p>
-      <p>
-        <DoguAmazonLink item="yukimanten" query="ゆきまんてん 米 山形県産 白米" />
       </p>
       <p>
         銘柄の詳細と味わいの位置は

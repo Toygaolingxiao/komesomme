@@ -29,6 +29,8 @@ export const riceProfiles: RiceProfileV2[] = deduped.map((rice) => {
     evidence_level: meta.evidence_level,
     tasted_at: meta.tasted_at,
     promotion_body_id: meta.promotion_body_id,
+    market_status: meta.market_status,
+    market_note: meta.market_note,
     created_at: meta.created_at,
     updated_at: meta.updated_at,
   };
