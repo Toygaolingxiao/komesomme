@@ -197,7 +197,7 @@ export default function FurusatoDecemberArticlePage() {
         <Link href="/shindan" className={LINK}>
           侍米師の米診断
         </Link>
-        をどうぞ。締切は12月31日。今夜のうちに一袋、決めてしまいましょう。
+        をどうぞ。締切は12月31日。買い方の型から決めるなら、<Link href="/articles/furusato-erabikata" className={LINK}>枠の残りで決める、米の返礼品の選び方</Link>もどうぞ。今夜のうちに一袋、決めてしまいましょう。
       </p>
     </LegalShell>
   );
