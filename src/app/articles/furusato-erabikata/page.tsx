@@ -118,7 +118,7 @@ export default function FurusatoErabikataArticlePage() {
   const yukimanten = findRiceProfile("yukimanten");
   return (
     <LegalShell title={TITLE}>
-      <ReadingCategoryTag category="kisetsu" />
+      <ReadingCategoryTag category="kaikata" />
       <p className="text-[12px] text-[var(--km-muted)]">2026年12月26日</p>
 
       <figure>

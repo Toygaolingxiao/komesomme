@@ -4,7 +4,7 @@ import {
   type ReadingCategoryId,
 } from "@/data/editorial/readings";
 
-/** Article-page label: which 読み物 category this piece belongs to. */
+/** Article-page label: which 読みもの category this piece belongs to. */
 export function ReadingCategoryTag({ category }: { category: ReadingCategoryId }) {
   return (
     <p className="text-[12px] text-[var(--km-muted)]">
@@ -12,7 +12,7 @@ export function ReadingCategoryTag({ category }: { category: ReadingCategoryId }
         href="/discover#reading"
         className="rounded-full border border-[var(--km-border)] bg-[var(--km-surface-warm)] px-2.5 py-1 font-medium text-[var(--km-brown)]"
       >
-        読み物・{readingCategoryLabel(category)}
+        読みもの・{readingCategoryLabel(category)}
       </Link>
     </p>
   );

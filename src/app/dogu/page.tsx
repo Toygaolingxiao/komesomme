@@ -129,7 +129,7 @@ const ITEMS = [
 export default function DoguPage() {
   return (
     <LegalShell title={TITLE}>
-      <ReadingCategoryTag category="dogu" />
+      <ReadingCategoryTag category="kaikata" />
       <figure>
         <EditorialArt
           src="/brand-art/articles/dogu.webp"

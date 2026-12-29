@@ -78,7 +78,7 @@ export default function FurusatoDecemberArticlePage() {
   const deadline = furusatoDeadline();
   return (
     <LegalShell title={TITLE}>
-      <ReadingCategoryTag category="kisetsu" />
+      <ReadingCategoryTag category="kaikata" />
       <p className="text-[12px] text-[var(--km-muted)]">2026年12月11日（12月26日更新）</p>
 
       <figure>

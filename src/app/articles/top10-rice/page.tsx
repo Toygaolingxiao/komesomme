@@ -181,7 +181,7 @@ function Bar({ label, value, display }: { label: string; value: number; display:
 export default function Top10RiceArticlePage() {
   return (
     <LegalShell title={TITLE}>
-      <ReadingCategoryTag category="kisetsu" />
+      <ReadingCategoryTag category="kaikata" />
       <p className="text-[12px] text-[var(--km-muted)]">2026年12月26日</p>
 
       <figure>

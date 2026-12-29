@@ -1,5 +1,7 @@
 import { TransitionLink } from "@/components/editorial/TransitionLink";
 import { SteamMark } from "@/components/brand/EditorialMarks";
+import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
+import { COLLECTION_CATEGORIES } from "@/data/editorial/readings";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { FOCUS } from "@/components/matrix/shared";
 import { READING_COLUMN, SITE_COLUMN } from "@/components/siteChrome";
@@ -25,6 +27,9 @@ export function CollectionView({
       <div className={`${SITE_COLUMN} pt-4`}>
         <header>
           <SteamMark className="h-7 w-7" />
+          <div className="mt-4">
+            <ReadingCategoryTag category={COLLECTION_CATEGORIES[collection.slug] ?? "shokutaku"} />
+          </div>
           <p className="mt-3 text-[12px] text-[var(--km-muted)]">
             {`公開 ${collectionDateDisplay(collection.dateLabel)}`}
             {collection.updatedLabel ? (

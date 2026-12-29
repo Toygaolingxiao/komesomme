@@ -9,8 +9,8 @@ import { FOCUS } from "@/components/matrix/shared";
 import { SITE_COLUMN } from "@/components/siteChrome";
 import { riceProfiles } from "@/data/rice/catalog";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
-import { collectionsForIndex } from "@/lib/editorial/collections";
-import { latestReadings } from "@/lib/editorial/readings";
+import { allCollections } from "@/lib/editorial/collections";
+import { allStories, pickStories } from "@/lib/editorial/stories";
 import { pickTodaysBowl } from "@/lib/editorial/todaysBowl";
 import { isDiagnosisEnabled } from "@/lib/diagnosis/enabled";
 import { DIAGNOSIS_COPY } from "@/lib/diagnosis/questions";
@@ -42,7 +42,7 @@ export const revalidate = 600;
 export default function HomePage() {
   const entries = encyclopediaManifest();
   const knownIds = new Set(entries.map((row) => row.id));
-  const collections = collectionsForIndex(knownIds).slice(0, 3);
+  const stories = pickStories(allStories(allCollections(knownIds)), 5);
   const bowl = pickTodaysBowl(entries);
 
   return (
@@ -52,8 +52,7 @@ export default function HomePage() {
       <HomeMasthead
         brandCount={riceProfiles.length}
         bowl={bowl}
-        readings={latestReadings(3)}
-        collections={collections}
+        stories={stories}
       />
 
       {/* The map keeps one full screen of its own on desktop. */}

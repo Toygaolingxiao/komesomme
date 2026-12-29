@@ -1,5 +1,4 @@
 import { READINGS } from "@/data/editorial/readings";
-import { jstDateKey } from "@/lib/editorial/jst";
 
 export type Reading = (typeof READINGS)[number];
 
@@ -19,20 +18,4 @@ export function readingFreshness(date: string): number {
   // The update carries no year, so an earlier month means it crossed New Year.
   const updatedYear = updatedMonth < month ? year + 1 : year;
   return Date.UTC(updatedYear, updatedMonth - 1, Number(match[5]));
-}
-
-/**
- * Newest readings first. Ties keep the hand-set order of READINGS.
- * Seasonal pieces drop out after their `featureUntil` day in Tokyo.
- */
-export function latestReadings(
-  count: number,
-  rows: Reading[] = READINGS,
-  now: Date | number = Date.now()
-): Reading[] {
-  const today = jstDateKey(now);
-  return rows
-    .filter((row) => !row.featureUntil || today <= row.featureUntil)
-    .sort((a, b) => readingFreshness(b.date) - readingFreshness(a.date))
-    .slice(0, count);
 }

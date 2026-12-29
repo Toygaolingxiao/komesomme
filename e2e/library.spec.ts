@@ -53,18 +53,23 @@ test.describe("TS-LIBRARY", () => {
     await expect(
       page.getByRole("navigation", { name: "主要ナビ" }).getByRole("button", { name: "ピックアップ" })
     ).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "特集" })).toBeVisible();
-    await expect(page.locator("#collections")).toBeVisible();
+    const reading = page.locator("#reading");
+    await expect(reading.getByRole("heading", { level: 2, name: "読みもの" })).toBeVisible();
+    await expect(reading.locator('a[href^="/articles/"]').first()).toBeVisible();
+    await expect(reading.locator('a[href^="/collections/"]').first()).toBeVisible();
 
-    // The header ピックアップ menu lists the collections and reaches one.
-    await page
-      .getByRole("navigation", { name: "主要ナビ" })
-      .getByRole("button", { name: "ピックアップ" })
-      .click();
-    await page
-      .getByRole("navigation", { name: "主要ナビ" })
-      .getByRole("link", { name: "令和7年産 特Aの銘柄" })
-      .click();
+    // The header ピックアップ menu lists a few current stories and reaches one.
+    const nav = page.getByRole("navigation", { name: "主要ナビ" });
+    await nav.getByRole("button", { name: "ピックアップ" }).click();
+    await expect(nav.getByRole("link", { name: "すべて見る" })).toHaveAttribute("href", "/discover#reading");
+    const first = nav.locator("ul li a").first();
+    const target = await first.getAttribute("href");
+    await first.click();
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    await page.goto("/discover#collections", { waitUntil: "domcontentloaded" });
+    await reading.locator('a[href="/collections/toku-a"]').click();
     await expect(page).toHaveURL(/\/collections\/toku-a/);
     await expect(
       page.getByRole("heading", { level: 1, name: "令和7年産 特Aの銘柄" })

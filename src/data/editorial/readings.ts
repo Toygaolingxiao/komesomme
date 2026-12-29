@@ -1,26 +1,39 @@
-export type ReadingCategoryId = "shin-hinshu" | "kisetsu" | "dogu";
+export type ReadingCategoryId = "shokutaku" | "shin-hinshu" | "kaikata";
 
+/** Shelves of the shared 読みもの index (articles and collections). */
 export const READING_CATEGORIES: {
   id: ReadingCategoryId;
   label: string;
   note: string;
 }[] = [
   {
+    id: "shokutaku",
+    label: "季節と食卓",
+    note: "旬のおかずや食べ方に合わせて、銘柄を並べています。",
+  },
+  {
     id: "shin-hinshu",
-    label: "新品種を追う",
+    label: "新品種",
     note: "新しく生まれた品種の来歴と、産地での広がり方を見ます。",
   },
   {
-    id: "kisetsu",
-    label: "季節と買い方",
-    note: "旬の時期に合わせた選び方と、買い方の案内です。",
-  },
-  {
-    id: "dogu",
-    label: "道具と台所",
-    note: "炊く・保存する道具と、台所まわりの選び方です。",
+    id: "kaikata",
+    label: "買い方と道具",
+    note: "売れている米や返礼品の選び方、炊く・保存する道具の案内です。",
   },
 ];
+
+/** Which shelf each collection sits on. */
+export const COLLECTION_CATEGORIES: Record<string, ReadingCategoryId> = {
+  yakizakana: "shokutaku",
+  "jugatsu-wase": "shokutaku",
+  "shio-musubi": "shokutaku",
+  "bento-cold": "shokutaku",
+  shinmai: "shokutaku",
+  nabe: "shokutaku",
+  "toku-a": "shokutaku",
+  "furusato-nozei": "kaikata",
+};
 
 export const READINGS: {
   href: string;
@@ -38,7 +51,7 @@ export const READINGS: {
     date: "2026年12月26日",
     title: "今いちばん売れている米ランキング",
     dek: "作付・販売・話題で見る、侍米師の10銘柄。1位はやっぱりあの米です。",
-    category: "kisetsu",
+    category: "kaikata",
   },
   {
     href: "/articles/yukimanten",
@@ -70,7 +83,7 @@ export const READINGS: {
     date: "2026年12月26日",
     title: "枠の残りで決める、米の返礼品の選び方",
     dek: "大袋・定期便・産地応援。買い方の型で決める、年末の米の返礼品。",
-    category: "kisetsu",
+    category: "kaikata",
     featureUntil: "2026-12-31",
   },
   {
@@ -79,7 +92,7 @@ export const READINGS: {
     date: "2026年12月11日（12月26日更新）",
     title: "12月、ふるさと納税の米ランキング",
     dek: "返礼品の米を、産地の顔ぶれと味の見立てで八銘柄並べました。",
-    category: "kisetsu",
+    category: "kaikata",
     featureUntil: "2026-12-31",
   },
   {
@@ -88,7 +101,7 @@ export const READINGS: {
     date: "2026年12月11日",
     title: "米まわりの道具",
     dek: "炊飯器から米びつまで、米の味を落とさない道具を八点選びました。",
-    category: "dogu",
+    category: "kaikata",
   },
 ];
 

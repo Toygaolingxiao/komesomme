@@ -75,9 +75,9 @@ test.describe("TS-MOBILE", () => {
 
   test("TS-LIBRARY-07 discover collection thumbs stay compact", async ({ page }) => {
     await page.goto("/discover");
-    const collections = page.locator("#collections");
+    const collections = page.locator("#reading");
     await expect(collections.getByText("新米のころ")).toBeVisible();
-    // Featured row uses the wide figure; assert the list-row thumbs only.
+    // The lead story sits outside the lists; assert the list-row thumbs only.
     const img = collections.locator("ul li img").first();
     await expect(img).toBeVisible();
     const box = await img.boundingBox();

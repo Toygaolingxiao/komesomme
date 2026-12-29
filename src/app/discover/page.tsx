@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { DiscoverChrome } from "@/components/editorial/DiscoverChrome";
-import { CollectionsIndex } from "@/components/editorial/CollectionsIndex";
 import { ReadingIndex } from "@/components/editorial/ReadingIndex";
 import { EditorialArtPreloads } from "@/components/editorial/EditorialArtPreloads";
-import { artThumbSrc } from "@/lib/editorial/artThumb";
 import { PageMasthead } from "@/components/editorial/PageMasthead";
 import { CalendarMark } from "@/components/brand/EditorialMarks";
 import { TodaysBowl } from "@/components/editorial/TodaysBowl";
@@ -13,8 +11,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
 import { PAIRING_PAGES } from "@/data/editorial/pairings";
-import { collectionArtSrc, resolveBrandArt } from "@/lib/editorial/art";
-import { collectionsForIndex } from "@/lib/editorial/collections";
+import { allCollections } from "@/lib/editorial/collections";
+import { allStories, pickStories } from "@/lib/editorial/stories";
 import { pickTodaysBowl } from "@/lib/editorial/todaysBowl";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
 
@@ -27,7 +25,7 @@ const TRAIL = [
 export const revalidate = 600;
 
 const DISCOVER_DESCRIPTION =
-  "きょうの三銘柄と旬の特集。日付と食卓の場面で入れ替わる、侍米師のピックアップです。";
+  "旬の食べ方、新しい品種、米の買い方を読む侍米師のピックアップ。日替わりのきょうの三銘柄も載せています。";
 
 export const metadata: Metadata = {
   title: "ピックアップ",
@@ -53,32 +51,18 @@ export default function DiscoverPage() {
   const entries = encyclopediaManifest();
   const knownIds = new Set(entries.map((row) => row.id));
   const bowl = pickTodaysBowl(entries);
-  const collections = collectionsForIndex(knownIds);
-  const preloadHrefs = [
-    ...bowl
-      .map((row) => resolveBrandArt(row.id, row.region, row.prefecture)?.src)
-      .filter((src): src is string => Boolean(src))
-      .map(artThumbSrc),
-    ...collections
-      .slice(0, 2)
-      .map((row) => collectionArtSrc(row.artFile))
-      .filter(Boolean),
-  ] as string[];
+  const stories = allStories(allCollections(knownIds));
+  const preloadHrefs = pickStories(stories, 1).flatMap((s) => (s.art ? [s.art] : []));
 
   return (
     <main className="min-h-[100dvh] w-full min-w-0 text-[var(--km-ink)]">
       <JsonLd data={breadcrumbListLd(TRAIL)} />
-      {collections.length > 0 ? (
-        <JsonLd
-          data={itemListLd({
-            name: "特集",
-            items: collections.map((row) => ({
-              name: row.title,
-              path: `/collections/${row.slug}`,
-            })),
-          })}
-        />
-      ) : null}
+      <JsonLd
+        data={itemListLd({
+          name: "読みもの",
+          items: stories.map((row) => ({ name: row.title, path: row.href })),
+        })}
+      />
       {PAIRING_PAGES.length > 0 ? (
         <JsonLd
           data={itemListLd({
@@ -96,26 +80,22 @@ export default function DiscoverPage() {
         crumbs={TRAIL}
         mark={<CalendarMark className="h-8 w-8" />}
         title="ピックアップ"
-        lede="日付と旬で入れ替わる、きょうの銘柄、特集、読み物です。"
+        lede="旬と食卓の読みもの、日替わりのきょうの銘柄を集めています。"
         art={null}
       />
 
       <div className="pb-16 sm:pb-20">
         <div className="mt-10">
+          <ReadingIndex stories={stories} />
+        </div>
+
+        <div className="mt-16 border-t border-[var(--km-border)] pt-12">
           <TodaysBowl items={bowl} />
         </div>
 
         <DiscoverPairTeaser />
 
         <DiscoverPrefectureTeaser />
-
-        <div className="mt-14 border-t border-[var(--km-border)] pt-12">
-          <CollectionsIndex collections={collections} embedded />
-        </div>
-
-        <div className="mt-14 border-t border-[var(--km-border)] pt-12">
-          <ReadingIndex />
-        </div>
       </div>
 
       <SiteFooter />

@@ -2,21 +2,18 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { BrandThumb } from "@/components/editorial/BrandThumb";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
-import {
-  EditorialBowlLink,
-  EditorialCollectionLink,
-} from "@/components/editorial/EditorialTrackLinks";
+import { EditorialBowlLink } from "@/components/editorial/EditorialTrackLinks";
+import { StoryArt, StoryLink, StoryMeta } from "@/components/editorial/StoryLink";
 import { TransitionLink } from "@/components/editorial/TransitionLink";
 import { FOCUS } from "@/components/matrix/shared";
 import { SITE_COLUMN } from "@/components/siteChrome";
-import { collectionDateDisplay, type EditorialCollection } from "@/data/editorial/collections";
 import { HOME_MASTHEAD_ART } from "@/data/editorial/artManifest";
 import { HOME_DISHES } from "@/data/editorial/homeDishes";
 import { PAIRING_PAGES } from "@/data/editorial/pairings";
-import { collectionArtSrc, pairingArtSrc } from "@/lib/editorial/art";
+import { readingCategoryLabel } from "@/data/editorial/readings";
+import { pairingArtSrc } from "@/lib/editorial/art";
 import { artViewTransitionName } from "@/lib/editorial/artTransition";
-import { collectionLatestLabel } from "@/lib/editorial/collections";
-import type { Reading } from "@/lib/editorial/readings";
+import type { Story } from "@/lib/editorial/stories";
 import type { RiceEncyclopediaManifestEntry } from "@/types/riceEncyclopedia";
 
 const SECTION_TITLE =
@@ -32,14 +29,14 @@ const THUMB = "aspect-[3/2] w-full rounded-[3px]";
 export function HomeMasthead({
   brandCount,
   bowl,
-  readings,
-  collections,
+  stories,
 }: {
   brandCount: number;
   bowl: RiceEncyclopediaManifestEntry[];
-  readings: Reading[];
-  collections: EditorialCollection[];
+  stories: Story[];
 }) {
+  const [lead, ...moreStories] = stories;
+
   return (
     <div data-home-masthead className={`${SITE_COLUMN} pb-14 lg:pb-20`}>
       <div className="flex flex-col-reverse lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
@@ -106,7 +103,7 @@ export function HomeMasthead({
         </ul>
       </section>
 
-      <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-3 lg:gap-12">
+      <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-14">
         <section aria-labelledby="home-bowl">
           <SectionHead id="home-bowl" title="きょうの三銘柄" href="/library" more="すべての銘柄" />
           <Rows>
@@ -132,59 +129,51 @@ export function HomeMasthead({
           </Rows>
         </section>
 
-        <section aria-labelledby="home-readings">
-          <SectionHead id="home-readings" title="新しい読みもの" href="/discover" more="読みもの一覧" />
-          <Rows>
-            {readings.map((row) => (
-              <li key={row.href}>
-                <TransitionLink href={row.href} className={ROW}>
-                  <EditorialArt src={row.art} alt="" className={THUMB} sizes="6rem" />
-                  <RowCopy meta={row.date} title={row.title} note={row.dek} />
-                </TransitionLink>
+        {lead ? (
+          <section aria-labelledby="home-readings">
+            <SectionHead
+              id="home-readings"
+              title="読みもの"
+              href="/discover#reading"
+              more="すべて見る"
+            />
+            <ul className="mt-3 grid border-t border-[var(--km-border)] md:grid-cols-2 md:gap-x-8">
+              <li className="border-b border-[var(--km-border)] py-4 md:row-span-4 md:border-b-0">
+                <StoryLink story={lead} className={`group block ${FOCUS}`}>
+                  <StoryArt story={lead} className={THUMB} sizes="(min-width: 768px) 28rem, 100vw" />
+                  <span className="mt-4 block">
+                    <StoryMeta story={lead} label={readingCategoryLabel(lead.category)} />
+                    <span className="mt-1 block font-serif text-[1.4rem] font-semibold leading-snug tracking-tight text-[var(--km-ink)] group-hover:text-[var(--km-brown)]">
+                      {lead.title}
+                    </span>
+                    <span className="mt-2 block text-[14px] leading-relaxed text-[var(--km-ink-soft)]">
+                      {lead.dek}
+                    </span>
+                  </span>
+                </StoryLink>
               </li>
-            ))}
-          </Rows>
-        </section>
-
-        <section aria-labelledby="home-collections">
-          <SectionHead
-            id="home-collections"
-            title="特集"
-            href="/discover#collections"
-            more="特集の一覧"
-          />
-          <Rows>
-            {collections.map((row) => {
-              const src = collectionArtSrc(row.artFile);
-              return (
-                <li key={row.slug}>
-                  <EditorialCollectionLink
-                    href={`/collections/${row.slug}`}
-                    slug={row.slug}
-                    className={ROW}
-                  >
-                    {src ? (
-                      <EditorialArt
-                        src={src}
-                        alt=""
-                        className={THUMB}
-                        sizes="6rem"
-                        transitionName={artViewTransitionName("collection", row.slug)}
-                      />
-                    ) : (
-                      <span aria-hidden className={`${THUMB} block bg-[var(--km-surface-warm)]`} />
-                    )}
-                    <RowCopy
-                      meta={collectionDateDisplay(collectionLatestLabel(row))}
-                      title={row.title}
-                      note={row.dek}
-                    />
-                  </EditorialCollectionLink>
+              {moreStories.map((story) => (
+                <li
+                  key={story.href}
+                  className="border-b border-[var(--km-border)] last:border-b-0 md:col-start-2"
+                >
+                  <StoryLink story={story} className={ROW}>
+                    <StoryArt story={story} className={THUMB} sizes="6rem" />
+                    <span className="min-w-0">
+                      <StoryMeta story={story} />
+                      <span className="mt-0.5 block font-serif text-[1.05rem] font-semibold leading-snug text-[var(--km-ink)] group-hover:text-[var(--km-brown)]">
+                        {story.title}
+                      </span>
+                      <span className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--km-ink-soft)]">
+                        {story.dek}
+                      </span>
+                    </span>
+                  </StoryLink>
                 </li>
-              );
-            })}
-          </Rows>
-        </section>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </div>
   );

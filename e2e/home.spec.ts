@@ -122,10 +122,8 @@ test.describe("TS-HOME Desktop map & rail", () => {
     const masthead = page.locator("[data-home-masthead]");
     await expect(masthead.getByRole("link", { name: /^カレー/ })).toBeInViewport();
     await expect(masthead.locator('a[href^="/pair/"]')).toHaveCount(6);
-    for (const name of ["きょうの三銘柄", "新しい読みもの", "特集"]) {
-      const rows = masthead.getByRole("region", { name }).locator("li");
-      await expect(rows).toHaveCount(3);
-    }
+    await expect(masthead.getByRole("region", { name: "きょうの三銘柄" }).locator("li")).toHaveCount(3);
+    await expect(masthead.getByRole("region", { name: "読みもの" }).locator("li")).toHaveCount(5);
     await expect(page.locator("#matrix")).not.toBeInViewport();
   });
 

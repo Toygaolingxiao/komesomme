@@ -6,14 +6,14 @@
 
 - [味わいの地図（トップページ）](https://komesomme.jp/): 銘柄を味わいの座標に置いた地図です。甘み・硬さ・粘りの位置関係から銘柄を探せます。言葉で相談すると、近い銘柄と理由を返す「侍米師への相談」もここにあります。
 - [銘柄ライブラリ](https://komesomme.jp/library): 事典に載っている銘柄の一覧です。各銘柄のページは `https://komesomme.jp/library/{銘柄ID}` です。
-- [見つける](https://komesomme.jp/discover): きょうの三銘柄と、季節の特集の一覧です。`/collections` はこちらへ転送されます。
+- [見つける](https://komesomme.jp/discover): 読みものの一覧と、きょうの三銘柄です。`/collections` はこちらへ転送されます。
 - [料理で選ぶ](https://komesomme.jp/pair): カレー、刺身、丼ものなど、料理ごとに合う銘柄を理由つきで並べます。各料理のページは `https://komesomme.jp/pair/{料理ID}` です（例: [カレー](https://komesomme.jp/pair/curry)）。
 - [銘柄くらべ](https://komesomme.jp/compare): 二つの銘柄を、甘みや粒立ちなどの指標で並べて比べます。自由に二つ選ぶ道具と、手書きの比較ページがあります。手書きのページは `https://komesomme.jp/compare/{比較ID}` です（例: [ゆめぴりかとミルキークイーン](https://komesomme.jp/compare/yumepirika-vs-milky-queen)）。
 - [侍米師の米診断](https://komesomme.jp/shindan): 食卓、いつもの米、ご飯の好みの三つに答えると、今日の相棒米を本命・対抗・穴で出します。結果の共有リンクは `https://komesomme.jp/shindan/r/{コード}` です。
 - [産地から選ぶ](https://komesomme.jp/prefectures): 都道府県ごとの銘柄です。各県のページは `https://komesomme.jp/prefectures/{県ID}` です。
 - [味わい評価の考え方](https://komesomme.jp/ratings): 甘み・粘り・粒立ちなど12の指標が何を測り、どう付けているかの説明です。日本穀物検定協会の食味ランキング（特Aなど）とは別の物差しです。
-- [特集](https://komesomme.jp/discover#collections): 「新米のころ」など、旬や使い方で銘柄を組んだ特集です。各特集は `https://komesomme.jp/collections/{特集ID}` です（例: [新米のころ](https://komesomme.jp/collections/shinmai)）。更新日を表示し、見つけるページの一覧は更新の新しい順に並びます。
-- 読み物: 米にまつわる記事です。見つけるページの読み物欄に並びます。
+- [特集](https://komesomme.jp/discover#reading): 「新米のころ」など、旬や使い方で銘柄を組んだ特集です。各特集は `https://komesomme.jp/collections/{特集ID}` です（例: [新米のころ](https://komesomme.jp/collections/shinmai)）。更新日を表示し、見つけるページでは記事と同じ「読みもの」の一覧にテーマ別で並びます。
+- 読みもの: 米にまつわる記事です。見つけるページの読みもの一覧に並びます。
   - [雪若丸の子、ゆきまんてん](https://komesomme.jp/articles/yukimanten): 山形県の新品種ゆきまんてんのプレデビューと、2027年秋の正式デビューへ向けた広がりの話です。
   - [兵庫の新しい星――コ・ノ・ホ・シ](https://komesomme.jp/articles/konohoshi): 兵庫県の高温耐性新品種コ・ノ・ホ・シの出道と広がりの話です。
   - [12月、ふるさと納税の米ランキング](https://komesomme.jp/articles/furusato-december): 返礼品の米八銘柄を、ポータルでの登場頻度と味の見立てで並べた記事です。

@@ -7,19 +7,15 @@ import { FOCUS } from "@/components/matrix/shared";
 import { isDiagnosisEnabled } from "@/lib/diagnosis/enabled";
 import { GUIDE_ROLE_ANNOTATED } from "@/lib/brand/guideRole";
 import { EDITORIAL_COLLECTIONS } from "@/data/editorial/collections";
-import {
-  collectionLatestLabel,
-  collectionPublishedIso,
-} from "@/lib/editorial/collections";
+import { allStories, pickStories } from "@/lib/editorial/stories";
 
-/** Collections for the ピックアップ dropdown, freshest first. */
-const COLLECTION_MENU_ITEMS = [...EDITORIAL_COLLECTIONS]
-  .sort((a, b) =>
-    (collectionPublishedIso(collectionLatestLabel(b)) ?? "").localeCompare(
-      collectionPublishedIso(collectionLatestLabel(a)) ?? ""
-    )
-  )
-  .map((row) => ({ slug: row.slug, title: row.title }));
+/** A few current stories for the ピックアップ dropdown. */
+function menuStories() {
+  return pickStories(allStories(EDITORIAL_COLLECTIONS), 5).map(({ href, title }) => ({
+    href,
+    title,
+  }));
+}
 
 /**
  * Primary nav. Collection magazine pages highlight ピックアップ.
@@ -71,7 +67,7 @@ export function SiteHeader({ active }: { active?: SiteNavActive }) {
                   <DiscoverMenu
                     key={item.id}
                     active={isActive}
-                    items={COLLECTION_MENU_ITEMS}
+                    items={menuStories()}
                     showDiagnosis={diagnosisEnabled}
                   />
                 );
