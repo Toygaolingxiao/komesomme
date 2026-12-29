@@ -10,19 +10,12 @@ export const AMAZON_ASSOCIATE_DISCLOSURE =
   "Amazonのアソシエイトとして、KomeSommeは適格販売により収入を得ています。";
 
 /**
- * Near-CTA label (ステマ規制, 景表法5条3号指定告示 2023-10-01施行):
- * shown next to every affiliate link block so readers can tell it is
- * advertising before clicking. Footer-only disclosure was retired
- * 2026-12-24 after the compliance review (docs/15).
- */
-export const AFFILIATE_PR_LABEL = "PR";
-
-/**
- * Footer / `AffiliateDisclosure` `full`. 景表法.
- * ASP names stay in `AFFILIATE_PR_NOTICE_DETAIL` (terms), not in chrome.
+ * Footer disclosure (owner ruling 2026-12-29: footer only, no near-CTA
+ * labels; docs/15). ASP names stay in `AFFILIATE_PR_NOTICE_DETAIL`
+ * (terms), not in chrome.
  */
 export const AFFILIATE_PR_NOTICE =
-  "外部リンクにはアフィリエイト広告を含みます。";
+  "PR｜外部リンクにはアフィリエイト広告を含みます。";
 
 /** `/terms` only — names the ASPs. Do not paste into CTA chrome. */
 export const AFFILIATE_PR_NOTICE_DETAIL =

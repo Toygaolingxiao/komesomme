@@ -41,7 +41,7 @@ export function RowShopExpand({ rice }: { rice: RiceProfileV2 }) {
             variant="compact"
             expandMode="always"
             title=""
-            disclosure="pr"
+           
           />
         </div>
       ) : null}

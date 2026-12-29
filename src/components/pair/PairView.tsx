@@ -2,7 +2,6 @@ import Link from "next/link";
 import { BowlMark } from "@/components/brand/EditorialMarks";
 import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { ComparisonTable, type ComparisonRow } from "@/components/pair/ComparisonTable";
-import { PrNotice } from "@/components/PrNotice";
 import { ShopLinksStrip } from "@/components/ShopLinksStrip";
 import { FOCUS } from "@/components/matrix/shared";
 import { READING_COLUMN, SITE_COLUMN } from "@/components/siteChrome";
@@ -128,7 +127,6 @@ export function PairView({ resolved }: { resolved: ResolvedPairing }) {
                 </>
               ) : null}
             </p>
-            {leadShopHref ? <PrNotice className="mt-1.5" /> : null}
           </>
         ) : null}
       </header>
@@ -191,7 +189,7 @@ export function PairView({ resolved }: { resolved: ResolvedPairing }) {
                 variant="compact"
                 expandMode="always"
                 title=""
-                disclosure="pr"
+               
                 className="mt-2"
               />
             </div>

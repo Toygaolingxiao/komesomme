@@ -62,7 +62,7 @@ export function PurchaseLead({
         rice={rice}
         variant="compact"
         title="お店で探す"
-        disclosure="pr"
+       
         className={
           bare
             ? undefined
@@ -92,7 +92,7 @@ export function PurchaseLinks({
         rice={rice}
         variant="full"
         title={bare ? "" : "お店で探す"}
-        disclosure="pr"
+       
       />
     </PurchaseSection>
   );

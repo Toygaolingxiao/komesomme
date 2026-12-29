@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  AFFILIATE_LINK_REL,
-  AFFILIATE_PR_LABEL,
-  AFFILIATE_PR_NOTICE,
-  amazonSearchUrl,
-} from "@/lib/affiliate";
+import { AFFILIATE_LINK_REL, amazonSearchUrl } from "@/lib/affiliate";
 import { track } from "@/lib/analytics";
 import { FOCUS } from "@/components/matrix/shared";
 
@@ -18,14 +13,6 @@ export function DoguAmazonLink({
 }) {
   return (
     <div>
-      <p
-        data-affiliate-pr-notice
-        className="mb-1 text-[12px] leading-snug text-[var(--km-brown)]"
-      >
-        <span className="font-semibold">{AFFILIATE_PR_LABEL}</span>
-        <span aria-hidden>｜</span>
-        {AFFILIATE_PR_NOTICE}
-      </p>
       <a
       href={amazonSearchUrl(query)}
       target="_blank"

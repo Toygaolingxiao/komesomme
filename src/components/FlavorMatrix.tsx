@@ -661,7 +661,7 @@ export function FlavorMatrix({
             rice={shopRice}
             variant="compact"
             expandMode="disclosure"
-            disclosure="pr"
+           
             className="order-3 overflow-visible rounded-[1.25rem] border border-[var(--km-border)] bg-[var(--km-surface)] px-4 py-3 lg:hidden"
           />
         ) : null}

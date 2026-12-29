@@ -235,7 +235,7 @@ export default function Top10RiceArticlePage() {
               </Link>
             </p>
             {rice ? (
-              <ShopLinksStrip rice={rice} variant="compact" disclosure="pr" />
+              <ShopLinksStrip rice={rice} variant="compact" />
             ) : null}
           </section>
         );
