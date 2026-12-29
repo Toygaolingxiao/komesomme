@@ -10,6 +10,10 @@ test.describe("TS-PAIR cuisine landings", () => {
       page.getByRole("heading", { name: "この料理には向かない米" })
     ).toBeVisible();
     await expect(page.getByRole("link", { name: "お店で価格を見る" }).first()).toBeVisible();
+    await expect(page.locator("article header [data-affiliate-pr-notice]")).toBeVisible();
+    await expect(
+      page.locator("#pair-top-heading").locator("..").locator("[data-affiliate-pr-notice]")
+    ).toBeVisible();
     await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
   });
 

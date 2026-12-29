@@ -1,6 +1,8 @@
 /** Declares which files exist under public/brand-art/. Missing files must not be listed. */
 
 export const MASTHEAD_ART = "/brand-art/masthead.webp";
+/** Finer repaint for the large home masthead. */
+export const HOME_MASTHEAD_ART = "/brand-art/home-masthead.webp";
 
 export const BRAND_ART_IDS = new Set<string>([
   "akitakomachi",

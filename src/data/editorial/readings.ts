@@ -29,6 +29,8 @@ export const READINGS: {
   title: string;
   dek: string;
   category: ReadingCategoryId;
+  /** Last Tokyo day (YYYY-MM-DD) the home page features a seasonal piece. */
+  featureUntil?: string;
 }[] = [
   {
     href: "/articles/top10-rice",
@@ -69,14 +71,16 @@ export const READINGS: {
     title: "枠の残りで決める、米の返礼品の選び方",
     dek: "大袋・定期便・産地応援。買い方の型で決める、年末の米の返礼品。",
     category: "kisetsu",
+    featureUntil: "2026-12-31",
   },
   {
     href: "/articles/furusato-december",
     art: "/brand-art/articles/furusato-december.webp",
-    date: "2026年12月11日",
+    date: "2026年12月11日（12月26日更新）",
     title: "12月、ふるさと納税の米ランキング",
     dek: "返礼品の米を、産地の顔ぶれと味の見立てで八銘柄並べました。",
     category: "kisetsu",
+    featureUntil: "2026-12-31",
   },
   {
     href: "/dogu",

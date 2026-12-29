@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COMPARISON_PAGES } from "@/data/editorial/comparisons";
 import {
+  COMPARISON_INDICATORS,
   allResolvedComparisons,
   resolveComparisonBySlug,
 } from "@/lib/editorial/comparisons";
@@ -19,6 +20,17 @@ describe("COMPARISON_PAGES", () => {
     expect(allResolvedComparisons()).toHaveLength(COMPARISON_PAGES.length);
     for (const page of COMPARISON_PAGES) {
       expect(resolveComparisonBySlug(page.slug)).not.toBeNull();
+    }
+  });
+
+  it("states the same number of tied indicators as the catalogue", () => {
+    for (const { page, a, b } of allResolvedComparisons()) {
+      const tied = COMPARISON_INDICATORS.filter(({ key }) => a[key] === b[key]).length;
+      const copy = [page.dek, ...page.lead].join("");
+      for (const match of copy.matchAll(/12指標のうち(\d+)(?:つ|が|は)?(?:が)?同点/g)) {
+        expect(Number(match[1]), page.slug).toBe(tied);
+      }
+      if (/12指標すべて(?:が)?同点/.test(copy)) expect(tied, page.slug).toBe(12);
     }
   });
 

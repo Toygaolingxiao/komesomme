@@ -1,4 +1,5 @@
 import { brandArtSrc } from "@/lib/editorial/art";
+import { artThumbSrc } from "@/lib/editorial/artThumb";
 
 const warmed = new Set<string>();
 
@@ -17,5 +18,7 @@ export function prefetchBrandArt(
   region: string,
   prefecture?: string | null
 ): void {
-  prefetchArtUrl(brandArtSrc(id, region, prefecture));
+  // The rail and the detail panel both show brand art in small slots.
+  const src = brandArtSrc(id, region, prefecture);
+  prefetchArtUrl(src ? artThumbSrc(src) : null);
 }

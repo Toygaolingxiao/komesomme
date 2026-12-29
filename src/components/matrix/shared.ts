@@ -54,7 +54,7 @@ export const LAYER = {
 } as const;
 
 export const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--km-accent)]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--km-accent-deep)]";
 
 export const REGION_STYLES: Array<{ region: RiceRegion; color: string }> =
   RICE_REGIONS.map(({ name, color }) => ({ region: name, color }));

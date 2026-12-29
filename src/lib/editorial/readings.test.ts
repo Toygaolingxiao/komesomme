@@ -36,6 +36,16 @@ describe("latestReadings", () => {
     ];
     expect(latestReadings(3, rows).map((r) => r.href)).toEqual(["/a", "/c", "/b"]);
   });
+
+  it("drops seasonal readings once their last Tokyo day has passed", () => {
+    const hrefs = (iso: string) =>
+      latestReadings(READINGS.length, READINGS, new Date(iso)).map((r) => r.href);
+    expect(hrefs("2026-12-31T23:59:00+09:00")).toContain("/articles/furusato-december");
+    const january = hrefs("2027-01-01T00:00:00+09:00");
+    expect(january).not.toContain("/articles/furusato-december");
+    expect(january).not.toContain("/articles/furusato-erabikata");
+    expect(january.length).toBeGreaterThanOrEqual(3);
+  });
 });
 
 describe("HOME_DISHES", () => {

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { artSrcForSlot } from "@/lib/editorial/artThumb";
 
 /** Tiny warm paper LQIP — avoids grey flash without per-file blur generation. */
 export const WARM_BLUR_DATA_URL =
@@ -31,7 +32,7 @@ export function EditorialArt({
       style={transitionName ? { viewTransitionName: transitionName } : undefined}
     >
       <Image
-        src={src}
+        src={artSrcForSlot(src, sizes)}
         alt={alt}
         fill
         sizes={sizes}

@@ -52,8 +52,8 @@ const SOURCES = [
     href: "https://www.asahi.com/articles/ASTDC218STDCUUHB008M.html",
   },
   {
-    label: "NEWSjp「宇都宮大開発の『ゆうだい21』が最多金賞 国内最大級のコメ品評会で3年連続」（2025年12月19日）",
-    href: "https://news.jp/i/1374577733648483237",
+    label: "下野新聞「宇都宮大開発の『ゆうだい21』が最多金賞 国内最大級のコメ品評会で3年連続」（2025年12月19日）",
+    href: "https://www.shimotsuke.co.jp/articles/-/1251967",
   },
   {
     label: "JAcom 農業協同組合新聞「第27回『米・食味鑑定コンクール』国際大会 金賞は18生産者」（2025年12月9日）",

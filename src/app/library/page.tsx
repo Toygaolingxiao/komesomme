@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PAGE_TITLE, SITE_COLUMN } from "@/components/siteChrome";
 import { encyclopediaManifest } from "@/data/rice/encyclopedia/load";
 import { mastheadArtSrc } from "@/lib/editorial/art";
+import { artThumbSrc } from "@/lib/editorial/artThumb";
 import { breadcrumbListLd, itemListLd } from "@/lib/seo/jsonLd";
 
 const TRAIL = [
@@ -62,7 +63,7 @@ export default function LibraryPage() {
           })}
         />
       ) : null}
-      {masthead ? <EditorialArtPreloads hrefs={[masthead]} /> : null}
+      {masthead ? <EditorialArtPreloads hrefs={[artThumbSrc(masthead)]} /> : null}
       <LibraryChrome />
 
       {entries.length === 0 ? (

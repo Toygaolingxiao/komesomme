@@ -1,6 +1,6 @@
 {
   "name": "komesomme",
-  "version": "1.69.0",
+  "version": "1.69.1",
   "private": true,
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--use-system-ca next dev --turbopack",
@@ -19,6 +19,7 @@
     "encyclopedia:facts": "node --import tsx scripts/build-encyclopedia-facts.ts",
     "seed:encyclopedia": "node --use-system-ca --import tsx scripts/seed-encyclopedia.ts",
     "brand-art:optimize": "node --import tsx scripts/optimize-brand-art.ts",
+    "brand-art:thumbs": "node --import tsx scripts/build-art-thumbs.ts",
     "brand-art:sync-prefs": "node --import tsx scripts/sync-prefecture-art-ids.ts",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",

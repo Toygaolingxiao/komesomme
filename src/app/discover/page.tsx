@@ -3,6 +3,7 @@ import { DiscoverChrome } from "@/components/editorial/DiscoverChrome";
 import { CollectionsIndex } from "@/components/editorial/CollectionsIndex";
 import { ReadingIndex } from "@/components/editorial/ReadingIndex";
 import { EditorialArtPreloads } from "@/components/editorial/EditorialArtPreloads";
+import { artThumbSrc } from "@/lib/editorial/artThumb";
 import { PageMasthead } from "@/components/editorial/PageMasthead";
 import { CalendarMark } from "@/components/brand/EditorialMarks";
 import { TodaysBowl } from "@/components/editorial/TodaysBowl";
@@ -56,7 +57,8 @@ export default function DiscoverPage() {
   const preloadHrefs = [
     ...bowl
       .map((row) => resolveBrandArt(row.id, row.region, row.prefecture)?.src)
-      .filter(Boolean),
+      .filter((src): src is string => Boolean(src))
+      .map(artThumbSrc),
     ...collections
       .slice(0, 2)
       .map((row) => collectionArtSrc(row.artFile))

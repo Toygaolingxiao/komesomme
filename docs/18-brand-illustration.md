@@ -25,12 +25,15 @@
   → 生成 → 人手レビュー（ロゴ混入・過度な写実・誇大表現）
   → public/brand-art/brands/{id}.webp または regions/{regionId}.webp
   → `npm run brand-art:optimize`（PNG 投入後に WebP 化・長辺 ≤1600、quality≈82）
+  → `npm run brand-art:thumbs`（幅 640px の縮小版を public/brand-art/thumbs/ に作る）
   → src/data/editorial/artManifest.ts / prefectureArt.ts
 ```
 
 本番ディレクトリは `public/brand-art/`（帰属は同梱 `ATTRIBUTION.md`）。解決順は銘柄画 → **県画** → 産地画 → なし（色棒のみ）。画面配線は [19-editorial-discovery.md](./19-editorial-discovery.md)。
 
 配信: 原図は WebP（長辺は原則 1600px 以下、quality≈82）。`next/image` は枠・遅延読み込み・ぼかしだけを担い、Vercel の画像最適化（`/_next/image`）は使わない（`images.unoptimized`）。`/brand-art/*` は長めの Cache-Control（immutable）。**差し替えはデプロイ必須**（同名上書きは CDN に残りやすい）。**ホーム地図は編集画を先読みしない**；推薦ホバー／詳細オープン時に **1 枚だけ** prefetch。ピックアップは首屏分だけ preload。
+
+表示幅が 240px 以下の固定枠には `EditorialArt` が 640px の縮小版を出す。ヒーローは原図のまま。
 
 一覧は小さく、事典ヒーローは横長。未用意の銘柄は産地画、それも無ければ従来の色棒。
 

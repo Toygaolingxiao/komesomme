@@ -36,7 +36,7 @@
 
 组件：[`src/components/AffiliateDisclosure.tsx`](../src/components/AffiliateDisclosure.tsx)
 
-- 単一形のみ（Amazon + 短 PR + 乐天クレジット）。CTA 旁の PR 明示は `ShopLinksStrip` の `PrNotice` と `DoguAmazonLink` が担う（2026-12-24〜）
+- 単一形のみ（Amazon + 短 PR + 乐天クレジット）。CTA 旁の PR 明示は `src/components/PrNotice.tsx`（`ShopLinksStrip` と単独リンクで共用）と `DoguAmazonLink` が担う（2026-12-24〜）
 
 页脚：[`src/components/SiteFooter.tsx`](../src/components/SiteFooter.tsx)（唯一默认 `full`）。
 
@@ -50,6 +50,9 @@
 | 首页 Mobile 地图下商店条 | `FlavorMatrix.tsx` 同上 | 同上 |
 | 品鉴 overlay 顶部条 | `PurchaseLead` → `ShopLinksStrip` | CTA 旁 PR 明示 |
 | 品鉴 overlay / ライブラリ `#km-purchase` | `PurchaseLinks` → `RiceProductCard` → `ShopLinksStrip` | CTA 旁 PR 明示。Amazon 定型は同页 `SiteFooter`（overlay 无页脚，靠 `/terms` 与ライブラリ页脚） |
+| 銘柄ページ見出し下の一行リンク | `LibraryRiceDossier.tsx` | 直上に `PrNotice` |
+| 料理ページ見出し下・比較表の行内リンク | `PairView.tsx`、`ComparisonTable.tsx` | 見出し下リンクの直後と、表の直上に `PrNotice` |
+| 自由比較の一行リンク | `FreeCompare.tsx` | 直上に `PrNotice` |
 | ライブラリ一覧・記事 | `src/app/library/page.tsx`、`library/[id]/page.tsx` | `SiteFooter` = `full`。一覧の行にお店リンクは置かない |
 | 法务三页 | `LegalPage.tsx` | 同上 |
 | 首页整体 | `src/app/page.tsx` | `SiteFooter` = `full`（1.69.0 起）。Amazon 第 5 条只在页脚出现一次 |
@@ -76,7 +79,7 @@
 
 | 位置 | 约定 |
 | --- | --- |
-| `e2e/home.spec.ts` | 商店条に PR 明示あり（2026-12-24〜）；展开后 Amazon 定型 **0 条**（定型は页脚/`/terms`） |
+| `e2e/home.spec.ts` | 商店条に PR 明示あり（2026-12-24〜）；Amazon 定型は页脚に **1 条** |
 | `e2e/brand.spec.ts` | `#km-purchase`：通販 tab 4 CTA → ふるさと tab 4 CTA；**页面上**（页脚即可）有 Amazon 定型、「アフィリエイト広告」、`Supported by Rakuten Developers` |
 | `docs/test-specification.md` TS-BRAND-02 | 完整披露在页脚，不要求印在购买卡内 |
 
@@ -87,5 +90,5 @@
 1. 只改 `affiliate.ts`（和必要时的 `credit.ts`）。
 2. `/terms` 应继续从同一常量引入，避免再手写第 5 条。
 3. 首页的 Amazon 定型文只放页脚，不要加到地图或刊头里（e2e 会查）。CTA 旁 PR 明示は付ける。
-4. 新 CTA 面：リンク区直上に PR 明示を必ず付ける（`ShopLinksStrip` 経由なら自動）。页脚 `full` と `/terms` は併存。
+4. 新 CTA 面：リンク区直上に PR 明示を必ず付ける（`ShopLinksStrip` 経由なら自動、単独リンクは `PrNotice` を置く）。页脚 `full` と `/terms` は併存。
 5. 更新本节表格，而不是让下一次再全仓搜索。

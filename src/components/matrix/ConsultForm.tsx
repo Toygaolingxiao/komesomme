@@ -73,6 +73,7 @@ export function ConsultForm({
       <div className="relative">
         <input
           id="km-query"
+          aria-describedby="km-query-note"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={
@@ -211,6 +212,15 @@ export function ConsultForm({
         {submit}
         <div className="min-w-0 lg:col-span-3">{slot}</div>
       </form>
+      <p id="km-query-note" className="mt-2 text-[12px] leading-snug text-[var(--km-muted)] lg:mt-1.5">
+        入力した文は、銘柄を探すために外部の AI サービスへ送ることがあります。
+        <Link
+          href="/privacy"
+          className={`ml-1 whitespace-nowrap text-[var(--km-brown)] underline-offset-4 hover:underline ${FOCUS}`}
+        >
+          プライバシーポリシー
+        </Link>
+      </p>
     </div>
   );
 }

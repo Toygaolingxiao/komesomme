@@ -10,9 +10,10 @@ import { TransitionLink } from "@/components/editorial/TransitionLink";
 import { FOCUS } from "@/components/matrix/shared";
 import { SITE_COLUMN } from "@/components/siteChrome";
 import { collectionDateDisplay, type EditorialCollection } from "@/data/editorial/collections";
+import { HOME_MASTHEAD_ART } from "@/data/editorial/artManifest";
 import { HOME_DISHES } from "@/data/editorial/homeDishes";
 import { PAIRING_PAGES } from "@/data/editorial/pairings";
-import { collectionArtSrc, mastheadArtSrc, pairingArtSrc } from "@/lib/editorial/art";
+import { collectionArtSrc, pairingArtSrc } from "@/lib/editorial/art";
 import { artViewTransitionName } from "@/lib/editorial/artTransition";
 import { collectionLatestLabel } from "@/lib/editorial/collections";
 import type { Reading } from "@/lib/editorial/readings";
@@ -39,8 +40,6 @@ export function HomeMasthead({
   readings: Reading[];
   collections: EditorialCollection[];
 }) {
-  const art = mastheadArtSrc();
-
   return (
     <div data-home-masthead className={`${SITE_COLUMN} pb-14 lg:pb-20`}>
       <div className="flex flex-col-reverse lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
@@ -68,15 +67,13 @@ export function HomeMasthead({
             </Link>
           </div>
         </div>
-        {art ? (
-          <EditorialArt
-            src={art}
-            alt="炊きたての白飯を描いた手描き"
-            className="km-home-art aspect-[3/2] w-full"
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            priority
-          />
-        ) : null}
+        <EditorialArt
+          src={HOME_MASTHEAD_ART}
+          alt="炊きたての白飯を描いた手描き"
+          className="km-home-art aspect-[3/2] w-full"
+          sizes="(min-width: 1024px) 42vw, 100vw"
+          priority
+        />
       </div>
 
       <section aria-labelledby="home-dishes" className="mt-8 lg:mt-4">
@@ -93,7 +90,7 @@ export function HomeMasthead({
                     src={src}
                     alt=""
                     className={THUMB}
-                    sizes="(min-width: 1024px) 14rem, (min-width: 640px) 30vw, 45vw"
+                    sizes="240px"
                     transitionName={artViewTransitionName("pair", dish.slug)}
                   />
                   <span className="mt-2.5 block font-serif text-[1.05rem] font-semibold text-[var(--km-ink)] group-hover:text-[var(--km-brown)]">
@@ -227,7 +224,7 @@ function Rows({ children }: { children: ReactNode }) {
 function RowCopy({ meta, title, note }: { meta: string; title: string; note: string }) {
   return (
     <span className="min-w-0">
-      <span className="block text-[11px] tracking-wide text-[var(--km-muted)]">{meta}</span>
+      <span className="block text-[12px] tracking-wide text-[var(--km-muted)]">{meta}</span>
       <span className="mt-0.5 block font-serif text-[1.05rem] font-semibold leading-snug text-[var(--km-ink)] group-hover:text-[var(--km-brown)]">
         {title}
       </span>

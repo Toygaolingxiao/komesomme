@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { FOCUS } from "@/components/matrix/shared";
 import { SITE_COLUMN } from "@/components/siteChrome";
 import { prefectureArtPath } from "@/data/editorial/prefectureArt";
+import { artThumbSrc } from "@/lib/editorial/artThumb";
 import { PrefectureMap } from "@/components/editorial/PrefectureMap";
 import {
   PREFECTURE_PAGES,
@@ -94,7 +95,7 @@ export default function PrefecturesIndexPage() {
                   >
                     <span className="relative block aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-lg bg-[var(--km-surface-warm)]">
                       <Image
-                        src={prefectureArtPath(page.slug)}
+                        src={artThumbSrc(prefectureArtPath(page.slug))}
                         alt={`${page.prefecture}の産地`}
                         fill
                         sizes="4rem"

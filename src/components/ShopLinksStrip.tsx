@@ -1,5 +1,7 @@
 "use client";
 
+import { PrNotice } from "@/components/PrNotice";
+
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import type { AnalyticsEvent } from "@/lib/analytics";
@@ -7,8 +9,6 @@ import { track } from "@/lib/analytics";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import {
   AFFILIATE_LINK_REL,
-  AFFILIATE_PR_LABEL,
-  AFFILIATE_PR_NOTICE,
   amazonFurusatoCategoryUrl,
   amazonSearchUrl,
   furusatoHonpoSearchUrl,
@@ -280,20 +280,6 @@ const MALL_TONES = {
   honpo: { bar: "#a2482f" },
   labo: { bar: "#2f6db3" },
 } as const satisfies Record<string, MallTone>;
-
-/** Near-CTA PR notice: readable size/contrast, above the links (docs/15). */
-function PrNotice({ className = "" }: { className?: string }) {
-  return (
-    <p
-      data-affiliate-pr-notice
-      className={`text-[12px] leading-snug text-[var(--km-brown)] ${className}`}
-    >
-      <span className="font-semibold">{AFFILIATE_PR_LABEL}</span>
-      <span aria-hidden>｜</span>
-      {AFFILIATE_PR_NOTICE}
-    </p>
-  );
-}
 
 /**
  * Mall CTAs + optional affiliate disclosure.

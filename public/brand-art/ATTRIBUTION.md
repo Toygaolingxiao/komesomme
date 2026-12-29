@@ -7,6 +7,7 @@ Sources are stored as **WebP** (resized ≤1600px long edge, quality≈82) via `
 | File | Source |
 | --- | --- |
 | `masthead.webp` | From spike bowl; optimized WebP |
+| `home-masthead.webp` | KomeSomme 向け生成イラスト (2026-12-29); finer repaint of the masthead bowl |
 | `brands/koshihikari-uonuma.webp` | From spike grains; optimized WebP |
 | `brands/yumepirika.webp` | Generated editorial gouache |
 | `brands/tsuyahime.webp` | Generated editorial gouache |

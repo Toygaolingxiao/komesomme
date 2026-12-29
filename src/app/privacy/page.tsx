@@ -22,6 +22,12 @@ export const metadata: Metadata = {
   },
 };
 
+// Optional providers appear only while this deployment has them switched on.
+const has = (value: string | undefined) => Boolean(value?.trim());
+const USES_OPENAI = has(process.env.OPENAI_API_KEY) || process.env.EMBEDDING_PROVIDER?.trim() === "openai";
+const USES_GTM = has(process.env.NEXT_PUBLIC_GTM_ID);
+const USES_SENTRY = has(process.env.NEXT_PUBLIC_SENTRY_DSN) || has(process.env.SENTRY_DSN);
+
 export default function PrivacyPage() {
   return (
     <LegalShell title="プライバシーポリシー" updated="2026年12月29日">
@@ -48,7 +54,7 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             <strong className="text-[var(--km-ink)]">相談文:</strong>
-            「侍米師に相談」に入力された文章。推薦のためサーバーで処理します。
+            「侍米師に聞く」に入力された文章。推薦のためサーバーで処理します。
           </li>
           <li>
             <strong className="text-[var(--km-ink)]">技術情報:</strong>
@@ -57,7 +63,7 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-[var(--km-ink)]">利用状況:</strong>
             ページ閲覧、地図操作、相談送信、購入リンククリック等のイベント。個人を特定しないセッション ID
-            と経路・イベント名を、当サービスのデータベースおよび Google アナリティクスへ記録・集計します。着地時の
+            と経路・イベント名を、SommeAtlas の共用データベースおよび Google アナリティクスへ記録・集計します。着地時の
             utm_source、utm_medium、utm_campaign、utm_content
             と、外部サイトからの参照元（ホストとパス。クエリは含めません）をブラウザの sessionStorage
             に残し、同じタブのイベントへ付けます。
@@ -73,7 +79,7 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 pl-5">
           <li>銘柄の意味検索・短い案内文の生成</li>
           <li>不正利用の防止（レート制限・障害対応）</li>
-          <li>サービス改善と導線の把握（分析導入後）</li>
+          <li>サービス改善と導線の把握</li>
           <li>法令に基づく対応</li>
         </ul>
       </section>
@@ -82,13 +88,14 @@ export default function PrivacyPage() {
         <h2 className="font-serif text-lg font-semibold text-[var(--km-ink)]">
           4. 外部サービスへの委託
         </h2>
-        <p>目的達成のため、次のような外部サービスを利用することがあります。</p>
+        <p>目的達成のため、次の外部サービスを利用しています。</p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>ホスティング（例: Vercel）</li>
-          <li>データベース（例: Supabase）</li>
-          <li>埋め込み・文章生成 API（例: Google Gemini / OpenAI）</li>
-          <li>アクセス解析（Google アナリティクス。設定時は Google タグマネージャ）</li>
-          <li>障害監視（Sentry。導入時）</li>
+          <li>ホスティング（Vercel）</li>
+          <li>配信と不正アクセス対策（Cloudflare）</li>
+          <li>データベース（Supabase）</li>
+          <li>埋め込み・文章生成 API（{USES_OPENAI ? "Google Gemini / OpenAI" : "Google Gemini"}）</li>
+          <li>アクセス解析（{USES_GTM ? "Google アナリティクス、Google タグマネージャ" : "Google アナリティクス"}）</li>
+          {USES_SENTRY ? <li>障害監視（Sentry）</li> : null}
           <li>利用イベントの保管（匿名。SommeAtlas の共用データベース）</li>
           <li>
             アフィリエイト計測（Amazon アソシエイト、楽天、Yahoo!ショッピング公式アフィリエイト等）。特別リンクのクリックにより各社が参照元を記録することがあります。Amazon
@@ -121,10 +128,11 @@ export default function PrivacyPage() {
           5. Cookie 等
         </h2>
         <p>
-          初回ヒント表示のためブラウザの localStorage を使うことがあります。着地時の参照元を残すため
-          sessionStorage を使うことがあります。Google
-          アナリティクス導入後は Cookie 等を用いることがあります。Sentry
-          を導入している場合は、障害調査のためスタックトレース等の技術情報を同社へ送ることがあります。
+          初回ヒントの表示状態を残すため、ブラウザの localStorage を使います。着地時の参照元を残すため、sessionStorage
+          を使います。Google アナリティクスは Cookie 等を用いて利用状況を計測します。
+          {USES_SENTRY
+            ? "Sentry には、障害調査のためスタックトレース等の技術情報を送信します。"
+            : null}
         </p>
       </section>
 
