@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalShell } from "@/components/LegalPage";
 import { ReadingCategoryTag } from "@/components/editorial/ReadingCategoryTag";
@@ -84,7 +84,7 @@ export default function SametemoOishiiArticlePage() {
 
       <figure>
         <EditorialArt
-          src="/brand-art/collections/bento-cold.webp"
+          src="/brand-art/collections/bento.webp"
           alt="弁当箱に詰めたご飯とおかず"
           className="aspect-[16/9] w-full"
           sizes="(min-width: 640px) 40rem, 100vw"
