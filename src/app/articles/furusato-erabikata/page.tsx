@@ -6,6 +6,10 @@ import { EditorialArt } from "@/components/editorial/EditorialArt";
 import { ShopLinksStrip } from "@/components/ShopLinksStrip";
 import { findRiceProfile } from "@/data/rice/catalog";
 import { FOCUS } from "@/components/matrix/shared";
+import { furusatoDeadline } from "@/lib/editorial/jst";
+
+/** Deadline countdown follows the Tokyo calendar. */
+export const revalidate = 600;
 
 const TITLE = "枠の残りで決める、米の返礼品の選び方――大袋・定期便・産地応援の三つ";
 
@@ -109,6 +113,7 @@ const WAYS = [
 ];
 
 export default function FurusatoErabikataArticlePage() {
+  const deadline = furusatoDeadline();
   const konohoshi = findRiceProfile("konohoshi");
   const yukimanten = findRiceProfile("yukimanten");
   return (
@@ -127,7 +132,7 @@ export default function FurusatoErabikataArticlePage() {
       </figure>
 
       <p>
-        ふるさと納税のその年の枠は、12月31日までです。枠が残っているなら、米の返礼品は買い方の型で決めるのが早い。大袋で一度に、定期便で毎月に、新品種の産地へ直接。型を一つ選べば、あとは銘柄を選ぶだけです。
+        {deadline.month}月{deadline.day}日。ふるさと納税の{deadline.sentence}。枠が残っているなら、米の返礼品は買い方の型で決めるのが早い。大袋で一度に、定期便で毎月に、新品種の産地へ直接。型を一つ選べば、あとは銘柄を選ぶだけです。
       </p>
 
       <section className={CARD} aria-label="三つの型の早見表">

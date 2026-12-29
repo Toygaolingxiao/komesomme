@@ -7,6 +7,7 @@ import { SITE_COLUMN } from "@/components/siteChrome";
 import { collectionDateDisplay, type EditorialCollection } from "@/data/editorial/collections";
 import { collectionArtSrc } from "@/lib/editorial/art";
 import { artViewTransitionName } from "@/lib/editorial/artTransition";
+import { jstMonth } from "@/lib/editorial/jst";
 
 /** Wide short banners — news-feed density, not magazine hero stacks. */
 export function DiscoverCollectionTeaser({
@@ -30,7 +31,7 @@ export function DiscoverCollectionTeaser({
             </h2>
           </div>
           <p className="mt-2 text-[13px] leading-relaxed text-[var(--km-muted)]">
-            今月のピックアップ。
+            {jstMonth()}月のピックアップ。
           </p>
         </div>
         <Link
