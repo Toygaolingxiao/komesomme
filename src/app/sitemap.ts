@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles/furusato-december",
     "/articles/furusato-erabikata",
     "/articles/top10-rice",
+    "/articles/sametemo-oishii",
     "/articles/konohoshi",
     "/articles/yukimanten",
     "/privacy",

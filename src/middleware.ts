@@ -11,6 +11,7 @@ import manifest from "@/data/rice/encyclopedia/manifest.json";
 
 const APEX_HOST = "komesomme.jp";
 const WWW_HOST = "www.komesomme.jp";
+const VERCEL_HOST = "komesomme.vercel.app";
 
 const BRAND_IDS = new Set(
   (manifest.entries ?? [])
@@ -29,7 +30,8 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get("host")?.split(":")[0]?.toLowerCase() ?? "";
   const { pathname } = request.nextUrl;
 
-  if (host === WWW_HOST) {
+  // The production alias serves a full copy of the site; send it to the real domain.
+  if (host === WWW_HOST || host === VERCEL_HOST) {
     const url = request.nextUrl.clone();
     url.protocol = "https:";
     url.host = APEX_HOST;

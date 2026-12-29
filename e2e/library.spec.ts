@@ -18,7 +18,7 @@ test.describe("TS-LIBRARY", () => {
     await expect(page.getByText("侍米師メモ").first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "由来と特徴" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "季節と飲み物" })).toBeVisible();
-    await expect(page.getByText("季節", { exact: true })).toBeVisible();
+    await expect(page.getByText("季節の一品", { exact: true })).toBeVisible();
     await expect(page.getByText("飲み物", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "炊き方" })).toBeVisible();
   });

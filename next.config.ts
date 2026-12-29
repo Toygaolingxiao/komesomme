@@ -58,6 +58,11 @@ const nextConfig: NextConfig = {
     // extension-less opengraph-image route, so the preview image never arrives.
     return {
       beforeFiles: [
+        // Browsers and crawlers still ask for /favicon.ico; serve the 48px icon.
+        {
+          source: "/favicon.ico",
+          destination: "/icon",
+        },
         {
           source: "/opengraph-image.png",
           destination: "/opengraph-image",

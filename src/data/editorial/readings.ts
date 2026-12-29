@@ -46,6 +46,14 @@ export const READINGS: {
   featureUntil?: string;
 }[] = [
   {
+    href: "/articles/sametemo-oishii",
+    art: "/brand-art/collections/bento-cold.webp",
+    date: "2026年12月29日",
+    title: "年末年始、冷めてもおいしい米",
+    dek: "作り置きとおせちのご飯に。冷めてからの持ちが高い19銘柄を、食べ方で三つに分けました。",
+    category: "shokutaku",
+  },
+  {
     href: "/articles/top10-rice",
     art: "/brand-art/articles/top10-rice.webp",
     date: "2026年12月26日",

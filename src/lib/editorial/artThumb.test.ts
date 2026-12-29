@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ART_THUMBS } from "@/data/editorial/artThumbs";
+import { ART_THUMBS, ART_W1280 } from "@/data/editorial/artThumbs";
 import { artSrcForSlot, artThumbSrc, isThumbSlot } from "./artThumb";
 
 const ROOT = path.join(process.cwd(), "public", "brand-art");
@@ -18,9 +18,25 @@ describe("art thumbs", () => {
   it("serves the copy to small slots and the original elsewhere", () => {
     const src = "/brand-art/articles/top10-rice.webp";
     expect(artSrcForSlot(src, "6rem")).toBe("/brand-art/thumbs/articles/top10-rice.webp");
-    expect(artSrcForSlot(src, "100vw")).toBe(src);
+    expect(artSrcForSlot(src, "100vw")).toBe("/brand-art/w1280/articles/top10-rice.webp");
+    expect(artSrcForSlot(src, "(min-width: 1024px) 90rem, 100vw")).toBe(src);
     expect(artThumbSrc("/brand-art/brands/not-made-yet.webp")).toBe(
       "/brand-art/brands/not-made-yet.webp"
+    );
+  });
+
+  it("serves the 1280px copy to reading-width slots when the original is wider", () => {
+    expect(artSrcForSlot("/brand-art/articles/top10-rice.webp", "(min-width: 640px) 40rem, 100vw")).toBe(
+      "/brand-art/w1280/articles/top10-rice.webp"
+    );
+    expect(artSrcForSlot("/brand-art/articles/top10-rice.webp", "(min-width: 640px) 40rem, 30rem")).toBe(
+      "/brand-art/w1280/articles/top10-rice.webp"
+    );
+    expect(artSrcForSlot("/brand-art/brands/yumepirika.webp", "40rem")).toBe(
+      "/brand-art/brands/yumepirika.webp"
+    );
+    expect(artSrcForSlot("/brand-art/collections/nabe.webp", "(min-width: 768px) 52rem, 100vw")).toBe(
+      "/brand-art/collections/nabe.webp"
     );
   });
 
@@ -34,6 +50,9 @@ describe("art thumbs", () => {
     }
     for (const rel of ART_THUMBS) {
       expect(existsSync(path.join(ROOT, "thumbs", rel)), rel).toBe(true);
+    }
+    for (const rel of ART_W1280) {
+      expect(existsSync(path.join(ROOT, "w1280", rel)), rel).toBe(true);
     }
   });
 });
