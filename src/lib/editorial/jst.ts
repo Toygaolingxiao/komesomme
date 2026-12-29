@@ -28,3 +28,29 @@ export function fnv1a(value: string): number {
   }
   return hash >>> 0;
 }
+
+/**
+ * Furusato-nozei deadline copy, computed on the Tokyo calendar so seasonal
+ * articles never go stale. December counts down to the 31st; the rest of
+ * the year states the deadline without a day count.
+ */
+export function furusatoDeadline(now: Date | number = Date.now()): {
+  month: number;
+  day: number;
+  /** Days left including today is wrong for readers; this is 31 - day. */
+  daysLeft: number | null;
+  sentence: string;
+} {
+  const [, monthText, dayText] = jstDateKey(now).split("-");
+  const month = Number(monthText);
+  const day = Number(dayText);
+  if (month !== 12) {
+    return { month, day, daysLeft: null, sentence: "今年の枠は12月31日までです" };
+  }
+  const daysLeft = 31 - day;
+  const sentence =
+    daysLeft === 0
+      ? "今年の枠は今日、12月31日までです"
+      : `今年の枠は12月31日まで、あと${daysLeft}日です`;
+  return { month, day, daysLeft, sentence };
+}

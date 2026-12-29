@@ -7,6 +7,10 @@ import { BrandThumb } from "@/components/editorial/BrandThumb";
 import { ShopLinksStrip } from "@/components/ShopLinksStrip";
 import { findRiceProfile } from "@/data/rice/catalog";
 import { FOCUS } from "@/components/matrix/shared";
+import { furusatoDeadline } from "@/lib/editorial/jst";
+
+/** Deadline countdown follows the Tokyo calendar. */
+export const revalidate = 600;
 
 const TITLE = "12月、ふるさと納税の米ランキング――侍米師が選ぶ産地の顔8銘柄";
 
@@ -71,6 +75,7 @@ const PICKS = [
 ];
 
 export default function FurusatoDecemberArticlePage() {
+  const deadline = furusatoDeadline();
   return (
     <LegalShell title={TITLE}>
       <ReadingCategoryTag category="kisetsu" />
@@ -87,7 +92,7 @@ export default function FurusatoDecemberArticlePage() {
       </figure>
 
       <p>
-        年末の台所は忙しい。買い出し、掃除、帰省の支度。その合間に、ふるさと納税の枠が残っていたら——米に使うのが一番うまい使い道だと、侍米師は思います。寄附先はそのまま産地の自治体。応援したい土地と、食べたい味が、同じ一袋で決まります。その年の寄附として数えるのは、12月31日までに決済が済んだ分です。
+        年末の台所は忙しい。買い出し、掃除、帰省の支度。その合間に、ふるさと納税の枠が残っていたら——米に使うのが一番うまい使い道だと、侍米師は思います。寄附先はそのまま産地の自治体。応援したい土地と、食べたい味が、同じ一袋で決まります。{deadline.sentence}。
       </p>
       <p>
         選び方は味型で三つ。もちもちと甘みで押す粘り系、粒が立って後味すっきりの粒立ち系、その真ん中で献立を選ばない釣り合い系。産地の顔8銘柄をこの順に並べました。物差しは大手ポータルの返礼品ランキングでの登場頻度と、味の分かりやすさ。寄附額は1万円前後からが多く、量は自治体で変わります。食べきれる量を選んでください。
