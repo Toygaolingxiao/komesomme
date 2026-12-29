@@ -10,8 +10,7 @@ alwaysApply: false
 
 **先读** [`docs/15-disclosure-surfaces.md`](../../docs/15-disclosure-surfaces.md)，不要全仓搜索再发明一份文案。
 
-- CTA 旁：`AFFILIATE_PR_LABEL`（`※PR`）
+- CTA 旁に PR 明示は置かない（2026-12-29 オーナー決定、页脚のみ）
 - 页脚唯一 `AffiliateDisclosure` `full`：Amazon 第 5 条 + 短 PR + 乐天クレジット
 - ASP 名单：`AFFILIATE_PR_NOTICE_DETAIL`，只进 `/terms`
-- 购买卡不要 `disclosure="full"`
 - 首页与内页共用页脚，Amazon 定型只在页脚出现一次（`e2e/home.spec.ts`）

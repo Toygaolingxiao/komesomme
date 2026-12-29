@@ -1,4 +1,3 @@
-import { PrNotice } from "@/components/PrNotice";
 import { FOCUS } from "@/components/matrix/shared";
 import { AFFILIATE_LINK_REL, shopQuery } from "@/lib/affiliate";
 import { isShopLinksEnabled } from "@/lib/affiliate/shopLinksEnabled";
@@ -21,7 +20,6 @@ export function RakutenDirectLink({ rice }: { rice: RiceProfileV2 }) {
 
   return (
     <div className="max-w-xs">
-      <PrNotice className="mb-1.5" />
       <a
         href={href}
         target="_blank"

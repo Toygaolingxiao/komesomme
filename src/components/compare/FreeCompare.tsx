@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { IndicatorTable } from "@/components/compare/IndicatorTable";
 import { FOCUS } from "@/components/matrix/shared";
-import { PrNotice } from "@/components/PrNotice";
 import { AFFILIATE_LINK_REL, shopQuery } from "@/lib/affiliate";
 import { isShopLinksEnabled } from "@/lib/affiliate/shopLinksEnabled";
 import { wrapRakutenAffiliateUrl, rakutenSearchUrl } from "@/lib/rakuten/affiliate";
@@ -376,7 +375,6 @@ export function FreeCompare({ dataset }: { dataset: FreeCompareDataset }) {
           {isShopLinksEnabled() &&
           [a, b].some((brand) => riceRegistry[brand.id]?.market_status !== "pre_debut") ? (
             <>
-              <PrNotice className="mt-3" />
               <p className="mt-1.5 text-[13.5px]">
                 <span className="text-[var(--km-muted)]">お店で探す：</span>
                 {[a, b].filter((brand) => riceRegistry[brand.id]?.market_status !== "pre_debut").map((brand, index) => (

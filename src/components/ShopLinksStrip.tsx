@@ -1,12 +1,10 @@
 "use client";
 
-import { PrNotice } from "@/components/PrNotice";
 
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import type { AnalyticsEvent } from "@/lib/analytics";
 import { track } from "@/lib/analytics";
-import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 import {
   AFFILIATE_LINK_REL,
   amazonFurusatoCategoryUrl,
@@ -253,14 +251,6 @@ type ShopLinksStripProps = {
   expandMode?: "always" | "disclosure";
   /** Heading above the buttons (always-open surfaces). */
   title?: string;
-  /**
-   * `pr` (default) — near-CTA PR notice above the link block
-   * (ステマ規制 review 2026-12-24; see docs/15).
-   * `full` — PR notice plus the footer disclosure block under the strip.
-   * `none` — only when the same view already shows the PR notice
-   * immediately above this strip.
-   */
-  disclosure?: "none" | "pr" | "full";
   className?: string;
 };
 
@@ -282,7 +272,7 @@ const MALL_TONES = {
 } as const satisfies Record<string, MallTone>;
 
 /**
- * Mall CTAs + optional affiliate disclosure.
+ * Mall CTAs. Affiliate disclosure lives in the site footer (docs/15).
  * Retail is Amazon → 楽天 → Yahoo → メルカリ (2026-11-06: Amazon leads —
  * food carries the top mall commission rate; same links, same weight).
  * Furusato is Amazon / 楽天 / ふるさと本舗 / ふるラボ (2026-11-10: Yahoo!ふるさと
@@ -301,13 +291,11 @@ export function ShopLinksStrip({
   variant = "full",
   expandMode = "always",
   title = "お店で探す",
-  disclosure,
   className = "",
 }: ShopLinksStripProps) {
   const enabled = isShopLinksEnabled();
   const links = useShopLinks(rice);
   const compact = variant === "compact";
-  const mode = disclosure ?? "pr";
   const panelId = useId();
   const [open, setOpen] = useState(expandMode === "always");
   const [shopMode, setShopMode] = useState<ShopMode>("retail");
@@ -462,7 +450,6 @@ export function ShopLinksStrip({
             <span className="mt-0.5 block text-[12px] leading-snug text-[var(--km-muted)]">
               {open ? "とじる" : `${rice.name}を探す`}
             </span>
-            {mode !== "none" ? <PrNotice className="mt-1" /> : null}
           </span>
           <CaretDown
             size={16}
@@ -498,18 +485,13 @@ export function ShopLinksStrip({
         </div>
       ) : null}
 
-      {mode !== "none" ? (
-        <PrNotice className={title ? "mt-1" : ""} />
-      ) : null}
-
       <ShopModePanel
         mode={shopMode}
         tabs={tabs}
         mallGrid={mallGrid}
-        className={compact ? "mt-2" : "mt-3"}
+        className={title ? (compact ? "mt-2" : "mt-3") : ""}
       />
 
-      {mode === "full" ? <AffiliateDisclosure className="mt-4" /> : null}
     </div>
   );
 }

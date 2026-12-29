@@ -11,7 +11,7 @@ test.describe("TS-BRAND / TS-BUY", () => {
 
   test("TS-BRAND-02 / TS-BUY purchase card and disclosures", async ({ page }) => {
     await page.goto(`/library/${STABLE_BRAND_ID}`);
-    await expect(page.locator("article header [data-affiliate-pr-notice]")).toBeVisible();
+    await expect(page.locator("[data-affiliate-pr-notice]")).toHaveCount(0);
     const purchase = page.locator("#km-purchase");
     await expect(purchase).toBeVisible();
     await expect(purchase.getByRole("tab", { name: "通販" })).toBeVisible();

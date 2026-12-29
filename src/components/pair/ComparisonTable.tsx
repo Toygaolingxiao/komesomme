@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PrNotice } from "@/components/PrNotice";
 import { RowShopExpand } from "@/components/pair/RowShopExpand";
 import { FOCUS } from "@/components/matrix/shared";
 import {
@@ -49,9 +48,6 @@ export function ComparisonTable({
           <p className="mt-1 text-[12px] text-[var(--km-muted)]">
             甘みと粒感を先に見て、右の欄で向きと控えたい組み合わせを確かめてください。
           </p>
-          {rows.some((row) => row.rice.market_status !== "pre_debut") ? (
-            <PrNotice className="mt-1.5" />
-          ) : null}
         </div>
       </div>
 

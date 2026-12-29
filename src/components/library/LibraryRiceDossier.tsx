@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ForYou, SimilarRiceCards } from "@/components/matrix/CompareSection";
-import { PrNotice } from "@/components/PrNotice";
 import { PurchaseLinks } from "@/components/matrix/PurchaseLinks";
 import {
   AFFILIATE_LINK_REL,
@@ -241,7 +240,6 @@ export function LibraryRiceDossier({
 
         {headerShops.length > 0 ? (
           <div className="mt-7">
-            <PrNotice className="mb-1.5" />
             <p className="text-[13px] leading-relaxed">
               <span className="text-[var(--km-muted)]">お店で探す：</span>
               {headerShops.map((mall, index) => (

@@ -597,7 +597,7 @@ export function DiagnosisResult({
               <MiniTasteMap base={base} picks={picks} />
             </div>
             <div className="px-5 pb-5 pt-6 sm:px-6 sm:pb-6 lg:px-8 lg:pb-8 lg:[grid-area:shop]">
-              <ShopLinksStrip rice={honmei.rice} variant="compact" disclosure="pr" />
+              <ShopLinksStrip rice={honmei.rice} variant="compact" />
             </div>
           </div>
         </article>
@@ -658,7 +658,7 @@ export function DiagnosisResult({
                   {pick.reason}
                 </p>
                 <div className="mt-4">
-                  <ShopLinksStrip rice={pick.rice} variant="compact" disclosure="pr" />
+                  <ShopLinksStrip rice={pick.rice} variant="compact" />
                 </div>
               </article>
             );

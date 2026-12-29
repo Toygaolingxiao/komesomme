@@ -232,13 +232,13 @@ export default function FurusatoErabikataArticlePage() {
       {konohoshi ? (
         <div>
           <p className="text-[12px] font-semibold text-[var(--km-brown)]">コ・ノ・ホ・シ（兵庫）</p>
-          <ShopLinksStrip rice={konohoshi} variant="compact" disclosure="pr" />
+          <ShopLinksStrip rice={konohoshi} variant="compact" />
         </div>
       ) : null}
       {yukimanten ? (
         <div>
           <p className="text-[12px] font-semibold text-[var(--km-brown)]">ゆきまんてん（山形）</p>
-          <ShopLinksStrip rice={yukimanten} variant="compact" disclosure="pr" />
+          <ShopLinksStrip rice={yukimanten} variant="compact" />
         </div>
       ) : null}
 

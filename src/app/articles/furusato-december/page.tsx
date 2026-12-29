@@ -176,7 +176,7 @@ export default function FurusatoDecemberArticlePage() {
                 {rice.name}の銘柄ページで詳しく見る
               </Link>
             </p>
-            <ShopLinksStrip rice={rice} variant="compact" disclosure="pr" />
+            <ShopLinksStrip rice={rice} variant="compact" />
           </section>
         );
       })}

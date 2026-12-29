@@ -277,7 +277,7 @@ export function RecommendationRail({
             rice={primary.rice}
             variant="compact"
             expandMode="disclosure"
-            disclosure="pr"
+           
             className="mt-2 shrink-0 border-t border-[var(--km-border)]/70 pt-2"
           />
         ) : null}
