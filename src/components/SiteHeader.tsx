@@ -29,7 +29,7 @@ const COLLECTION_MENU_ITEMS = [...EDITORIAL_COLLECTIONS]
 export type SiteNavActive = "map" | "pair" | "prefectures" | "compare" | "library" | "discover" | "shindan";
 
 const NAV = [
-  { id: "map" as const, href: "/", label: "味わいの地図" },
+  { id: "map" as const, href: "/#matrix", label: "味わいの地図" },
   { id: "pair" as const, href: "/pair", label: "料理で選ぶ" },
   { id: "prefectures" as const, href: "/prefectures", label: "産地から選ぶ" },
   { id: "compare" as const, href: "/compare", label: "銘柄くらべ" },

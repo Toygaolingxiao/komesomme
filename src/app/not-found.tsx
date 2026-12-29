@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const DESTINATIONS = [
   {
-    href: "/",
+    href: "/#matrix",
     label: "味わいの地図",
     note: "甘みと食感で、110銘柄を一望できます。",
   },

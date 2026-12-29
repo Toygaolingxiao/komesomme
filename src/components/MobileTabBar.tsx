@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { FOCUS } from "@/components/matrix/shared";
 
 const TABS = [
-  { href: "/", label: "地図", name: "味わいの地図", match: (path: string) => path === "/" },
+  { href: "/#matrix", label: "地図", name: "味わいの地図", match: (path: string) => path === "/" },
   { href: "/pair", label: "料理", name: "料理で選ぶ", match: (path: string) => path.startsWith("/pair") },
   {
     href: "/library",

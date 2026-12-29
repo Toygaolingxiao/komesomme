@@ -11,7 +11,7 @@ const LINKS = [
   { href: "/tokushoho", label: "特定商取引法" },
 ] as const;
 
-/** Compact legal links for the home header (keeps Desktop 100dvh intact). */
+/** Compact legal links, one row. */
 export function SiteLegalNav({ className = "" }: { className?: string }) {
   return (
     <nav

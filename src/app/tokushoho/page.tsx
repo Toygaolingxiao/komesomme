@@ -49,8 +49,7 @@ const ROWS: [string, string][] = [
 
 export default function TokushohoPage() {
   return (
-    <LegalShell title="特定商取引法に基づく表記">
-      <p>最終更新: 2026年9月3日</p>
+    <LegalShell title="特定商取引法に基づく表記" updated="2026年12月29日">
       <p>
         当サービス（KomeSomme）は、米の通信販売を自ら行うものではなく、外部
         EC サイトおよびふるさと納税サイトへの案内・アフィリエイトプログラムによる商品紹介を行っております。
@@ -60,20 +59,20 @@ export default function TokushohoPage() {
         {ROWS.map(([term, detail]) => (
           <div
             key={term}
-            className="grid gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4"
+            className="grid gap-1.5 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
           >
-            <dt className="text-[12px] font-medium text-[var(--km-ink)]">{term}</dt>
+            <dt className="text-[13px] font-medium leading-[1.95] text-[var(--km-ink)]">{term}</dt>
             <dd className="min-w-0 whitespace-pre-line break-words">{detail}</dd>
           </div>
         ))}
-        <div className="grid gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
-          <dt className="text-[12px] font-medium text-[var(--km-ink)]">
+        <div className="grid gap-1.5 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt className="text-[13px] font-medium leading-[1.95] text-[var(--km-ink)]">
             表現・商品に関する注意
           </dt>
           <dd className="min-w-0 break-words">
             味わい評価の性質は
             <Link
-              className="text-[var(--km-gold)] underline-offset-2 hover:underline"
+              className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
               href="/terms"
             >
               利用規約第3条

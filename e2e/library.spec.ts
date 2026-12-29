@@ -4,6 +4,9 @@ test.describe("TS-LIBRARY", () => {
   test("TS-LIBRARY-01 library page renders", async ({ page }) => {
     await page.goto("/library");
     await expect(page.getByRole("heading", { name: /銘柄ライブラリ|準備中/ })).toBeVisible();
+    // The index is for reading; shops live on each brand page.
+    await expect(page.locator('main li a[href*="rakuten"]')).toHaveCount(0);
+    await expect(page.locator('main li a[href^="/library/"]').first()).toBeVisible();
   });
 
   test("TS-LIBRARY-02 unified dossier has tasting and encyclopedia", async ({

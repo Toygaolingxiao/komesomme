@@ -76,7 +76,7 @@ API 拿到的商品信息只用于当场导流，不进公开 catalog、不写�
   ふるさと: Amazonふるさと | 楽天ふるさと | ふるさと本舗 | ふるラボ
 ```
 
-页脚（ライブラリ / 法务。首页因 100dvh 没有页脚）:
+页脚（首页 / ライブラリ / 法务）:
 
 ```
 Amazon 第5条 / アフィリエイト広告を含みます / Supported by Rakuten Developers
@@ -164,7 +164,7 @@ yahooShoppingUrl(keyword)  // 明天加 ValueCommerce SID
 
 - 购买区用语保持「探す」，不做レジ、最安、比较表。
 - 乐天 API クレジット：公式スニペットを改変しない（`src/lib/rakuten/credit.ts` → `AffiliateDisclosure`）。
-- 页脚（ライブラリ / 法务；首页无页脚）：Amazon 第 5 条定型文 + 「アフィリエイト広告」。CTA 旁には開示を置かない。清单见 [15-disclosure-surfaces.md](./15-disclosure-surfaces.md)。
+- 页脚（首页 / ライブラリ / 法务）：Amazon 第 5 条定型文 + 「アフィリエイト広告」。CTA 旁には開示を置かない。清单见 [15-disclosure-surfaces.md](./15-disclosure-surfaces.md)。
 - 不要写「最安」「公式最安」「楽天グループ公式」。
 
 ---

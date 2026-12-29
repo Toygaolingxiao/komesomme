@@ -45,9 +45,7 @@ import type {
   RiceProfileV2,
   TasteCoordinate,
 } from "@/types/rice";
-import Link from "next/link";
 import { ShopLinksStrip } from "@/components/ShopLinksStrip";
-import { SiteLegalNav } from "@/components/SiteFooter";
 import { SITE_COLUMN } from "@/components/siteChrome";
 import { readBrandQuery } from "@/lib/navigation/brandQuery";
 import { prefetchBrandArt } from "@/lib/editorial/prefetchArt";
@@ -364,6 +362,8 @@ export function FlavorMatrix({
       prefetchBrandArt(rice.id, rice.region, rice.prefecture);
       setSelectedId(id);
       setDetailOpen(true);
+      // The map sits below the masthead; closing the panel should land on it.
+      document.getElementById("matrix")?.scrollIntoView();
     }
   }, [loadState, profiles]);
 
@@ -613,7 +613,7 @@ export function FlavorMatrix({
   return (
     <section className="w-full min-w-0 overflow-x-clip lg:h-full lg:min-h-0">
       <div
-        className={`${SITE_COLUMN} grid gap-4 pb-[max(4.5rem,calc(env(safe-area-inset-bottom)+3.25rem))] pt-3 lg:h-full lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,28rem)] lg:grid-rows-[minmax(0,1fr)_auto_auto] lg:pb-2 lg:pt-2`}
+        className={`${SITE_COLUMN} grid gap-4 pb-4 pt-3 lg:h-full lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,28rem)] lg:grid-rows-[minmax(0,1fr)_auto] lg:pb-2 lg:pt-2`}
       >
         <div className="order-1 min-w-0 lg:hidden">
           <MobileTodayCard
@@ -627,11 +627,11 @@ export function FlavorMatrix({
 
         <div className="order-2 flex min-h-[min(72svh,32rem)] min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-[var(--km-border)] bg-[var(--km-surface)] shadow-[0_18px_48px_-40px_rgba(112,69,34,0.4)] lg:order-none lg:col-start-1 lg:row-start-1 lg:h-full lg:min-h-0">
           <div className="shrink-0 px-4 pt-3.5 sm:px-5">
-            <h1 className="font-serif text-[1.35rem] font-semibold tracking-tight text-[var(--km-ink)]">
-              ブランド米の味わいの地図
-            </h1>
+            <h2 className="font-serif text-[1.35rem] font-semibold tracking-tight text-[var(--km-ink)]">
+              地図で探す
+            </h2>
             <p className="mt-1 text-[13px] leading-relaxed text-[var(--km-muted)]">
-              日本全国の銘柄米の味わいを記録するサイト
+              甘みと粒感を動かすと、近い銘柄が変わります。
             </p>
             <MapFirstHint visible={showMapHint} onDismiss={dismissMapHint} />
           </div>
@@ -683,16 +683,6 @@ export function FlavorMatrix({
 
         <div className="order-4 min-w-0 rounded-[1.25rem] border border-[var(--km-border)] bg-[var(--km-surface)] px-4 pb-4 pt-3.5 shadow-[0_16px_40px_-36px_rgba(112,69,34,0.3)] lg:col-span-2 lg:row-start-2 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-0 lg:shadow-none">
           {consult}
-        </div>
-
-        <div className="order-5 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1 lg:col-span-2 lg:row-start-3 lg:px-1 lg:pb-1">
-          <SiteLegalNav className="justify-start" />
-          <Link
-            href="/discover"
-            className={`text-[12px] text-[var(--km-muted)] transition hover:text-[var(--km-gold-ink)] ${FOCUS}`}
-          >
-            きょうの読みもの
-          </Link>
         </div>
       </div>
 

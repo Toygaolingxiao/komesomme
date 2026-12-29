@@ -24,9 +24,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="プライバシーポリシー">
-      <p>最終更新: 2026年10月24日</p>
-
+    <LegalShell title="プライバシーポリシー" updated="2026年12月29日">
       <section className="space-y-2">
         <h2 className="font-serif text-lg font-semibold text-[var(--km-ink)]">
           1. 事業者
@@ -34,7 +32,7 @@ export default function PrivacyPage() {
         <p>
           本ポリシーは KomeSomme（以下「当サービス」）に適用されます。事業者の詳細は
           <Link
-            className="text-[var(--km-gold)] underline-offset-2 hover:underline"
+            className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
             href="/tokushoho"
           >
             特定商取引法に基づく表記
@@ -96,7 +94,7 @@ export default function PrivacyPage() {
             アフィリエイト計測（Amazon アソシエイト、楽天、Yahoo!ショッピング公式アフィリエイト等）。特別リンクのクリックにより各社が参照元を記録することがあります。Amazon
             の取扱いは
             <a
-              className="text-[var(--km-gold)] underline-offset-2 hover:underline"
+              className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
               href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010"
               rel="noopener noreferrer"
               target="_blank"
@@ -105,7 +103,7 @@ export default function PrivacyPage() {
             </a>
             も参照してください。アフィリエイト表示の文言は
             <Link
-              className="text-[var(--km-gold)] underline-offset-2 hover:underline"
+              className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
               href="/terms"
             >
               利用規約

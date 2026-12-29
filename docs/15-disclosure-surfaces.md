@@ -46,13 +46,13 @@
 
 | 表面 | 文件 | 披露 |
 | --- | --- | --- |
-| 首页 Desktop 右栏「お店で探す」 | `FlavorMatrix.tsx` + `RecommendationRail.tsx` → `ShopLinksStrip` `expandMode="disclosure"` | CTA 旁 PR 明示（展開前から見える）。首页には `SiteFooter` が無いため Amazon 定型は `/terms` |
+| 首页 Desktop 右栏「お店で探す」 | `FlavorMatrix.tsx` + `RecommendationRail.tsx` → `ShopLinksStrip` `expandMode="disclosure"` | CTA 旁 PR 明示（展開前から見える）。Amazon 定型は同页 `SiteFooter` |
 | 首页 Mobile 地图下商店条 | `FlavorMatrix.tsx` 同上 | 同上 |
 | 品鉴 overlay 顶部条 | `PurchaseLead` → `ShopLinksStrip` | CTA 旁 PR 明示 |
 | 品鉴 overlay / ライブラリ `#km-purchase` | `PurchaseLinks` → `RiceProductCard` → `ShopLinksStrip` | CTA 旁 PR 明示。Amazon 定型は同页 `SiteFooter`（overlay 无页脚，靠 `/terms` 与ライブラリ页脚） |
-| ライブラリ一覧・記事 | `src/app/library/page.tsx`、`library/[id]/page.tsx` | `SiteFooter` = `full` |
+| ライブラリ一覧・記事 | `src/app/library/page.tsx`、`library/[id]/page.tsx` | `SiteFooter` = `full`。一覧の行にお店リンクは置かない |
 | 法务三页 | `LegalPage.tsx` | 同上 |
-| 首页整体 | `src/app/page.tsx` | **没有** `SiteFooter`（Desktop `100dvh`）。顶栏 `SiteLegalNav` 链到规约。Amazon 第 5 条不出现在首页（有意） |
+| 首页整体 | `src/app/page.tsx` | `SiteFooter` = `full`（1.69.0 起）。Amazon 第 5 条只在页脚出现一次 |
 
 `ShopLinksStrip` の `disclosure` 既定値は `pr` で、リンク区直上に PR 明示を描画する（2026-12-24〜）。`none` は同一画面の直上に既に PR 明示がある場合のみ。道具页・記事の単独 Amazon リンクは `DoguAmazonLink` が同じ明示を持つ。
 
@@ -86,6 +86,6 @@
 
 1. 只改 `affiliate.ts`（和必要时的 `credit.ts`）。
 2. `/terms` 应继续从同一常量引入，避免再手写第 5 条。
-3. 首页不要加回 Amazon 墙（布局 + e2e）。CTA 旁 PR 明示は付ける。
+3. 首页的 Amazon 定型文只放页脚，不要加到地图或刊头里（e2e 会查）。CTA 旁 PR 明示は付ける。
 4. 新 CTA 面：リンク区直上に PR 明示を必ず付ける（`ShopLinksStrip` 経由なら自動）。页脚 `full` と `/terms` は併存。
 5. 更新本节表格，而不是让下一次再全仓搜索。

@@ -87,9 +87,10 @@ test.describe("TS-HOME Desktop map & rail", () => {
     await expect(shop.getByRole("link", { name: /^Amazon$/ })).toBeVisible();
     await expect(shop.getByRole("link", { name: /楽天/ })).toBeVisible();
     await expect(shop.getByRole("link", { name: /^メルカリ$/ })).toBeVisible();
-    await expect(
-      page.getByText("Amazonのアソシエイトとして", { exact: false }),
-    ).toHaveCount(0);
+    // The Amazon statement lives in the footer only, once.
+    const amazon = page.getByText("Amazonのアソシエイトとして", { exact: false });
+    await expect(amazon).toHaveCount(1);
+    await expect(page.locator("footer").filter({ has: amazon })).toHaveCount(1);
   });
 
   test("TS-HOME-09 opening detail from today card", async ({ page }) => {
@@ -113,9 +114,43 @@ test.describe("TS-HOME Desktop map & rail", () => {
     await expect(map.locator("[aria-current=true]")).toHaveCount(1);
   });
 
+  test("TS-HOME-14 masthead leads with dinner, then the map", async ({ page }) => {
+    await waitForHomeReady(page);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "ブランド米の味わいの地図" })
+    ).toBeInViewport();
+    const masthead = page.locator("[data-home-masthead]");
+    await expect(masthead.getByRole("link", { name: /^カレー/ })).toBeInViewport();
+    await expect(masthead.locator('a[href^="/pair/"]')).toHaveCount(6);
+    for (const name of ["きょうの三銘柄", "新しい読みもの", "特集"]) {
+      const rows = masthead.getByRole("region", { name }).locator("li");
+      await expect(rows).toHaveCount(3);
+    }
+    await expect(page.locator("#matrix")).not.toBeInViewport();
+  });
+
+  test("TS-HOME-15 map entries scroll to the map", async ({ page }) => {
+    await waitForHomeReady(page);
+    await page.locator("[data-home-masthead]").getByRole("link", { name: "地図で探す" }).click();
+    await expect(page.locator("#km-sweetness")).toBeInViewport();
+
+    await page.goto("/library");
+    await page
+      .getByRole("navigation", { name: "主要ナビ" })
+      .getByRole("link", { name: "味わいの地図" })
+      .click();
+    await expect(page).toHaveURL(/\/#matrix$/);
+    await expect(page.locator("#km-sweetness")).toBeInViewport();
+  });
+
   test("TS-HOME-11 shallow brand query opens detail", async ({ page }) => {
     await waitForHomeReady(page, "/?brand=yumepirika");
     await expect(page.getByRole("dialog")).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole("heading", { name: /ゆめぴりか/ })).toBeVisible();
+    await expect(
+      page.getByRole("dialog").getByRole("heading", { name: /ゆめぴりか/ }).first()
+    ).toBeVisible();
+    await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("#km-sweetness")).toBeInViewport();
   });
 });

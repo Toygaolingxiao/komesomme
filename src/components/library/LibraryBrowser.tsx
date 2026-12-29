@@ -5,13 +5,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { RiceEncyclopediaManifestEntry } from "@/types/riceEncyclopedia";
 import { TastePips } from "@/components/matrix/TastePips";
 import { FOCUS } from "@/components/matrix/shared";
-import { AFFILIATE_LINK_REL, shopQuery } from "@/lib/affiliate";
-import { isShopLinksEnabled } from "@/lib/affiliate/shopLinksEnabled";
-import { wrapRakutenAffiliateUrl, rakutenSearchUrl } from "@/lib/rakuten/affiliate";
 import { brandI18nSearchBlob } from "@/data/rice/brandI18n";
 import { distinctReading } from "@/lib/editorial/art";
 import { isTokuA } from "@/data/rice/tokuA";
-import { riceRegistry } from "@/data/rice/registry";
 import { TokuABadge } from "@/components/rice/TokuABadge";
 import { SITE_COLUMN } from "@/components/siteChrome";
 
@@ -38,17 +34,9 @@ const SORT_OPTIONS: { id: SortKey; label: string }[] = [
   { id: "stickiness", label: "粘りが強い順" },
 ];
 
-/** Desktop: name | 甘み | 粒感 | 粘り | お店 — columns align like a tasting sheet. */
+/** Desktop: name | 甘み | 粒感 | 粘り — columns align like a tasting sheet. */
 const ROW_GRID =
-  "grid grid-cols-1 gap-2.5 sm:grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_5.5rem_3.6rem] sm:items-center sm:gap-x-4";
-
-const shopEnabled = isShopLinksEnabled();
-
-function rakutenHref(entry: RiceEncyclopediaManifestEntry): string {
-  return wrapRakutenAffiliateUrl(
-    rakutenSearchUrl(shopQuery({ prefecture: entry.prefecture, brand: entry.name }))
-  );
-}
+  "grid grid-cols-1 gap-2.5 sm:grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_5.5rem] sm:items-center sm:gap-x-4";
 
 function MetricPips({
   label,
@@ -273,7 +261,6 @@ export function LibraryBrowser({
           <span className="text-center">甘み</span>
           <span className="text-center">粒感</span>
           <span className="text-center">粘り</span>
-          <span className="text-center">お店</span>
         </div>
 
         <ul className="divide-y divide-[var(--km-border)] border-b border-[var(--km-border)] sm:border-t-0">
@@ -311,19 +298,6 @@ export function LibraryBrowser({
                   <MetricPips label="粒感" value={entry.hardness} />
                   <MetricPips label="粘り" value={entry.stickiness} />
                 </div>
-
-                {shopEnabled && riceRegistry[entry.id]?.market_status !== "pre_debut" ? (
-                  <span className="relative text-left sm:text-center">
-                    <a
-                      href={rakutenHref(entry)}
-                      target="_blank"
-                      rel={AFFILIATE_LINK_REL}
-                      className={`text-[11px] tracking-wide text-[var(--km-muted)] underline-offset-2 hover:text-[var(--km-brown)] hover:underline ${FOCUS}`}
-                    >
-                      楽天市場
-                    </a>
-                  </span>
-                ) : null}
             </li>
           ))}
         </ul>

@@ -28,9 +28,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalShell title="利用規約">
-      <p>最終更新: 2026年9月3日</p>
-
+    <LegalShell title="利用規約" updated="2026年12月29日">
       <section className="space-y-2">
         <h2 className="font-serif text-lg font-semibold text-[var(--km-ink)]">
           1. 適用
@@ -75,14 +73,14 @@ export default function TermsPage() {
         <p>
           取得データの取扱い（委託先を含む）は
           <Link
-            className="text-[var(--km-gold)] underline-offset-2 hover:underline"
+            className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
             href="/privacy"
           >
             プライバシーポリシー
           </Link>
           をご覧ください。事業者の表記は
           <Link
-            className="text-[var(--km-gold)] underline-offset-2 hover:underline"
+            className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
             href="/tokushoho"
           >
             特定商取引法に基づく表記

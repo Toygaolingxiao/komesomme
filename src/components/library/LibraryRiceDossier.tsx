@@ -428,7 +428,7 @@ export function LibraryRiceDossier({
 
       <p className="mt-6">
         <Link
-          href="/"
+          href="/#matrix"
           className={`text-[13px] text-[var(--km-muted)] transition hover:text-[var(--km-gold)] ${FOCUS}`}
         >
           味わいの地図へ戻る

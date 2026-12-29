@@ -17,6 +17,16 @@ test.describe("TS-MOBILE", () => {
     await noHorizontalOverflow(page);
   });
 
+  test("TS-MOBILE-06 masthead shows a dish early and the tab reaches the map", async ({ page }) => {
+    await waitForHomeReady(page);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "ブランド米の味わいの地図" })
+    ).toBeInViewport();
+    await expect(page.getByRole("heading", { name: "今夜のおかずから" })).toBeInViewport();
+    await page.getByRole("link", { name: "味わいの地図", exact: true }).last().click();
+    await expect(visibleRailCaption(page)).toBeInViewport();
+  });
+
   test("TS-MOBILE-03 shop disclosure between map and consult", async ({ page }) => {
     await waitForHomeReady(page);
     const mapPreview = page.locator("[data-taste-map-preview]");
