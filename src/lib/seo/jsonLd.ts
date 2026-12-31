@@ -17,7 +17,7 @@ export type SeoLink = {
 const CONTEXT = "https://schema.org";
 const SITE_NAME = "KomeSomme";
 const AUTHOR_NAME = "高江Takae";
-const AUTHOR_SAME_AS = "https://x.com/somme_lx";
+const AUTHOR_SAME_AS = "https://x.com/Toy_Takae";
 
 /** schema.org recommends keeping Article.headline within 110 characters. */
 const HEADLINE_MAX = 110;
