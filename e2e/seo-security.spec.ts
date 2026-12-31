@@ -51,7 +51,7 @@ test("TS-SEO-03 brand page carries Article and BreadcrumbList JSON-LD", async ({
   expect(article.author).toMatchObject({
     "@type": "Person",
     name: "高江Takae",
-    sameAs: ["https://x.com/Toy_Takae"],
+    sameAs: ["https://x.com/somme_lx"],
   });
   expect(article.author?.url).toMatch(/\/about$/);
   expect(article.publisher?.["@type"]).toBe("Organization");
