@@ -35,11 +35,11 @@ export default function AboutPage() {
           高江Takae。X は
           <a
             className="text-[var(--km-brown)] underline underline-offset-4 hover:text-[var(--km-ink)]"
-            href="https://x.com/somme_lx"
+            href="https://x.com/Takae_lx"
             rel="me noopener noreferrer"
             target="_blank"
           >
-            https://x.com/somme_lx
+            https://x.com/Takae_lx
           </a>
           です。
         </p>

@@ -108,7 +108,7 @@ describe("articleLd", () => {
       "@type": "Person",
       name: "高江Takae",
       url: `${ORIGIN}/about`,
-      sameAs: ["https://x.com/somme_lx"],
+      sameAs: ["https://x.com/Takae_lx"],
     });
     expect(ld.publisher).toEqual({
       "@type": "Organization",
