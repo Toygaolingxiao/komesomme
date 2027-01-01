@@ -31,26 +31,44 @@ export function fnv1a(value: string): number {
 
 /**
  * Furusato-nozei deadline copy, computed on the Tokyo calendar so seasonal
- * articles never go stale. December counts down to the 31st; the rest of
- * the year states the deadline without a day count.
+ * articles never go stale. December counts down to the 31st with year-end
+ * urgency; January frames the allowance as just opened; the rest of the
+ * year states the deadline plainly. Articles branch their intro/closing
+ * on `season` so no month reads with another month's urgency.
  */
 export function furusatoDeadline(now: Date | number = Date.now()): {
   month: number;
   day: number;
   /** Days left including today is wrong for readers; this is 31 - day. */
   daysLeft: number | null;
+  season: "december" | "new-year" | "evergreen";
   sentence: string;
 } {
   const [, monthText, dayText] = jstDateKey(now).split("-");
   const month = Number(monthText);
   const day = Number(dayText);
+  if (month === 1) {
+    return {
+      month,
+      day,
+      daysLeft: null,
+      season: "new-year",
+      sentence: "今年の枠は年明けに開いたばかりで、12月31日まで使えます",
+    };
+  }
   if (month !== 12) {
-    return { month, day, daysLeft: null, sentence: "今年の枠は12月31日までです" };
+    return {
+      month,
+      day,
+      daysLeft: null,
+      season: "evergreen",
+      sentence: "今年の枠は12月31日まで使えます",
+    };
   }
   const daysLeft = 31 - day;
   const sentence =
     daysLeft === 0
       ? "今年の枠は今日、12月31日までです"
       : `今年の枠は12月31日まで、あと${daysLeft}日です`;
-  return { month, day, daysLeft, sentence };
+  return { month, day, daysLeft, season: "december", sentence };
 }
