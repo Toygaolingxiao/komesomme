@@ -16,7 +16,7 @@ const TITLE = "枠の残りで決める、米の返礼品の選び方――大�
 export const metadata: Metadata = {
   title: TITLE,
   description:
-    "ふるさと納税の枠が残ったら、米の返礼品は買い方の型で決まります。一括の大袋、毎月の定期便、新品種の産地を応援する寄附。消費量の逆算、保存の目安、年末の期限まで、暮らしに合う型の選び方です。",
+    "ふるさと納税の枠が残ったら、米の返礼品は買い方の型で決まります。一括の大袋、毎月の定期便、新品種の産地を応援する寄附。消費量の逆算、保存の目安、期限の数え方まで、暮らしに合う型の選び方です。",
   alternates: { canonical: "/articles/furusato-erabikata" },
   openGraph: {
     url: "/articles/furusato-erabikata?card=v2",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     title: TITLE,
     description:
-      "枠の残りで決める、米の返礼品の選び方。大袋・定期便・産地応援、三つの型と年末の期限。",
+      "枠の残りで決める、米の返礼品の選び方。大袋・定期便・産地応援、三つの型と期限の目安。",
     images: [{ url: "/brand-art/articles/og-cards-v2/furusato-erabikata.jpg", width: 1200, height: 630, alt: "KomeSomme 読み物", type: "image/jpeg" as const }],
   },
   twitter: {
@@ -119,7 +119,7 @@ export default function FurusatoErabikataArticlePage() {
   return (
     <LegalShell title={TITLE}>
       <ReadingCategoryTag category="kaikata" />
-      <p className="text-[12px] text-[var(--km-muted)]">2026年12月26日</p>
+      <p className="text-[12px] text-[var(--km-muted)]">2026年12月26日（1月1日更新）</p>
 
       <figure>
         <EditorialArt
@@ -132,7 +132,9 @@ export default function FurusatoErabikataArticlePage() {
       </figure>
 
       <p>
-        {deadline.month}月{deadline.day}日。ふるさと納税の{deadline.sentence}。枠が残っているなら、米の返礼品は買い方の型で決めるのが早い。大袋で一度に、定期便で毎月に、新品種の産地へ直接。型を一つ選べば、あとは銘柄を選ぶだけです。
+        {deadline.month}月{deadline.day}日。ふるさと納税の{deadline.sentence}。{deadline.season === "december"
+          ? "枠が残っているなら、米の返礼品は買い方の型で決めるのが早い。"
+          : "米の返礼品は、買い方の型で決めるのが早い。年の早いうちに型を決めると、定期便で一年の食卓に配れます。"}大袋で一度に、定期便で毎月に、新品種の産地へ直接。型を一つ選べば、あとは銘柄を選ぶだけです。
       </p>
 
       <section className={CARD} aria-label="三つの型の早見表">
@@ -175,7 +177,7 @@ export default function FurusatoErabikataArticlePage() {
 
       <h2 className={H2}>型1　一括で届く大袋</h2>
       <p>
-        寄附を一回で済ませて、大きな袋がどんと届く型です。手続きは一度きり、年末の忙しさの中で一番手がかかりません。毎日炊く家、米の消費が安定している家にはこれが素直です。
+        寄附を一回で済ませて、大きな袋がどんと届く型です。手続きは一度きり、三つの型で一番手がかかりません。毎日炊く家、米の消費が安定している家にはこれが素直です。
       </p>
       <p>
         決める前に見るのは二つ、置き場所と鮮度です。米は生鮮品で、精米してから時間がたつほど味が落ちます。農林水産省の目安は、10〜15℃の涼しい場所で約1か月。冷蔵庫の野菜室に密閉容器で移せば、もっと長く持ちます。10kgを2人で2か月かけて食べるなら、半分は野菜室行きが正解です。
@@ -190,7 +192,7 @@ export default function FurusatoErabikataArticlePage() {
         毎月・隔月で決まった量が届く型です。買い忘れと品切れが消えて、精米したてが届く自治体も多く、鮮度は三つの型で一番安定します。返礼品の説明に「注文後精米」「発送直前に精米」とあるかを見てください。袋の精米時期が新しいほど、届いてからの持ちが違います。
       </p>
       <p>
-        定期便は一度の寄附で全回分が届く形です。翌年に届く回も、決済した年の寄附として数えます。年末に申し込んで来年の食卓に配る、という使い方ができます。届く月や間隔を変更できるかは返礼品ごとに違うので、引っ越しや長期不在の予定がある年は、申込み前に条件を確かめてください。
+        定期便は一度の寄附で全回分が届く形です。翌年に届く回も、決済した年の寄附として数えます。申し込んだ年の枠で、翌年まで食卓に配る、という使い方ができます。届く月や間隔を変更できるかは返礼品ごとに違うので、引っ越しや長期不在の予定がある年は、申込み前に条件を確かめてください。
       </p>
       <FitPair
         fit="消費が安定した家。鮮度を大事にする家。買い物の手間を減らしたい家。"
@@ -280,7 +282,7 @@ export default function FurusatoErabikataArticlePage() {
           },
           {
             t: "期限を過ぎて、今年の枠にならない",
-            b: "寄附の日は申込日ではなく、決済が完了した日です。コンビニ払いは入金日が寄附日になるので、年末はカードか電子決済で、31日の夜早いうちに済ませてください。",
+            b: "寄附の日は申込日ではなく、決済が完了した日です。コンビニ払いは入金日が寄附日になるので、12月31日が近づいたらカードか電子決済で、夜早いうちに済ませてください。",
           },
         ].map((f) => (
           <div key={f.t} className="py-3">
@@ -290,14 +292,14 @@ export default function FurusatoErabikataArticlePage() {
         ))}
       </div>
 
-      <h2 className={H2}>年末直前、期限は二つ</h2>
+      <h2 className={H2}>期限は二つ、12月31日と1月10日</h2>
       <div className="grid gap-2 sm:grid-cols-2">
         <div className="rounded-2xl border border-[var(--km-border)] bg-[var(--km-surface-warm)] p-4">
           <p className="font-serif text-[15px] font-semibold text-[var(--km-ink)]">
             12月31日　寄附の締切
           </p>
           <p className="mt-1 text-[13px] leading-[1.9]">
-            今年の枠は31日まで。自治体によって受付を早めに締め切る場合があるので、寄附先のページで受付期間を確かめてから申し込んでください。
+            今年の枠は12月31日まで。自治体によって受付を早めに締め切る場合があるので、寄附先のページで受付期間を確かめてから申し込んでください。
           </p>
         </div>
         <div className="rounded-2xl border border-[var(--km-border)] bg-[var(--km-surface-warm)] p-4">
@@ -305,7 +307,7 @@ export default function FurusatoErabikataArticlePage() {
             1月10日必着　ワンストップ特例
           </p>
           <p className="mt-1 text-[13px] leading-[1.9]">
-            確定申告が要らない給与所得者で、寄附先が5自治体以内なら、申請書を自治体へ届けるだけで控除が済みます。期限は翌年1月10日必着。年末に寄附したら、申請書の準備も年明け早々に。
+            確定申告が要らない給与所得者で、寄附先が5自治体以内なら、申請書を自治体へ届けるだけで控除が済みます。期限は寄附した年の翌年1月10日必着。申請書の準備は年明け早々にどうぞ。
           </p>
         </div>
       </div>
@@ -324,7 +326,9 @@ export default function FurusatoErabikataArticlePage() {
       <p>
         銘柄そのものを味で比べるなら、
         <Link href="/articles/furusato-december" className={LINK}>12月、ふるさと納税の米ランキング</Link>
-        に産地の顔8銘柄を並べています。型を決めて、銘柄を決める。今夜で終わらせましょう。
+        に産地の顔8銘柄を並べています。型を決めて、銘柄を決める。{deadline.season === "december"
+          ? "今夜で終わらせましょう。"
+          : "今年の食卓に合う一袋を、味型から選びましょう。"}
       </p>
     </LegalShell>
   );

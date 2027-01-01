@@ -17,7 +17,7 @@ const TITLE = "12月、ふるさと納税の米ランキング――侍米師が
 export const metadata: Metadata = {
   title: TITLE,
   description:
-    "ふるさと納税の返礼品で米を選ぶなら、寄附先は産地の自治体。粘り系から粒立ち系まで、産地の顔8銘柄を味わいの違いで並べました。締切は12月31日。",
+    "ふるさと納税の返礼品で米を選ぶなら、寄附先は産地の自治体。粘り系から粒立ち系まで、産地の顔8銘柄を味わいの違いで並べました。今年の枠で選ぶ一袋の目安にどうぞ。",
   alternates: { canonical: "/articles/furusato-december" },
   openGraph: {
     url: "/articles/furusato-december?card=v2",
@@ -79,7 +79,7 @@ export default function FurusatoDecemberArticlePage() {
   return (
     <LegalShell title={TITLE}>
       <ReadingCategoryTag category="kaikata" />
-      <p className="text-[12px] text-[var(--km-muted)]">2026年12月11日（12月26日更新）</p>
+      <p className="text-[12px] text-[var(--km-muted)]">2026年12月11日（1月1日更新）</p>
 
       <figure>
         <EditorialArt
@@ -91,9 +91,15 @@ export default function FurusatoDecemberArticlePage() {
         />
       </figure>
 
-      <p>
-        年末の台所は忙しい。買い出し、掃除、帰省の支度。その合間に、ふるさと納税の枠が残っていたら——米に使うのが一番うまい使い道だと、侍米師は思います。寄附先はそのまま産地の自治体。応援したい土地と、食べたい味が、同じ一袋で決まります。{deadline.sentence}。
-      </p>
+      {deadline.season === "december" ? (
+        <p>
+          年末の台所は忙しい。買い出し、掃除、帰省の支度。その合間に、ふるさと納税の枠が残っていたら——米に使うのが一番うまい使い道だと、侍米師は思います。寄附先はそのまま産地の自治体。応援したい土地と、食べたい味が、同じ一袋で決まります。{deadline.sentence}。
+        </p>
+      ) : (
+        <p>
+          ふるさと納税の今年の枠、使い道を考えるなら米が一番うまいと、侍米師は思います。寄附先はそのまま産地の自治体。応援したい土地と、食べたい味が、同じ一袋で決まります。{deadline.sentence}。年の早いうちに味型で決めておくと、定期便で一年の食卓に配る手も使えます。
+        </p>
+      )}
       <p>
         選び方は味型で三つ。もちもちと甘みで押す粘り系、粒が立って後味すっきりの粒立ち系、その真ん中で献立を選ばない釣り合い系。産地の顔8銘柄をこの順に並べました。物差しは大手ポータルの返礼品ランキングでの登場頻度と、味の分かりやすさ。寄附額は1万円前後からが多く、量は自治体で変わります。食べきれる量を選んでください。
       </p>
@@ -202,7 +208,9 @@ export default function FurusatoDecemberArticlePage() {
         <Link href="/shindan" className={LINK}>
           侍米師の米診断
         </Link>
-        をどうぞ。締切は12月31日。買い方の型から決めるなら、<Link href="/articles/furusato-erabikata" className={LINK}>枠の残りで決める、米の返礼品の選び方</Link>もどうぞ。今夜のうちに一袋、決めてしまいましょう。
+        をどうぞ。買い方の型から決めるなら、<Link href="/articles/furusato-erabikata" className={LINK}>枠の残りで決める、米の返礼品の選び方</Link>もどうぞ。{deadline.season === "december"
+          ? "締切は12月31日。今夜のうちに一袋、決めてしまいましょう。"
+          : "味型で一袋、今年の食卓の顔を決めましょう。"}
       </p>
     </LegalShell>
   );
