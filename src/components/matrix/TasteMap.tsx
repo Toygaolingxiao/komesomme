@@ -82,6 +82,38 @@ function PoleLabel({
   );
 }
 
+/**
+ * Corner notes naming each quadrant's taste, so the four directions read at a
+ * glance. They sit under the grains (nodes draw over them) and never move.
+ */
+const QUADRANTS = [
+  { label: "すっきり、ほどける", className: "left-3.5 top-3" },
+  { label: "甘く、ほどける", className: "right-3.5 top-3 text-right lg:top-[22px]" },
+  { label: "すっきり、粒立つ", className: "bottom-3 left-3.5" },
+  { label: "甘く、粒立つ", className: "bottom-3 right-3.5 text-right" },
+] as const;
+
+function QuadrantNotes({ compact }: { compact: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0"
+      style={{ zIndex: LAYER.grid + 1 }}
+    >
+      {QUADRANTS.map(({ label, className }) => (
+        <span
+          key={label}
+          className={`absolute whitespace-nowrap font-serif font-medium leading-tight tracking-wide text-[var(--km-brown)] opacity-70 ${
+            compact ? "text-[12px]" : "text-[13px]"
+          } ${className}`}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function MapLegend({
   regions,
   pinnedIds,
@@ -380,6 +412,8 @@ export function TasteMap({
           >
             <MatrixGrid />
           </div>
+
+          <QuadrantNotes compact={variant !== "desktop"} />
 
           {loading ? (
             <MatrixSkeleton />
