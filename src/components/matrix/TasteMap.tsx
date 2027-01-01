@@ -8,15 +8,11 @@ import type { RiceRegionRecord } from "@/lib/rice/regions";
 import type { MapDisplayPoint, TasteCoordinate } from "@/types/rice";
 import { ProfileNode } from "./ProfileNode";
 import { RiceGrainMark } from "./RiceGrainMark";
-import { AXIS_POLES, FOCUS, INSET, LAYER, type MapDensity } from "./shared";
+import { FOCUS, INSET, LAYER, type MapDensity } from "./shared";
 import { EmptyPanel, MatrixSkeleton } from "./states";
 
 export type TasteMapVariant = "desktop" | "preview";
 
-const POLES = {
-  desktop: { x: 36, y: 26 },
-  preview: { x: 28, y: 22 },
-} as const;
 const LEGEND = 28;
 const LEGEND_CHIPS = 44;
 /** Below this short side, shrink non-focus nodes (ProfileNode muted) — never cull the cloud. */
@@ -58,27 +54,6 @@ function MatrixGrid() {
         );
       })}
     </div>
-  );
-}
-
-/** Ink-style axis label — serif, no heavy pill. */
-function PoleLabel({
-  label,
-  vertical = false,
-}: {
-  label: string;
-  vertical?: boolean;
-}) {
-  return (
-    <span
-      className={`self-center justify-self-center font-serif text-[10px] font-medium leading-tight tracking-wide text-[var(--km-brown)] ${
-        vertical
-          ? "[writing-mode:vertical-rl] whitespace-nowrap"
-          : "whitespace-nowrap"
-      }`}
-    >
-      {label}
-    </span>
   );
 }
 
@@ -295,7 +270,6 @@ export function TasteMap({
     if (hoveredRegion) next.add(hoveredRegion);
     return next;
   }, [pinnedSet, hoveredRegion]);
-  const pole = POLES[variant];
   const showLegend = regions.length > 0;
   const legendVariant = variant === "desktop" ? "wrap" : "chips";
   const legendReserve = variant === "desktop" ? LEGEND : LEGEND_CHIPS;
@@ -312,12 +286,9 @@ export function TasteMap({
       const canvas = canvasRef.current;
       setPlot(
         fitPlot(
-          canvas?.clientWidth || Math.max(0, stage.clientWidth - pole.x * 2),
+          canvas?.clientWidth || stage.clientWidth,
           canvas?.clientHeight ||
-            Math.max(
-              0,
-              stage.clientHeight - pole.y * 2 - (showLegend ? legendReserve : 0)
-            )
+            Math.max(0, stage.clientHeight - (showLegend ? legendReserve : 0))
         )
       );
     };
@@ -326,7 +297,7 @@ export function TasteMap({
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [pole.x, pole.y, showLegend, legendReserve]);
+  }, [showLegend, legendReserve]);
 
   const moveProbe = useCallback(
     (clientX: number, clientY: number) => {
@@ -347,7 +318,6 @@ export function TasteMap({
   // Preview uses the same short-side rule once near-square (not always sparse).
   const density: MapDensity =
     shortSide > 0 && shortSide < SPARSE_MIN ? "sparse" : "full";
-  const longPoles = variant === "desktop" && density === "full";
 
   const toggleRegion = useCallback((id: string) => {
     setPinnedRegions((current) =>
@@ -369,23 +339,14 @@ export function TasteMap({
       <div
         className="grid h-full min-h-0 w-full min-w-0 max-w-full"
         style={{
-          gridTemplateColumns: `${pole.x}px minmax(0,1fr) ${pole.x}px`,
-          gridTemplateRows: showLegend
-            ? `${pole.y}px minmax(0,1fr) ${pole.y}px auto`
-            : `${pole.y}px minmax(0,1fr) ${pole.y}px`,
+          gridTemplateColumns: "minmax(0,1fr)",
+          gridTemplateRows: showLegend ? "minmax(0,1fr) auto" : "minmax(0,1fr)",
         }}
       >
-        <div />
-        <PoleLabel label={longPoles ? AXIS_POLES.soft : AXIS_POLES.softShort} />
-        <div />
-
-        <PoleLabel
-          vertical
-          label={longPoles ? AXIS_POLES.sweetLow : AXIS_POLES.sweetLowShort}
-        />
-
         <div
           ref={canvasRef}
+          role="group"
+          aria-label="味わいの地図。横軸は甘みで、左がすっきり、右が甘く。縦軸は粒感で、上がほどける、下が粒立つ。"
           onPointerDown={(event) => {
             if (!interactive) return;
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -476,14 +437,6 @@ export function TasteMap({
           )}
         </div>
 
-        <PoleLabel
-          vertical
-          label={longPoles ? AXIS_POLES.sweetHigh : AXIS_POLES.sweetHighShort}
-        />
-
-        <div />
-        <PoleLabel label={longPoles ? AXIS_POLES.firm : AXIS_POLES.firmShort} />
-        <div />
 
         {showLegend ? (
           <div className="min-w-0 max-w-full" style={{ gridColumn: "1 / -1" }}>
